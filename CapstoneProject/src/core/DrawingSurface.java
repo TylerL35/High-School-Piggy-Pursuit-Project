@@ -69,7 +69,7 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 			keys.remove(Integer.valueOf(keyCode));
 		
 	}
-
+	
 	public boolean isPressed(Integer code) {
 		return keys.contains(code);
 	}

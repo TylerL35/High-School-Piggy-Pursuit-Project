@@ -81,5 +81,10 @@ public class SecondScreen extends Screen {
 
 	}
 
-	
+	public void mouseMoved()
+	{
+		double scaleX = surface.mouseX*DRAWING_WIDTH/surface.width;
+		double scaleY = surface.mouseY*DRAWING_HEIGHT/surface.height;
+		piggy.turnToward(scaleX, scaleY);
+	}
 }

@@ -10,16 +10,18 @@ public class Sprite extends Rectangle2D.Double {
 	
 	// FIELDS
 	private PImage image;
-	
+	private double dir;
 	// CONSTRUCTORS
 	
 	public Sprite(int x, int y, int w, int h) {
 		this(null, x, y, w, h);
+		dir = 0;
 	}
 	
 	public Sprite(PImage img, int x, int y, int w, int h) {
 		super(x,y,w,h);
 		image = img;
+		dir = 0;
 	}
 	
 	
@@ -51,7 +53,11 @@ public class Sprite extends Rectangle2D.Double {
 		}
 	}
 	
-	
+	public void turnToward(double x, double y) {
+		dir = Math.atan(((double)this.y-y)/(this.x-x));
+		if (this.x > x)
+			dir += Math.PI;
+	}
 }
 
 

@@ -22,6 +22,7 @@ public class Piggy extends Sprite {
 	//TYLER LEAD ON ALL
 	public void walk(int dir) {
 		xVel += .5 * dir;
+		
 	}
 
 	public void jump() {

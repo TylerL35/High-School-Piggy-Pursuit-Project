@@ -1,0 +1,85 @@
+package screens;
+
+
+import java.awt.Rectangle;
+import java.awt.Shape;
+import java.awt.event.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import core.DrawingSurface;
+import sprites.Piggy;
+import sprites.Sprite;
+
+
+public class SecondScreen extends Screen {
+	
+	private DrawingSurface surface;
+	
+	private Rectangle screenRect;
+
+	private Piggy piggy;
+	private List<Sprite> obstacles;
+
+	public SecondScreen(DrawingSurface surface) {
+		super(800,600);
+		this.surface = surface;
+		screenRect = new Rectangle(0,0,DRAWING_WIDTH,DRAWING_HEIGHT);
+		obstacles = new ArrayList<Sprite>();
+		obstacles.add(new Sprite(0,250,100,50));
+		obstacles.add(new Sprite(700,250,100,50));
+		obstacles.add(new Sprite(200,400,400,50));
+		obstacles.add(new Sprite(375,300,50,100));
+		obstacles.add(new Sprite(300,250,200,50));
+	}
+
+
+	public void spawnNewMario() {
+		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), DRAWING_WIDTH/2-Piggy.PIGGY_WIDTH/2,50);
+	}
+
+	// The statements in the setup() function 
+	// execute once when the program begins
+	public void setup() {
+		spawnNewMario();
+	}
+
+	// The statements in draw() are executed until the 
+	// program is stopped. Each statement is executed in 
+	// sequence and after the last line is read, the first 
+	// line is executed again.
+	public void draw() {
+		
+		// drawing stuff
+		
+		surface.background(0,255,255);   
+
+		for (Sprite s : obstacles) {
+			s.draw(surface);
+		}
+
+		piggy.draw(surface);
+
+		
+		// modifying stuff
+
+		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {
+			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+			return;
+		}
+		if (surface.isPressed(KeyEvent.VK_LEFT))
+			piggy.walk(-1);
+		if (surface.isPressed(KeyEvent.VK_RIGHT))
+			piggy.walk(1);
+		if (surface.isPressed(KeyEvent.VK_UP))
+			piggy.jump();
+
+		piggy.act(obstacles);
+
+		if (!screenRect.intersects(piggy))
+			spawnNewMario();
+
+	}
+
+	
+}

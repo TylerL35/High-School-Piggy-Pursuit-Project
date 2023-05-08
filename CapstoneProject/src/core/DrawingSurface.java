@@ -53,7 +53,7 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		
 		scale(ratioX, ratioY);
 		
-		activeScreen.draw();
+		activeScreen.draw(this);
 		
 		pop();
 	}

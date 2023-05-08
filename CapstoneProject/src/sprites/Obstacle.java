@@ -6,7 +6,7 @@ import processing.core.PImage;
  * This class represents an Obstacle. 
  * Obstacles are Sprites that obstruct the movement of Players. 
  * Objects of this class can be destroyed (removed from the screen they are in) by Players. 
- * @author Tyler
+ * @author Tyler (Lead)
  *
  */
 public class Obstacle extends Sprite{

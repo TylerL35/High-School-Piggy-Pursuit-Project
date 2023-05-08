@@ -6,7 +6,7 @@ import processing.core.PImage;
 
 /**
  * This class represents a Sprite. Sprites have an image and location. They can move and draw themselves. 
- * @author mng567
+ * @author Tyler (lead)
  *
  */
  

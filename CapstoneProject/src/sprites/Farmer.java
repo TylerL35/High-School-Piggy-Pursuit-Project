@@ -5,7 +5,7 @@ import processing.core.PImage;
 
 /**
  * This class represents a Farmer. 
- * The Farmer IS-A player that with three abilities that can move and interact with other Sprites.  
+ * The Farmer IS-A player that with three abilities that can move and interact with other Sprites.
  * @author Matthew Ng (Lead)
  */
 public class Farmer extends Player{

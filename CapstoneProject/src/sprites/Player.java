@@ -1,7 +1,13 @@
 package sprites;
 
 import processing.core.PImage;
-
+/**
+ * This class represents a player. 
+ * A player IS-A Sprite. 
+ * It has a hitpoints field associated with it, and can move itself or use one of its three gameplay abilities. 
+ * @author Tyler (Lead)
+ *
+ */
 public class Player extends Sprite{
 	
 	//cooldowns for abilities

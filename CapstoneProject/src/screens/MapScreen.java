@@ -11,19 +11,25 @@ import core.DrawingSurface;
 import sprites.Piggy;
 import sprites.Sprite;
 
-
+/**
+ * The MapScreen class is used to draw the main screen of the program
+ * 
+ * @author larry
+ */
 public class MapScreen extends Screen {
-	
-	private DrawingSurface surface;
 	
 	private Rectangle screenRect;
 
 	private Piggy piggy;
 	private List<Sprite> obstacles;
 
+	/**
+	 * Creates a new MapScreen with default width and height
+	 * 
+	 * @param surface DrawingSurface to draw the screen on
+	 */
 	public MapScreen(DrawingSurface surface) {
-		super(800,600);
-		this.surface = surface;
+		super(surface, 800, 600);
 		screenRect = new Rectangle(0,0,DRAWING_WIDTH,DRAWING_HEIGHT);
 		obstacles = new ArrayList<Sprite>();
 		obstacles.add(new Sprite(0,250,100,50));
@@ -33,22 +39,29 @@ public class MapScreen extends Screen {
 		obstacles.add(new Sprite(300,250,200,50));
 	}
 
-
+	/**
+	 * Initializes the player field
+	 */
 	public void spawnNewMario() {
+		DrawingSurface surface = getSurface();
 		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), DRAWING_WIDTH/2-Piggy.PIGGY_WIDTH/2,50);
 	}
 
 	// The statements in the setup() function 
 	// execute once when the program begins
+	/**
+	 * Executed once the program begins, initializes all the fields related to the draw method
+	 */
 	public void setup() {
 		spawnNewMario();
 	}
 
-	// The statements in draw() are executed until the 
-	// program is stopped. Each statement is executed in 
-	// sequence and after the last line is read, the first 
-	// line is executed again.
+	/**
+	 * Draws the MapScreen on the DrawingSurface field surface
+	 */
 	public void draw() {
+		
+		DrawingSurface surface = getSurface();
 		
 		// drawing stuff
 		
@@ -81,8 +94,13 @@ public class MapScreen extends Screen {
 
 	}
 
+	/**
+	 * Event handler for mouse moved
+	 */
 	public void mouseMoved()
 	{
+		DrawingSurface surface = getSurface();
+		
 		double scaleX = surface.mouseX*DRAWING_WIDTH/surface.width;
 		double scaleY = surface.mouseY*DRAWING_HEIGHT/surface.height;
 		piggy.turnToward(scaleX, scaleY);

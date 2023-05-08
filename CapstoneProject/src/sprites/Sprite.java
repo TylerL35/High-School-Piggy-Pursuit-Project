@@ -4,7 +4,11 @@ import java.awt.geom.Rectangle2D;
 import processing.core.PApplet;
 import processing.core.PImage;
 
-
+/**
+ * This class represents a Sprite. Sprites have an image and location. They can move and draw themselves. 
+ * @author mng567
+ *
+ */
  
 public class Sprite extends Rectangle2D.Double {
 	

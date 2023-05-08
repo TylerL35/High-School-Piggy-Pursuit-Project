@@ -12,7 +12,7 @@ import sprites.Piggy;
 import sprites.Sprite;
 
 
-public class SecondScreen extends Screen {
+public class MapScreen extends Screen {
 	
 	private DrawingSurface surface;
 	
@@ -21,7 +21,7 @@ public class SecondScreen extends Screen {
 	private Piggy piggy;
 	private List<Sprite> obstacles;
 
-	public SecondScreen(DrawingSurface surface) {
+	public MapScreen(DrawingSurface surface) {
 		super(800,600);
 		this.surface = surface;
 		screenRect = new Rectangle(0,0,DRAWING_WIDTH,DRAWING_HEIGHT);

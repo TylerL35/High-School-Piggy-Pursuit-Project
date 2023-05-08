@@ -13,11 +13,26 @@ public class Sprite extends Rectangle2D.Double {
 	private double dir;
 	// CONSTRUCTORS
 	
+	/**
+	 * Constructor for sprite with no image
+	 * @param x x location
+	 * @param y y location
+	 * @param w width
+	 * @param h height
+	 */
 	public Sprite(int x, int y, int w, int h) {
 		this(null, x, y, w, h);
 		dir = 0;
 	}
 	
+	/**
+	 * Constructor for sprite with image
+	 * @param img image to use for sprite
+	 * @param x x location
+	 * @param y y location
+	 * @param w width
+	 * @param h height
+	 */
 	public Sprite(PImage img, int x, int y, int w, int h) {
 		super(x,y,w,h);
 		image = img;
@@ -25,17 +40,31 @@ public class Sprite extends Rectangle2D.Double {
 	}
 	
 	
-	// METHODS	
+	/**
+	 * Moves sprite to location	
+	 * @param x x value to move to
+	 * @param y y value to move to
+	 */
 	public void moveToLocation(double x, double y) {
 		super.x = x;
 		super.y = y;
 	}
 	
+	/**
+	 * Changes x and y values by given amount
+	 * @param x change in x value
+	 * @param y change in y value
+	 */
 	public void moveByAmount(double x, double y) {
 		super.x += x;
 		super.y += y;
 	}
 	
+	/**
+	 * 
+	 * @param windowWidth
+	 * @param windowHeight
+	 */
 	public void applyWindowLimits(int windowWidth, int windowHeight) {
 		x = Math.min(x,windowWidth-width);
 		y = Math.min(y,windowHeight-height);

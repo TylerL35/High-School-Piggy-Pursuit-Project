@@ -5,44 +5,59 @@ import java.util.List;
 
 import processing.core.PImage;
 
-public class Piggy extends Sprite {
+public class Piggy extends Player {
 
 	public static final int PIGGY_WIDTH = 40;
 	public static final int PIGGY_HEIGHT = 60;
 
-	private double xVel, yVel;
-
 	public Piggy(PImage img, int x, int y) {
-		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT);
-		xVel = 0;
-		yVel = 0;
+		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 0, 0);
+
 	}
 
 	// METHODS 
 	//TYLER LEAD ON ALL
 	public void walk(int dir) {
-		xVel += .5 * dir;
+		setxVel(getxVel() + .5 * dir);
 		
 	}
 
 	public void jump() {
-		yVel -= 3;
+		setyVel(getyVel() - 3);
 	}
 
 	public void act(List<Sprite> obstacles) {
 		
-		yVel += .3;
+		setyVel(getyVel() + .3);
 		
 		for (Sprite s : obstacles)
 		{
 			if (this.intersects(s))
 			{
-				yVel = 0;
+				setyVel(0);
 			}
 		}
 		
-		x += xVel;
-		y += yVel;
+		x += super.getxVel();
+		y += super.getyVel();
+		
+	}
+
+	@Override
+	public void ability1() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void ability2() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void ability3() {
+		// TODO Auto-generated method stub
 		
 	}
 

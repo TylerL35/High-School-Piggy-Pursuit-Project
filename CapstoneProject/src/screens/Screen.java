@@ -17,6 +17,7 @@ public abstract class Screen {
 	/**
 	 * Creates a new screen with integer width and height
 	 * 
+	 * @param surface DrawingSurface to draw the screen on
 	 * @param width width of the screen
 	 * @param height height of the screen
 	 */
@@ -27,7 +28,7 @@ public abstract class Screen {
 	}
 	
 	/**
-	 * Initializes all the fields related to the draw method
+	 * Executed once the program begins, initializes all the fields related to the draw method
 	 */
 	public void setup() {
 		

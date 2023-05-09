@@ -19,7 +19,9 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 	private Screen activeScreen;
 	private ArrayList<Screen> screens;
 
-	
+	/**
+	 * Initializes variables within drawingsurface
+	 */
 	public DrawingSurface() {
 		
 		screens = new ArrayList<Screen>();
@@ -36,15 +38,24 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		activeScreen = screens.get(0);
 	}
 	
+	/**
+	 * sets window size
+	 */
 	public void settings() {
 		setSize(800,600);
 	}
 	
+	/**
+	 * initializes fields related to draw method in each screen
+	 */
 	public void setup() {
 		for (Screen s : screens)
 			s.setup();
 	}
 	
+	/**
+	 * draw method constantly being run by processing
+	 */
 	public void draw() {
 		ratioX = (float)width/activeScreen.DRAWING_WIDTH;
 		ratioY = (float)height/activeScreen.DRAWING_HEIGHT;
@@ -58,34 +69,57 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		pop();
 	}
 	
+	/**
+	 * method for when key is pressed
+	 */
 	public void keyPressed() {
 		keys.add(keyCode);
 		if (key == ESC)  // This prevents a processing program from closing on escape key
 			key = 0;
 	}
 
+	/**
+	 * method for when key is released
+	 */
 	public void keyReleased() {
 		while(keys.contains(keyCode))
 			keys.remove(Integer.valueOf(keyCode));
 		
 	}
 	
+	/**
+	 * method occurs whenever a key is pressed
+	 * @param code key pressed
+	 * @return if parameter is within an arraylist of keys
+	 */
 	public boolean isPressed(Integer code) {
 		return keys.contains(code);
 	}
 	
+	/**
+	 * run when mouse is pressed
+	 */
 	public void mousePressed() {
 		activeScreen.mousePressed();
 	}
 	
+	/**
+	 * run when mouse is moved
+	 */
 	public void mouseMoved() {
 		activeScreen.mouseMoved();
 	}
 	
+	/**
+	 * run when mouse is dragged
+	 */
 	public void mouseDragged() {
 		activeScreen.mouseDragged();
 	}
 	
+	/**
+	 * run when mouse is released
+	 */
 	public void mouseReleased() {
 		activeScreen.mouseReleased();
 	}

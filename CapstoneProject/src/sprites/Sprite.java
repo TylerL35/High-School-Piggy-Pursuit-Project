@@ -5,7 +5,8 @@ import processing.core.PApplet;
 import processing.core.PImage;
 
 /**
- * This class represents a Sprite. Sprites have an image and location. They can move and draw themselves. 
+ * Sprite is the base class for all entities that have an image and coordinate position. 
+ * A Sprite object is able to move and draw itself. 
  * @author Tyler (lead)
  *
  */

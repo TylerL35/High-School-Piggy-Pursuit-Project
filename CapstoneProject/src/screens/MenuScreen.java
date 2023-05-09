@@ -8,7 +8,7 @@ import java.awt.Rectangle;
 import core.DrawingSurface;
 
 /**
- * The MenuScreen class is used to draw the menu screen of the program
+ * This class is the main menu at the start of the game, displaying options to host or join a lobby. 
  * 
  * @author Larry
  */

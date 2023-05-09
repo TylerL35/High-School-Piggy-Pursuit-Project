@@ -4,7 +4,7 @@ import processing.core.PApplet;
 
 
 /**
- * This class is used to start the program. 
+ * This class contains the main method. 
  * @author Shelby (thanks for the example)
  *
  */

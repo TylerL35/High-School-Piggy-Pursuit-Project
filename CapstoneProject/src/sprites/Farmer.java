@@ -4,8 +4,8 @@ import java.util.List;
 import processing.core.PImage;
 
 /**
- * This class represents a Farmer. 
- * The Farmer IS-A player that with three abilities that can move and interact with other Sprites.
+ * Farmer is a subclass of Player that has abilities which allow it to interact with other Sprites in the game. 
+ * This class represents the opponent to the Piggy.  
  * @author Matthew Ng (Lead)
  */
 public class Farmer extends Player{

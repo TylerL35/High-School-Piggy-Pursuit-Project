@@ -9,7 +9,7 @@ import screens.ScreenSwitcher;
 import screens.MapScreen;
 
 /**
- * This class IS-A PApplet. It draws the current screen, displaying the game to the user. 
+ * PApplet that displays the current Screen to the user, and interprets user actions accordingly.  
  * @author Larry (Lead)
  *
  */

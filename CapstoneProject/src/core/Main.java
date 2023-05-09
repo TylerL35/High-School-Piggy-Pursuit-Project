@@ -3,7 +3,11 @@ package core;
 import processing.core.PApplet;
 
 
-
+/**
+ * This class is used to start the program. 
+ * @author Shelby (thanks for the example)
+ *
+ */
 public class Main {
 
 	public static void main(String args[]) {

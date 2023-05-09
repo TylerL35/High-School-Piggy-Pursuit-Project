@@ -1,6 +1,4 @@
 package core;
-
-
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -10,6 +8,11 @@ import screens.Screen;
 import screens.ScreenSwitcher;
 import screens.MapScreen;
 
+/**
+ * This class IS-A PApplet. It draws the current screen, displaying the game to the user. 
+ * @author Larry (Lead)
+ *
+ */
 public class DrawingSurface extends PApplet implements ScreenSwitcher {
 
 	public float ratioX, ratioY;

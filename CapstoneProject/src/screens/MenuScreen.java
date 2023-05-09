@@ -10,7 +10,7 @@ import core.DrawingSurface;
 /**
  * The MenuScreen class is used to draw the menu screen of the program
  * 
- * @author larry
+ * @author Larry
  */
 public class MenuScreen extends Screen {
 	

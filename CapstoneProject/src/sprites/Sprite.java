@@ -43,7 +43,10 @@ public class Sprite extends Rectangle2D.Double {
 		dir = 0;
 	}
 	
-	
+	public void setImg(PImage i)
+	{
+		image = i;
+	}
 	/**
 	 * Moves sprite to location	
 	 * @param x x value to move to

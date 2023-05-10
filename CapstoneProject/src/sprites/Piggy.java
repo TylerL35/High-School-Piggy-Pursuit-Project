@@ -12,18 +12,21 @@ import processing.core.PImage;
 public class Piggy extends Player {
 	public static final int PIGGY_WIDTH = 40;
 	public static final int PIGGY_HEIGHT = 60;
-
+	private PImage norm;
+	private PImage invis;
+	private boolean isInvis;
 	/**
 	 * Constructs an object of type Piggy
+	 * @param img 
 	 * @param img the image representation of this Piggy
 	 * @param x the X location
 	 * @param y the Y location
-	 * @param w the width of the image
-	 * @param h the height of the image
 	 */
-	public Piggy(PImage img, int x, int y) {
+	public Piggy(PImage img, PImage img2, int x, int y) {
 		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 0, 0);
-
+		norm = img;
+		invis = img2;
+		
 	}
 
 	public void walk(int dir) {

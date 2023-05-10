@@ -44,7 +44,7 @@ public class MapScreen extends Screen {
 	 */
 	public void spawnNewMario() {
 		DrawingSurface surface = getSurface();
-		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), DRAWING_WIDTH/2-Piggy.PIGGY_WIDTH/2,50);
+		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), surface.loadImage("img/TRANSPARENT.png"), DRAWING_WIDTH/2-Piggy.PIGGY_WIDTH/2,50);
 	}
 
 	// The statements in the setup() function 

@@ -9,6 +9,7 @@ import java.util.List;
 
 import core.DrawingSurface;
 import sprites.Piggy;
+import sprites.Player;
 import sprites.Sprite;
 
 /**
@@ -71,8 +72,9 @@ public class MapScreen extends Screen {
 			s.draw(surface);
 		}
 
-		surface.rect(100, 100, 100, 100);
-		piggy.draw(surface);
+		if (!piggy.getInvis()) {
+			piggy.draw(surface);
+		}
 
 		
 		// modifying stuff
@@ -82,11 +84,13 @@ public class MapScreen extends Screen {
 			return;
 		}
 		if (surface.isPressed(KeyEvent.VK_LEFT))
-			piggy.walk(-1);
+			piggy.walk(Player.LEFT);
 		if (surface.isPressed(KeyEvent.VK_RIGHT))
-			piggy.walk(1);
+			piggy.walk(Player.RIGHT);
 		if (surface.isPressed(KeyEvent.VK_UP))
-			piggy.jump();
+			piggy.walk(Player.UP);
+		if (surface.isPressed(KeyEvent.VK_DOWN))
+			piggy.walk(Player.DOWN);
 
 		piggy.act(obstacles);
 

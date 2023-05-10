@@ -19,7 +19,7 @@ public class Farmer extends Player{
 	 * @param h the height of the image
 	 */
 	public Farmer(PImage img, int x, int y, int w, int h) {
-		super(img, x, y, w, h, 0, 0, 0);
+		super(img, x, y, w, h, 0, 0, 0, 0.2, 1);
 		// TODO Auto-generated constructor stub
 	}
 	public void walk(int dir) {

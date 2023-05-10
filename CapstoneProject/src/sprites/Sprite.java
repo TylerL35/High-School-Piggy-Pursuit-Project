@@ -16,6 +16,7 @@ public class Sprite extends Rectangle2D.Double {
 	// FIELDS
 	private PImage image;
 	private double dir;
+	
 	// CONSTRUCTORS
 	
 	/**

@@ -14,7 +14,15 @@ public class Player extends Sprite{
 	private int cooldown3;
 	
 	//x and y velocities
+	private double accelerationFactor;
+	private double maxVelocity;
 	private double xVel, yVel;
+	
+	//static fields
+	public static final int RIGHT = 0;
+	public static final int LEFT = 1;
+	public static final int UP = 2;
+	public static final int DOWN = 3;
 	
 	/**
 	 * 
@@ -23,15 +31,17 @@ public class Player extends Sprite{
 	 * @param y y location of player
 	 * @param w width
 	 * @param h height
-	 * @param c1 coo ldown time for ability 1
+	 * @param c1 cool down time for ability 1
 	 * @param c2 cool down time for ability 2
 	 * @param c3 cool down time for ability 3
 	 */
-	public Player(PImage img, int x, int y, int w, int h, int c1, int c2, int c3) {
+	public Player(PImage img, int x, int y, int w, int h, int c1, int c2, int c3, double accelerationFactor, double maxVelocity) {
 		super(img, x, y, w, h);
 		cooldown1 = c1;
 		cooldown2 = c2;
 		cooldown3 = c3;
+		this.accelerationFactor = accelerationFactor;
+		this.maxVelocity = maxVelocity;
 		setxVel(0);
 		setyVel(0);
 	}
@@ -81,6 +91,19 @@ public class Player extends Sprite{
 	 */
 	public void setyVel(double yVel) {
 		this.yVel = yVel;
+	}
+	
+	public void setAccelerationFactor(double n) {
+		this.accelerationFactor = n;
+	}
+	public void setMaxVelocity(double n) {
+		this.maxVelocity = n;
+	}
+	public double getAccelerationFactor() {
+		return this.accelerationFactor;
+	}
+	public double getMaxVelocity() {
+		return this.maxVelocity;
 	}
 	
 

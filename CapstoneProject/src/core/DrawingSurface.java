@@ -38,7 +38,7 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		MapScreen screen2 = new MapScreen(this);
 		screens.add(screen2);
 		
-		activeScreen = screens.get(0);
+		activeScreen = screens.get(1);
 	}
 	
 	/**
@@ -67,7 +67,7 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		
 		scale(ratioX, ratioY);
 		
-		activeScreen.draw(this);
+		activeScreen.draw();
 		
 		pop();
 	}

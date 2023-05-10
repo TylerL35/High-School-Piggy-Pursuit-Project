@@ -71,6 +71,7 @@ public class MapScreen extends Screen {
 			s.draw(surface);
 		}
 
+		surface.rect(100, 100, 100, 100);
 		piggy.draw(surface);
 
 		

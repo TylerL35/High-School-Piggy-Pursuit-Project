@@ -95,6 +95,13 @@ public class Sprite extends Rectangle2D.Double {
 		if (this.x > x)
 			dir += Math.PI;
 	}
+	
+	public double getX() {
+		return this.x;
+	}
+	public double getY() {
+		return this.y;
+	}
 }
 
 

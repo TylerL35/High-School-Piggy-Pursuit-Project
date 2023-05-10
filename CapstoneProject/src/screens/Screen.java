@@ -37,9 +37,8 @@ public abstract class Screen {
 	/**
 	 * Draws the screen on a PApplet
 	 * 
-	 * @param drawer PApplet to draw on
 	 */
-	public void draw(PApplet drawer) {
+	public void draw() {
 		
 	}
 	

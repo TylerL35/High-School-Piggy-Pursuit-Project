@@ -3,9 +3,7 @@ package sprites;
 import processing.core.PImage;
 
 /**
- * This class represents an Obstacle. 
- * Obstacles are Sprites that obstruct the movement of Players. 
- * Objects of this class can be destroyed (removed from the screen they are in) by Players. 
+ * The Obstacle class is a Sprite that obstructs the movement of players. Abilities may destroy or negate this class' effects. 
  * @author Tyler (Lead)
  *
  */

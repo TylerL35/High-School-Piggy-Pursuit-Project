@@ -1,7 +1,7 @@
 package screens;
 
 /**
- * The MenuScreen class is used to draw the initial screen of the program
+ * This class is a Screen that displays the players and allows them to choose their roles before the game. 
  * 
  * @author Larry
  */

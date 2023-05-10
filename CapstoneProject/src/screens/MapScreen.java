@@ -12,9 +12,9 @@ import sprites.Piggy;
 import sprites.Sprite;
 
 /**
- * The MapScreen class is used to draw the main screen of the program
+ * The MapScreen class represents the primary game window of the program. It contains the players, obstacles, and other entities of the game. 
  * 
- * @author larry
+ * @author Larry (Lead)
  */
 public class MapScreen extends Screen {
 	

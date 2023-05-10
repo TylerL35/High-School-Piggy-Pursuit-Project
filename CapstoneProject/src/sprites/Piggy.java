@@ -1,6 +1,4 @@
 package sprites;
-
-
 import java.util.List;
 /**
  * This class represents a Piggy. 
@@ -9,6 +7,11 @@ import java.util.List;
  */
 import processing.core.PImage;
 
+/**
+ * Piggy is a subclass of Player that has abilities which allow it to interact with other Sprites in the game. 
+ * This class represents the opponent to the Farmer.
+ * @author Matthew Ng (Lead)
+ */
 public class Piggy extends Player {
 	public static final int PIGGY_WIDTH = 40;
 	public static final int PIGGY_HEIGHT = 60;

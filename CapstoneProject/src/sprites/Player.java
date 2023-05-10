@@ -2,9 +2,7 @@ package sprites;
 
 import processing.core.PImage;
 /**
- * This class represents a player. 
- * A player IS-A Sprite. 
- * It has a hitpoints field associated with it, and can move itself or use one of its three gameplay abilities. 
+ * Player is the superclass for user-controlled players that have health and various abilities. 
  * @author Tyler (Lead)
  *
  */

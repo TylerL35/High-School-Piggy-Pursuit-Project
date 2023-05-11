@@ -13,7 +13,7 @@ import processing.core.PImage;
  * @author Matthew Ng (Lead)
  */
 public class Piggy extends Player {
-	public static final int PIGGY_WIDTH = 40;
+	public static final int PIGGY_WIDTH = 70;
 	public static final int PIGGY_HEIGHT = 60;
 	
 	private PImage norm;
@@ -64,7 +64,8 @@ public class Piggy extends Player {
 		{
 			if (this.intersects(s))
 			{
-				setyVel(0);
+				super.setxVel(-super.getxVel());
+				super.setyVel(-super.getyVel());
 			}
 		}
 		

@@ -10,15 +10,15 @@ import processing.core.PImage;
  * @author Tyler (lead)
  *
  */
- 
+
 public class Sprite extends Rectangle2D.Double {
-	
+
 	// FIELDS
 	private PImage image;
 	private double dir;
-	
+
 	// CONSTRUCTORS
-	
+
 	/**
 	 * Constructor for sprite with no image
 	 * @param x x location
@@ -30,7 +30,7 @@ public class Sprite extends Rectangle2D.Double {
 		this(null, x, y, w, h);
 		dir = 0;
 	}
-	
+
 	/**
 	 * Constructor for sprite with image
 	 * @param img image to use for sprite
@@ -44,7 +44,7 @@ public class Sprite extends Rectangle2D.Double {
 		image = img;
 		dir = 0;
 	}
-	
+
 	public void setImg(PImage i)
 	{
 		image = i;
@@ -58,7 +58,7 @@ public class Sprite extends Rectangle2D.Double {
 		super.x = x;
 		super.y = y;
 	}
-	
+
 	/**
 	 * Changes x and y values by given amount
 	 * @param x change in x value
@@ -68,7 +68,7 @@ public class Sprite extends Rectangle2D.Double {
 		super.x += x;
 		super.y += y;
 	}
-	
+
 	/**
 	 * 
 	 * @param windowWidth
@@ -80,23 +80,31 @@ public class Sprite extends Rectangle2D.Double {
 		x = Math.max(0,x);
 		y = Math.max(0,y);
 	}
-	
-	
+
+
 	public void draw(PApplet g) {
+		
 		if (image != null)
-			g.image(image,(float)x,(float)y,(float)width,(float)height);
+		{
+			g.pushMatrix();
+			g.translate((float)(x+width/2), (float)(y+height/2));
+			g.rotate((float)dir);
+			g.image(image,(int)(-width/2),(int)(-height/2),(int)width,(int)height);
+			g.popMatrix();		
+		}
 		else {
 			g.fill(100);
 			g.rect((float)x,(float)y,(float)width,(float)height);
 		}
+
 	}
-	
+
 	public void turnToward(double x, double y) {
 		dir = Math.atan(((double)this.y-y)/(this.x-x));
 		if (this.x > x)
 			dir += Math.PI;
 	}
-	
+
 	public double getX() {
 		return this.x;
 	}

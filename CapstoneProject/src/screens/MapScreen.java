@@ -45,7 +45,7 @@ public class MapScreen extends Screen {
 	 */
 	public void spawnNewMario() {
 		DrawingSurface surface = getSurface();
-		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), surface.loadImage("img/TRANSPARENT.png"), DRAWING_WIDTH/2-Piggy.PIGGY_WIDTH/2,50);
+		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), surface.loadImage("img/TRANSPARENT.png"), 100,50);
 	}
 
 	// The statements in the setup() function 
@@ -83,13 +83,13 @@ public class MapScreen extends Screen {
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 			return;
 		}
-		if (surface.isPressed(KeyEvent.VK_LEFT))
+		if (surface.isPressed(KeyEvent.VK_A))
 			piggy.walk(Player.LEFT);
-		if (surface.isPressed(KeyEvent.VK_RIGHT))
+		if (surface.isPressed(KeyEvent.VK_D))
 			piggy.walk(Player.RIGHT);
-		if (surface.isPressed(KeyEvent.VK_UP))
+		if (surface.isPressed(KeyEvent.VK_W))
 			piggy.walk(Player.UP);
-		if (surface.isPressed(KeyEvent.VK_DOWN))
+		if (surface.isPressed(KeyEvent.VK_S))
 			piggy.walk(Player.DOWN);
 
 		piggy.act(obstacles);

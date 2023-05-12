@@ -11,9 +11,13 @@ import processing.core.PImage;
 public class Player extends Sprite{
 	
 	//cooldowns for abilities
-	private int cooldown1;
-	private int cooldown2;
-	private int cooldown3;
+	private final int cooldown1;
+	private final int cooldown2;
+	private final int cooldown3;
+	
+	private int cd1;
+	private int cd2;
+	private int cd3;
 	
 	//x and y velocities
 	private double accelerationFactor;
@@ -44,6 +48,9 @@ public class Player extends Sprite{
 		cooldown1 = c1;
 		cooldown2 = c2;
 		cooldown3 = c3;
+		cd1 = 0;
+		cd2 = 0;
+		cd3 = 0;
 		this.accelerationFactor = accelerationFactor;
 		this.maxVelocity = maxVelocity;
 		this.health = 100;
@@ -54,17 +61,23 @@ public class Player extends Sprite{
 	/**
 	 * Ability 1 method
 	 */
-	public void ability1() {}
+	public void ability1() {
+		cd1 = cooldown1 * 60;
+	}
 	
 	/**
 	 * Ability 2 method
 	 */
-	public void ability2() {}
+	public void ability2() {
+		cd2 = cooldown2 * 60;
+	}
 	
 	/**
 	 * Ability 3 method
 	 */
-	public void ability3() {}
+	public void ability3() {
+		cd3 = cooldown3 * 60;
+	}
 
 	/**
 	 * Getter for x velocity
@@ -123,6 +136,9 @@ public class Player extends Sprite{
 	
 	public void act(List<Sprite> obstacles)
 	{
+		
+		updateCD();
+		
 		double maxX;
 		double maxY;
 		double minX;
@@ -141,6 +157,31 @@ public class Player extends Sprite{
 	
 	public void dealDamage(int damage) {
 		this.health -= damage;
+	}
+	
+	public int getCD(int ability) {
+		if (ability == 1) {
+			return this.cd1;
+		}
+		if (ability == 2) {
+			return this.cd2;
+		}
+		if (ability == 3) {
+			return this.cd3;
+		}
+		return 0;
+	}
+	
+	public void updateCD() {
+		if (cd1 > 0) {
+			cd1 -= 1;
+		}
+		if (cd2 > 0) {
+			cd2 -= 1;
+		}
+		if (cd3 > 0) {
+			cd3 -= 1;
+		}
 	}
 
 }

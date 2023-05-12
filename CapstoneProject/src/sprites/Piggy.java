@@ -18,7 +18,7 @@ public class Piggy extends Player {
 	
 	private PImage norm;
 	private PImage invis;
-	private boolean isInvis;
+	private int invisCountdown;
 	/**
 	 * Constructs an object of type Piggy
 	 * @param img 
@@ -27,10 +27,10 @@ public class Piggy extends Player {
 	 * @param y the Y location
 	 */
 	public Piggy(PImage img, PImage img2, double x, double y) {
-		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 0, 0, 0.2, 4);
+		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 5, 0, 0.2, 4);
 		norm = img;
 		invis = img2;
-		
+		invisCountdown = 0;
 	}
 
 	public void walk(int dir) {
@@ -60,6 +60,12 @@ public class Piggy extends Player {
 		
 //		setyVel(getyVel() + .3);
 //		
+		if (invisCountdown > 0) {
+			invisCountdown -= 1;
+		}
+		if (invisCountdown == 0) {
+			setImg(norm);
+		}
 		super.act(obstacles);
 		
 		x += super.getxVel();
@@ -73,7 +79,7 @@ public class Piggy extends Player {
 	 * Upon pressing '1'
 	 */
 	public void ability1() {
-		// TODO Auto-generated method stub
+		super.ability1();
 		
 	}
 
@@ -83,7 +89,9 @@ public class Piggy extends Player {
 	 * This piggy turns invisible temporarily
 	 */
 	public void ability2() {
-		this.isInvis = true;
+		super.ability2();
+		this.invisCountdown = 120;
+		setImg(invis);
 	}
 
 	/**
@@ -92,13 +100,10 @@ public class Piggy extends Player {
 	 * This piggy dashes forward, ignoring obstructions from obstacles
 	 */
 	public void ability3() {
+		super.ability3();
 		// TODO Auto-generated method stub
 		
 	}
 	
-	public boolean getInvis() {
-		return this.isInvis;
-	}
-
 
 }

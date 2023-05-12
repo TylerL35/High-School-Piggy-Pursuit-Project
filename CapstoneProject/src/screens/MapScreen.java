@@ -73,9 +73,9 @@ public class MapScreen extends Screen {
 			s.draw(surface);
 		}
 
-		if (!piggy.getInvis()) {
-			piggy.draw(surface);
-		}
+		piggy.draw(surface);
+		
+		
 
 		
 		// modifying stuff
@@ -92,6 +92,18 @@ public class MapScreen extends Screen {
 			piggy.walk(Player.UP);
 		if (surface.isPressed(KeyEvent.VK_S))
 			piggy.walk(Player.DOWN);
+		if (surface.isPressed(49)) {
+			if (piggy.getCD(1) == 0)
+				piggy.ability1();
+		}
+		if (surface.isPressed(50)) {
+			if (piggy.getCD(2) == 0)
+				piggy.ability2();
+		}
+		if (surface.isPressed(51)) {
+			if (piggy.getCD(3) == 0)
+				piggy.ability3();
+		}
 
 		piggy.act(obstacles);
 

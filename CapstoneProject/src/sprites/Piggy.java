@@ -27,7 +27,7 @@ public class Piggy extends Player {
 	 * @param y the Y location
 	 */
 	public Piggy(PImage img, PImage img2, double x, double y) {
-		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 5, 0, 0.2, 4);
+		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 5, 5, 0.2, 4);
 		norm = img;
 		invis = img2;
 		invisCountdown = 0;
@@ -103,7 +103,9 @@ public class Piggy extends Player {
 	 */
 	public void ability3() {
 		super.ability3();
-		// TODO Auto-generated method stub
+		this.setxVel(0);
+		this.setyVel(0);
+		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);
 		
 	}
 	

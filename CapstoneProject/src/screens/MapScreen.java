@@ -56,6 +56,7 @@ public class MapScreen extends Screen {
 	public void setup() {
 		spawnNewMario();
 	}
+	
 
 	/**
 	 * Draws the MapScreen on the DrawingSurface field surface

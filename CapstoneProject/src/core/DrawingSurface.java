@@ -45,7 +45,8 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 	 * sets window size
 	 */
 	public void settings() {
-		setSize(800,600);
+		size(displayWidth, displayHeight);
+
 	}
 	
 	/**

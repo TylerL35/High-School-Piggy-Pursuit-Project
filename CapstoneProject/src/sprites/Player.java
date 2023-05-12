@@ -1,7 +1,9 @@
 package sprites;
 
+import java.awt.Color;
 import java.util.List;
 
+import processing.core.PApplet;
 import processing.core.PImage;
 /**
  * Player is the superclass for user-controlled players that have health and various abilities. 
@@ -134,6 +136,27 @@ public class Player extends Sprite{
 		yVel = -yVel;
 	}
 	
+	public void draw(PApplet g) {
+		super.draw(g);
+		g.fill(255);
+		g.strokeWeight(2);
+		g.rect((float)getX(), (float)getY(), 68, 10);
+		g.noStroke();
+		if (health < 40) {
+			g.fill(255, 0, 0);
+			g.rect((float)getX(), (float)getY(), (float)68 / 100 * health, 10);
+		} else if (health < 60) {
+			g.fill(255, 165, 0);
+			g.rect((float)getX(), (float)getY(), (float)68 / 100 * health, 10);
+		} else if (health < 80) {
+			g.fill(	255, 255, 0);
+			g.rect((float)getX(), (float)getY(), (float)68 / 100 * health, 10);
+		} else {
+			g.fill(0, 255, 127);
+			g.rect((float)getX(), (float)getY(), (float)68 / 100 * health, 10);
+		}
+	}
+	
 	public void act(List<Sprite> obstacles)
 	{
 		
@@ -157,6 +180,9 @@ public class Player extends Sprite{
 	
 	public void dealDamage(int damage) {
 		this.health -= damage;
+		if (health < 0) {
+			health = 0;
+		}
 	}
 	
 	public int getCD(int ability) {

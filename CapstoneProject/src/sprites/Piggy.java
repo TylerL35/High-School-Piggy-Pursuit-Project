@@ -58,14 +58,16 @@ public class Piggy extends Player {
 
 	public void act(List<Sprite> obstacles) {
 		
-//		setyVel(getyVel() + .3);
-//		
+		// for invisibility
 		if (invisCountdown > 0) {
 			invisCountdown -= 1;
 		}
 		if (invisCountdown == 0) {
 			setImg(norm);
 		}
+		
+		
+		
 		super.act(obstacles);
 		
 		x += super.getxVel();

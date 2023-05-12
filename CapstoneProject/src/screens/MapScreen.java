@@ -104,6 +104,9 @@ public class MapScreen extends Screen {
 			if (piggy.getCD(3) == 0)
 				piggy.ability3();
 		}
+		if (surface.isPressed(32)) {
+			piggy.dealDamage(1);
+		}
 
 		piggy.act(obstacles);
 
@@ -123,4 +126,5 @@ public class MapScreen extends Screen {
 		double scaleY = surface.mouseY*DRAWING_HEIGHT/surface.height;
 		piggy.turnToward(scaleX, scaleY);
 	}
+	
 }

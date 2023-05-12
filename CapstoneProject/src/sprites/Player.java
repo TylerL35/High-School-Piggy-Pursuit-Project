@@ -20,6 +20,8 @@ public class Player extends Sprite{
 	private double maxVelocity;
 	private double xVel, yVel;
 	
+	private int health;
+	
 	//static fields
 	public static final int RIGHT = 0;
 	public static final int LEFT = 1;
@@ -44,6 +46,7 @@ public class Player extends Sprite{
 		cooldown3 = c3;
 		this.accelerationFactor = accelerationFactor;
 		this.maxVelocity = maxVelocity;
+		this.health = 100;
 		setxVel(0);
 		setyVel(0);
 	}
@@ -130,6 +133,14 @@ public class Player extends Sprite{
 			
 			
 		}
+	}
+	
+	public int getHealth() {
+		return this.health;
+	}
+	
+	public void dealDamage(int damage) {
+		this.health -= damage;
 	}
 
 }

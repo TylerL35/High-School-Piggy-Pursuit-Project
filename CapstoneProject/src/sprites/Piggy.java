@@ -13,8 +13,8 @@ import processing.core.PImage;
  * @author Matthew Ng (Lead)
  */
 public class Piggy extends Player {
-	public static final int PIGGY_WIDTH = 70;
-	public static final int PIGGY_HEIGHT = 60;
+	public static final int PIGGY_WIDTH = 69;
+	public static final int PIGGY_HEIGHT = 57;
 	
 	private PImage norm;
 	private PImage invis;
@@ -26,7 +26,7 @@ public class Piggy extends Player {
 	 * @param x the X location
 	 * @param y the Y location
 	 */
-	public Piggy(PImage img, PImage img2, int x, int y) {
+	public Piggy(PImage img, PImage img2, double x, double y) {
 		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 0, 0, 0.2, 4);
 		norm = img;
 		invis = img2;
@@ -60,14 +60,7 @@ public class Piggy extends Player {
 		
 //		setyVel(getyVel() + .3);
 //		
-		for (Sprite s : obstacles)
-		{
-			if (this.intersects(s))
-			{
-				super.setxVel(-super.getxVel());
-				super.setyVel(-super.getyVel());
-			}
-		}
+		super.act(obstacles);
 		
 		x += super.getxVel();
 		y += super.getyVel();

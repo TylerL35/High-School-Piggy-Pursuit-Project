@@ -1,5 +1,7 @@
 package sprites;
 
+import java.util.List;
+
 import processing.core.PImage;
 /**
  * Player is the superclass for user-controlled players that have health and various abilities. 
@@ -35,7 +37,7 @@ public class Player extends Sprite{
 	 * @param c2 cool down time for ability 2
 	 * @param c3 cool down time for ability 3
 	 */
-	public Player(PImage img, int x, int y, int w, int h, int c1, int c2, int c3, double accelerationFactor, double maxVelocity) {
+	public Player(PImage img, double x, double y, int w, int h, int c1, int c2, int c3, double accelerationFactor, double maxVelocity) {
 		super(img, x, y, w, h);
 		cooldown1 = c1;
 		cooldown2 = c2;
@@ -106,5 +108,28 @@ public class Player extends Sprite{
 		return this.maxVelocity;
 	}
 	
+	public void reflectX()
+	{
+		xVel = -xVel;
+	}
+	
+	public void reflectY()
+	{
+		yVel = -yVel;
+	}
+	
+	public void act(List<Sprite> obstacles)
+	{
+		double maxX;
+		double maxY;
+		double minX;
+		double minY;
+		
+		for (Sprite s : obstacles)
+		{
+			
+			
+		}
+	}
 
 }

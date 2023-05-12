@@ -3,6 +3,7 @@ package sprites;
 import java.awt.geom.Rectangle2D;
 import processing.core.PApplet;
 import processing.core.PImage;
+import tyler.shapes.Rectangle;
 
 /**
  * Sprite is the base class for all entities that have an image and coordinate position. 
@@ -26,7 +27,7 @@ public class Sprite extends Rectangle2D.Double {
 	 * @param w width
 	 * @param h height
 	 */
-	public Sprite(int x, int y, int w, int h) {
+	public Sprite(double x, double y, double w, double h) {
 		this(null, x, y, w, h);
 		dir = 0;
 	}
@@ -39,7 +40,7 @@ public class Sprite extends Rectangle2D.Double {
 	 * @param w width
 	 * @param h height
 	 */
-	public Sprite(PImage img, int x, int y, int w, int h) {
+	public Sprite(PImage img, double x, double y, double w, double h) {
 		super(x,y,w,h);
 		image = img;
 		dir = 0;
@@ -100,11 +101,18 @@ public class Sprite extends Rectangle2D.Double {
 	}
 
 	public void turnToward(double x, double y) {
-		dir = Math.atan(((double)this.y-y)/(this.x-x));
+		dir = Math.PI + Math.atan(((double)this.y-y)/(this.x-x));
 		if (this.x > x)
 			dir += Math.PI;
+		
+		
 	}
 
+	public double getDir()
+	{
+		return dir;
+	}
+	
 	public double getX() {
 		return this.x;
 	}

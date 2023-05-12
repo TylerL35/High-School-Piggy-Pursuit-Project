@@ -92,7 +92,7 @@ public class Piggy extends Player {
 	 */
 	public void ability2() {
 		super.ability2();
-		this.invisCountdown = 120;
+		this.invisCountdown = 180;
 		setImg(invis);
 	}
 

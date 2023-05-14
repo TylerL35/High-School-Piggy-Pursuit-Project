@@ -1,0 +1,64 @@
+/**
+ * 
+ */
+package piggy.server;
+
+import static data.Constant.SERVER_PORT;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
+
+import data.Actor;
+
+/**
+ * Piggy game server, receives actions from the Piggy clients, and pushes Piggy
+ * state updates to the clients.
+ *
+ */
+public class PiggyServer {
+
+	private static ServerSocket serverSocket = null;
+	private static List<Actor> playerRoles = new ArrayList<>();
+
+	public static void main(String[] args) throws IOException {
+		playerRoles.add(Actor.FARMER);
+		playerRoles.add(Actor.PIGGY);
+		Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
+			@Override
+			public void run() {
+				shutDown();
+			}
+		}));
+
+		try {
+			serverSocket = new ServerSocket(SERVER_PORT);
+			System.out.println("Piggy server listening on port " + SERVER_PORT);
+
+			while (true) {
+				Socket socket = serverSocket.accept();
+				System.out.println("Connected from a client");
+				Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
+				new Thread(new PiggyConnection(role, socket)).start();
+			}
+		} catch (Exception e) {
+			shutDown();
+		}
+	}
+
+	public static synchronized void shutDown() {
+		if (serverSocket != null) {
+			System.out.println("Shutting down server socket");
+			try {
+				if (!serverSocket.isClosed()) {
+					serverSocket.close();
+				}
+				serverSocket = null;
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+}

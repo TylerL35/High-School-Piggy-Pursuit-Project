@@ -31,7 +31,7 @@ public class Farmer extends Player{
 		setyVel(getyVel() - 3);
 	}
 
-	public void act(List<Sprite> obstacles) {
+	public void act(List<Obstacle> obstacles) {
 		
 		setyVel(getyVel() + .3);
 		

@@ -56,7 +56,7 @@ public class Piggy extends Player {
 			}
 	}
 
-	public void act(List<Sprite> obstacles) {
+	public void act(List<Obstacle> obstacles) {
 		
 		// for invisibility
 		if (invisCountdown > 0) {

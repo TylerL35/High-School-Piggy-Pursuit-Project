@@ -163,14 +163,14 @@ public class Player extends Sprite{
 		g.text(Math.round((double)cd3 / 60) + "", (float)getX() + 60, (float)getY() + 80);
 	}
 	
-	public void act(List<Sprite> obstacles)
+	public void act(List<Obstacle> obstacles)
 	{
 		
 		updateCD();
 		
-		for (Sprite s : obstacles)
+		for (Obstacle s : obstacles)
 		{
-			ArrayList<Boolean> touched = ((Obstacle) s).sidesTouched(this);
+			ArrayList<Boolean> touched = s.sidesTouched(this);
 			if (touched.get(1) || touched.get(3))
 			{
 				yVel = - yVel;

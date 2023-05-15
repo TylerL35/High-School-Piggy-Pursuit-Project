@@ -1,6 +1,7 @@
 package sprites;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.List;
 
 import processing.core.PApplet;
@@ -167,14 +168,17 @@ public class Player extends Sprite{
 		
 		updateCD();
 		
-		double maxX;
-		double maxY;
-		double minX;
-		double minY;
-		
 		for (Sprite s : obstacles)
 		{
-			
+			ArrayList<Boolean> touched = ((Obstacle) s).sidesTouched(this);
+			if (touched.get(1) || touched.get(3))
+			{
+				yVel = - yVel;
+			}
+			if (touched.get(2) || touched.get(4))
+			{
+				xVel = -xVel;
+			}
 			
 		}
 	}

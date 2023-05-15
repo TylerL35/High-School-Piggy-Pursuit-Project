@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import core.DrawingSurface;
+import sprites.Farmer;
 import sprites.Piggy;
 import sprites.Player;
 import sprites.Sprite;
@@ -22,6 +23,7 @@ public class MapScreen extends Screen {
 	private Rectangle screenRect;
 
 	private Piggy piggy;
+	private Farmer larryji;
 	private List<Sprite> obstacles;
 
 	/**

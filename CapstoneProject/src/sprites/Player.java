@@ -171,11 +171,11 @@ public class Player extends Sprite{
 		for (Obstacle s : obstacles)
 		{
 			ArrayList<Boolean> touched = s.sidesTouched(this);
-			if (touched.get(1) || touched.get(3))
+			if (touched.get(0) || touched.get(2))
 			{
-				yVel = - yVel;
+				yVel = -yVel;
 			}
-			if (touched.get(2) || touched.get(4))
+			if (touched.get(1) || touched.get(3))
 			{
 				xVel = -xVel;
 			}

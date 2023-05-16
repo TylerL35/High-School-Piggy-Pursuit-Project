@@ -18,6 +18,7 @@ public class Obstacle extends Sprite{
 	ArrayList<Line> lines;
 	public Obstacle(PImage img, double x, double y, double w, double h) {
 		super(img, x, y, w, h);
+		lines = new ArrayList<Line>(4);
 		l1 = new Line(x, y, x + w, y);
 		l2 = new Line(x + w, y, x + w, y + h);
 		l3 = new Line(x + w, y + h, x, y+ h);
@@ -29,6 +30,21 @@ public class Obstacle extends Sprite{
 		lines.add(l4);
 	}
 
+	public Obstacle(double x, double y, double w, double h)
+	{
+		super(x, y, w, h);
+		lines = new ArrayList<Line>(4);
+		l1 = new Line(x, y, x + w, y);
+		l2 = new Line(x + w, y, x + w, y + h);
+		l3 = new Line(x + w, y + h, x, y+ h);
+		l4 = new Line(x, y + h, x, y);
+		
+		lines.add(l1);
+		lines.add(l2);
+		lines.add(l3);
+		lines.add(l4);
+	}
+	
 	public ArrayList<Boolean> sidesTouched(Player p)
 	{
 		ArrayList<Boolean> touched = new ArrayList<Boolean>(4);
@@ -58,11 +74,11 @@ public class Obstacle extends Sprite{
 		{
 			if (li1.isTouching(lines.get(i)) || li2.isTouching(lines.get(i)) || li3.isTouching(lines.get(i)) || li4.isTouching(lines.get(i)))
 			{
-				touched.set(i, true);
+				touched.add(true);
 			}
 			else
 			{
-				touched.set(i, false);
+				touched.add(false);
 			}
 
 		}

@@ -9,6 +9,7 @@ import java.util.List;
 
 import core.DrawingSurface;
 import sprites.Farmer;
+import sprites.Obstacle;
 import sprites.Piggy;
 import sprites.Player;
 import sprites.Sprite;
@@ -24,7 +25,7 @@ public class MapScreen extends Screen {
 
 	private Piggy piggy;
 	private Farmer larryji;
-	private List<Sprite> obstacles;
+	private List<Obstacle> obstacles;
 
 	/**
 	 * Creates a new MapScreen with default width and height
@@ -34,12 +35,12 @@ public class MapScreen extends Screen {
 	public MapScreen(DrawingSurface surface) {
 		super(surface, 800, 600);
 		screenRect = new Rectangle(0,0,DRAWING_WIDTH,DRAWING_HEIGHT);
-		obstacles = new ArrayList<Sprite>();
-		obstacles.add(new Sprite(0,250,100,50));
-		obstacles.add(new Sprite(700,250,100,50));
-		obstacles.add(new Sprite(200,400,400,50));
-		obstacles.add(new Sprite(375,300,50,100));
-		obstacles.add(new Sprite(300,250,200,50));
+		obstacles = new ArrayList<Obstacle>();
+		obstacles.add(new Obstacle(0,250,100,50));
+		obstacles.add(new Obstacle(700,250,100,50));
+		obstacles.add(new Obstacle(200,400,400,50));
+		obstacles.add(new Obstacle(375,300,50,100));
+		obstacles.add(new Obstacle(300,250,200,50));
 	}
 
 	/**

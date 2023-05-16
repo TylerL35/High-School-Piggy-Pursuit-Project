@@ -31,20 +31,13 @@ public class Farmer extends Player{
 		setyVel(getyVel() - 3);
 	}
 
-	public void act(List<Sprite> obstacles) {
+	public void act(List<Obstacle> obstacles) {
 		
-		setyVel(getyVel() + .3);
-		
-		for (Sprite s : obstacles)
-		{
-			if (this.intersects(s))
-			{
-				setyVel(0);
-			}
-		}
+super.act(obstacles);
 		
 		x += super.getxVel();
 		y += super.getyVel();
+		
 		
 	}
 	@Override

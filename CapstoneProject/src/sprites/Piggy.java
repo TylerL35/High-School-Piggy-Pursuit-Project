@@ -66,7 +66,7 @@ public class Piggy extends Player {
 			setImg(norm);
 		}
 		
-		
+		System.out.println(super.getDir());
 		
 		super.act(obstacles);
 		
@@ -81,7 +81,6 @@ public class Piggy extends Player {
 	 * Upon pressing '1'
 	 */
 	public void ability1() {
-		super.ability1();
 		
 	}
 

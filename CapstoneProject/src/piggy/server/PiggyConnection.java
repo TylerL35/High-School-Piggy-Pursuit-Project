@@ -82,6 +82,7 @@ public class PiggyConnection implements Runnable {
 	private void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {
 		System.out.println("Recieved add player request from " + request.hostname());
 		PiggyServer.getPlayers().add((int)request.playerID(), request.player());
+		PiggyServer.updatePlayers();
 	}
 	
 	/**

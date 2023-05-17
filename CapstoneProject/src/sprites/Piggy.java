@@ -66,8 +66,6 @@ public class Piggy extends Player {
 			setImg(norm);
 		}
 		
-		System.out.println(super.getDir());
-		
 		super.act(obstacles);
 		
 		x += super.getxVel();

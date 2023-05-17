@@ -129,12 +129,12 @@ public class Player extends Sprite{
 	
 	public void reflectX()
 	{
-		xVel = -xVel;
+		xVel = -xVel / 2;
 	}
 	
 	public void reflectY()
 	{
-		yVel = -yVel;
+		yVel = -yVel / 2;
 	}
 	
 	public void draw(PApplet g) {

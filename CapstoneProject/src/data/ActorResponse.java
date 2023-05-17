@@ -9,9 +9,14 @@ public class ActorResponse implements Serializable {
 	 */
 	private static final long serialVersionUID = -5701359306127010560L;
 	private final Actor actor;
+	private final Integer playerID;
 
-	public ActorResponse(Actor actor) {
+	public ActorResponse(Actor actor, Integer id) {
 		this.actor = actor;
+		this.playerID = id;
+	}
+	public Integer playerID() {
+		return playerID;
 	}
 
 	public Actor actor() {

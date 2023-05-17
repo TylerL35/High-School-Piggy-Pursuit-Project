@@ -36,12 +36,17 @@ public class PiggyServer {
 		try {
 			serverSocket = new ServerSocket(SERVER_PORT);
 			System.out.println("Piggy server listening on port " + SERVER_PORT);
+			
+			
+			ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 
 			while (true) {
 				Socket socket = serverSocket.accept();
 				System.out.println("Connected from a client");
 				Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
-				new Thread(new PiggyConnection(role, socket)).start();
+				PiggyConnection c = new PiggyConnection(role, connections.size() + 1, socket);
+				new Thread(c).start();
+				connections.add(c);
 			}
 		} catch (Exception e) {
 			shutDown();

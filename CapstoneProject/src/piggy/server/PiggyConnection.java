@@ -5,19 +5,26 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.Socket;
+import java.util.ArrayList;
 
 import data.Actor;
 import data.ActorRequest;
 import data.ActorResponse;
+import data.KeyPressedRequest;
+import data.KeyReleasedRequest;
 
 public class PiggyConnection implements Runnable {
 
 	private final Actor role;
+	private int id;
+	private ArrayList<Integer> keys;
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
 
-	public PiggyConnection(Actor playerRole, Socket socket) throws IOException {
+	public PiggyConnection(Actor playerRole, int id, Socket socket) throws IOException {
 		this.role = playerRole;
+		this.id = id;
+		keys = new ArrayList<Integer>();
 		input = new ObjectInputStream(socket.getInputStream());
 		output = new ObjectOutputStream(socket.getOutputStream());
 	}
@@ -30,6 +37,10 @@ public class PiggyConnection implements Runnable {
 				Object message = input.readObject();
 				if (message instanceof ActorRequest) {
 					handleActorRequest((ActorRequest) message);
+				} else if (message instanceof KeyPressedRequest) {
+					handleKeyPressedRequest((KeyPressedRequest) message);
+				} else if (message instanceof KeyReleasedRequest) {
+					handleKeyReleasedRequest((KeyReleasedRequest) message);
 				}
 			}
 		} catch (ClassNotFoundException | IOException e) {
@@ -47,6 +58,29 @@ public class PiggyConnection implements Runnable {
 	private void handleActorRequest(ActorRequest request) throws IOException {
 		System.out.println("Received actor request from " + request.hostname());
 		System.out.println("Responding with role " + this.role);
-		send(new ActorResponse(this.role));
+		send(new ActorResponse(this.role, this.id));
+	}
+	
+	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
+		System.out.println("Received key pressed request from " + request.hostname());
+		if (!keys.contains(request.keyID())) {
+			keys.add(request.keyID());
+		}
+	}
+	
+	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
+		System.out.println("Received key released request from " + request.hostname());
+		while (keys.contains(request.keyID())) {
+			keys.remove(request.keyID());
+		}
+	}
+	
+	/**
+	 * method occurs whenever a key is pressed
+	 * @param code key pressed
+	 * @return if parameter is within an arraylist of keys
+	 */
+	public boolean isPressed(Integer code) {
+		return keys.contains(code);
 	}
 }

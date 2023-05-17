@@ -5,7 +5,7 @@ package screens;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-import core.DrawingSurface;
+import piggy.client.PiggyClient;
 
 /**
  * This class is the main menu at the start of the game, displaying options to host or join a lobby. 
@@ -21,7 +21,7 @@ public class MenuScreen extends Screen {
 	 * 
 	 * @param surface DrawingSurface to draw the screen on
 	 */
-	public MenuScreen(DrawingSurface surface) {
+	public MenuScreen(PiggyClient surface) {
 		super(surface, 800, 600);
 
 		button = new Rectangle(800/2-100,600/2-50,200,100);
@@ -33,7 +33,7 @@ public class MenuScreen extends Screen {
 	 */
 	public void draw() {
 		
-		DrawingSurface surface = getSurface();
+		PiggyClient surface = getSurface();
 
 		surface.background(255,255,255);
 		
@@ -49,7 +49,7 @@ public class MenuScreen extends Screen {
 	 * Event handler for mouse pressed
 	 */
 	public void mousePressed() {
-		DrawingSurface surface = getSurface();
+		PiggyClient surface = getSurface();
 		Point p = surface.actualCoordinatesToAssumed(new Point(surface.mouseX,surface.mouseY));
 		if (button.contains(p))
 			surface.switchScreen(ScreenSwitcher.GAME_SCREEN);

@@ -11,6 +11,10 @@ import processing.core.PImage;
 public class Farmer extends Player{
 	
 	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -6201111639069630227L;
+	/**
 	 * Constructs an object of type Farmer 
 	 * @param img the image representation of this Farmer
 	 * @param x the X location

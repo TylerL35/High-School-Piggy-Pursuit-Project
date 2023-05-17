@@ -1,6 +1,5 @@
 package sprites;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +12,10 @@ import processing.core.PImage;
  */
 public class Player extends Sprite{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -3022327790266158378L;
 	//cooldowns for abilities
 	private final int cooldown1;
 	private final int cooldown2;

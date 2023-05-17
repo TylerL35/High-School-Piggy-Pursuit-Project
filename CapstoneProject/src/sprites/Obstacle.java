@@ -1,6 +1,5 @@
 package sprites;
 
-import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
 import processing.core.PImage;
@@ -14,6 +13,10 @@ import tyler.shapes.Line;
  */
 public class Obstacle extends Sprite{
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -7914521924114331409L;
 	private Line l1, l2, l3, l4;
 	ArrayList<Line> lines;
 	public Obstacle(PImage img, double x, double y, double w, double h) {

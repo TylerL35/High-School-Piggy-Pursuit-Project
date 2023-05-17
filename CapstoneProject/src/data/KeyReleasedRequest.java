@@ -7,7 +7,7 @@ public class KeyReleasedRequest implements Serializable {
 	/**
 	 * 
 	 */
-	private static final long serialVersionUID = -7021826508619561133L;
+	private static final long serialVersionUID = 2647182328723855695L;
 	private final String hostname;
 	private final Integer keyID;
 	private final Integer playerID;

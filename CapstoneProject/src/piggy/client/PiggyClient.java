@@ -13,13 +13,17 @@ import java.util.ArrayList;
 import data.Actor;
 import data.ActorRequest;
 import data.ActorResponse;
+import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import data.UpdatePlayerResponse;
 import processing.core.PApplet;
 import screens.MapScreen;
 import screens.MenuScreen;
 import screens.Screen;
 import screens.ScreenSwitcher;
+import sprites.Piggy;
+import sprites.Player;
 
 public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
@@ -28,6 +32,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private Actor actor = Actor.UNKNOWN;
 	
 	private int playerID;
+	private ArrayList<Player> players;
 	
 	public float ratioX, ratioY;
 	
@@ -38,6 +43,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		socket = new Socket(hostname, SERVER_PORT);
 		socket.setKeepAlive(true);
 		output = new ObjectOutputStream(socket.getOutputStream());
+		this.players = new ArrayList<Player>();
 	}
 
 	// Listening to data sent from the server
@@ -51,8 +57,13 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 				Object message = input.readObject();
 				if (message instanceof ActorResponse) {
 					this.actor = ((ActorResponse) message).actor();
+					if (actor == Actor.PIGGY) {
+						send(new AddPlayerRequest("127.0.0.1", new Piggy(this.loadImage("img/SURPRISEPIGGY.png"), this.loadImage("img/TRANSPARENT.png"), 100,50), playerID));
+					}
 					this.playerID = ((ActorResponse) message).playerID();
 					System.out.println("Server assigned role " + actor + " to me, player id" + playerID);
+				} else if (message instanceof UpdatePlayerResponse) {
+					this.players = ((UpdatePlayerResponse) message).players();
 				}
 			}
 		} catch (ClassNotFoundException | IOException e) {

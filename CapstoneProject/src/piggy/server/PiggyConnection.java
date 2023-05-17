@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import data.Actor;
 import data.ActorRequest;
 import data.ActorResponse;
+import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
 
@@ -20,6 +21,7 @@ public class PiggyConnection implements Runnable {
 	private ArrayList<Integer> keys;
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
+	private PiggyServer server;
 
 	public PiggyConnection(Actor playerRole, int id, Socket socket) throws IOException {
 		this.role = playerRole;
@@ -41,6 +43,8 @@ public class PiggyConnection implements Runnable {
 					handleKeyPressedRequest((KeyPressedRequest) message);
 				} else if (message instanceof KeyReleasedRequest) {
 					handleKeyReleasedRequest((KeyReleasedRequest) message);
+				} else if (message instanceof AddPlayerRequest) {
+					handleAddPlayerRequest((AddPlayerRequest) message);
 				}
 			}
 		} catch (ClassNotFoundException | IOException e) {
@@ -73,6 +77,11 @@ public class PiggyConnection implements Runnable {
 		while (keys.contains(request.keyID())) {
 			keys.remove(request.keyID());
 		}
+	}
+	
+	private void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {
+		System.out.println("Recieved add player request from " + request.hostname());
+		PiggyServer.getPlayers().add((int)request.playerID(), request.player());
 	}
 	
 	/**

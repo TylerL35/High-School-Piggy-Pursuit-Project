@@ -36,6 +36,7 @@ public class MapScreen extends Screen {
 		super(surface, 800, 600);
 		screenRect = new Rectangle(0,0,DRAWING_WIDTH,DRAWING_HEIGHT);
 		obstacles = new ArrayList<Obstacle>();
+
 		obstacles.add(new Obstacle(0,250,100,50));
 		obstacles.add(new Obstacle(700,250,100,50));
 		obstacles.add(new Obstacle(200,400,400,50));

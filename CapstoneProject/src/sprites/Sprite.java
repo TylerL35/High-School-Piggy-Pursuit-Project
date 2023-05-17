@@ -90,7 +90,7 @@ public class Sprite extends Rectangle2D.Double {
 			g.pushMatrix();
 			g.translate((float)(x+width/2), (float)(y+height/2));
 		
-			g.rotate((float)(dir + Math.PI));
+			g.rotate((float)(dir));
 			g.image(image,(int)(-width/2),(int)(-height/2),(int)width,(int)height);
 			g.popMatrix();		
 		}
@@ -102,7 +102,7 @@ public class Sprite extends Rectangle2D.Double {
 	}
 
 	public void turnToward(double x, double y) {
-		dir = Math.atan(((double)this.getCenterY()-y)/(this.getCenterX()-x));
+		dir = Math.atan(((double)this.getCenterY()-y)/(this.getCenterX()-x))  + Math.PI;
 		if (this.getCenterX() > x)
 			dir += Math.PI;
 		

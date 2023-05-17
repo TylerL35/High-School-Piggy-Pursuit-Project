@@ -50,11 +50,10 @@ public class Obstacle extends Sprite{
 		ArrayList<Boolean> touched = new ArrayList<Boolean>(4);
 		
 		double l = p.getWidth() / 2 + p.getHeight() / 2;
-		double ang1;
-		Line li1 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir(), (int) l);
-		Line li2 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir(), (int) l);
-		Line li3 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir(), (int) l);
-		Line li4 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir(), (int) l);
+		Line li1 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir() + Math.atan(p.height / p.width), (int) l);
+		Line li2 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir() + Math.PI / 2 + Math.atan(p.width / p.height), (int) l);
+		Line li3 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir() + Math.PI + Math.atan(p.height / p.width), (int) l);
+		Line li4 = Line.makeAngleLine(p.getX(), p.getY(), p.getDir() + Math.PI * 3 / 2 + Math.atan(p.width / p.height), (int) l);
 		
 		double px1 = li1.getX2();
 		double py1 = li1.getY2();

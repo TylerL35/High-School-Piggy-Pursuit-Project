@@ -3,7 +3,6 @@ package sprites;
 import java.awt.geom.Rectangle2D;
 import processing.core.PApplet;
 import processing.core.PImage;
-import tyler.shapes.Rectangle;
 
 /**
  * Sprite is the base class for all entities that have an image and coordinate position. 
@@ -14,6 +13,10 @@ import tyler.shapes.Rectangle;
 
 public class Sprite extends Rectangle2D.Double {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -3222093595953582002L;
 	// FIELDS
 	private PImage image;
 	private double dir;

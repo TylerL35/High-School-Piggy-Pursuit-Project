@@ -13,6 +13,10 @@ import processing.core.PImage;
  * @author Matthew Ng (Lead)
  */
 public class Piggy extends Player {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -1095984914083109147L;
 	public static final int PIGGY_WIDTH = 69;
 	public static final int PIGGY_HEIGHT = 57;
 	

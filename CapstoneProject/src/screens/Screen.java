@@ -1,6 +1,6 @@
 package screens;
 
-import core.DrawingSurface;
+import piggy.client.PiggyClient;
 import processing.core.PApplet;
 
 /**
@@ -10,7 +10,7 @@ import processing.core.PApplet;
  */
 public abstract class Screen {
 
-	private DrawingSurface surface;
+	private PiggyClient surface;
 	
 	public final int DRAWING_WIDTH, DRAWING_HEIGHT;
 	
@@ -21,7 +21,7 @@ public abstract class Screen {
 	 * @param width width of the screen
 	 * @param height height of the screen
 	 */
-	public Screen(DrawingSurface surface, int width, int height) {
+	public Screen(PiggyClient surface, int width, int height) {
 		this.surface = surface;
 		this.DRAWING_WIDTH = width;
 		this.DRAWING_HEIGHT = height;
@@ -75,7 +75,7 @@ public abstract class Screen {
 	 * 
 	 * @return the DrawingSurface to draw the screen on
 	 */
-	public DrawingSurface getSurface() {
+	public PiggyClient getSurface() {
 		return this.surface;
 	}
 	

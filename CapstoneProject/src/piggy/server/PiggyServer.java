@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import data.Actor;
+import data.UpdatePlayerResponse;
+import sprites.Player;
 
 /**
  * Piggy game server, receives actions from the Piggy clients, and pushes Piggy
@@ -22,6 +24,8 @@ public class PiggyServer {
 
 	private static ServerSocket serverSocket = null;
 	private static List<Actor> playerRoles = new ArrayList<>();
+	private static ArrayList<Player> players = new ArrayList<Player>();
+	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);
@@ -36,12 +40,15 @@ public class PiggyServer {
 		try {
 			serverSocket = new ServerSocket(SERVER_PORT);
 			System.out.println("Piggy server listening on port " + SERVER_PORT);
+			
 
 			while (true) {
 				Socket socket = serverSocket.accept();
 				System.out.println("Connected from a client");
 				Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
-				new Thread(new PiggyConnection(role, socket)).start();
+				PiggyConnection c = new PiggyConnection(role, connections.size() + 1, socket);
+				new Thread(c).start();
+				connections.add(c);
 			}
 		} catch (Exception e) {
 			shutDown();
@@ -61,4 +68,15 @@ public class PiggyServer {
 			}
 		}
 	}
+	
+	public static ArrayList<Player> getPlayers() {
+		return players;
+	}
+	
+	public static void updatePlayers() throws IOException {
+		for (PiggyConnection c : connections) {
+			c.send(new UpdatePlayerResponse("127.0.0.1", players));
+		}
+	}
+	
 }

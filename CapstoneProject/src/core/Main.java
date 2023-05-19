@@ -18,9 +18,8 @@ public class Main {
 		// Ask server what role am I playing in this game.
 		piggyClient.getPlayerRoleFromServer();
 		System.out.println("Piggy client actor request sent");
-		DrawingSurface drawing = new DrawingSurface();
-		PApplet.runSketch(new String[] { "" }, drawing);
-		drawing.windowResizable(false);
+		PApplet.runSketch(new String[] { "" }, piggyClient);
+		piggyClient.windowResizable(false);
 	}
 
 }

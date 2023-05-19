@@ -7,6 +7,6 @@
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="processing_core.jar"/>
-	<classpathentry kind="lib" path="finalshapesithink.jar"/>
+	<classpathentry kind="lib" path="src/tylershapes.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

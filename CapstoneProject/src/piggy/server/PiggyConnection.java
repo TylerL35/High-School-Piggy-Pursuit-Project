@@ -21,11 +21,12 @@ public class PiggyConnection implements Runnable {
 	private ArrayList<Integer> keys;
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
-	private PiggyServer server;
+	private PiggyManager manager;
 
 	public PiggyConnection(Actor playerRole, int id, Socket socket) throws IOException {
 		this.role = playerRole;
 		this.id = id;
+		this.manager = new PiggyManager(id, this);
 		keys = new ArrayList<Integer>();
 		input = new ObjectInputStream(socket.getInputStream());
 		output = new ObjectOutputStream(socket.getOutputStream());
@@ -63,6 +64,7 @@ public class PiggyConnection implements Runnable {
 		System.out.println("Received actor request from " + request.hostname());
 		System.out.println("Responding with role " + this.role);
 		send(new ActorResponse(this.role, this.id));
+		new Thread(manager).start();
 	}
 	
 	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
@@ -74,7 +76,7 @@ public class PiggyConnection implements Runnable {
 	
 	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
 		System.out.println("Received key released request from " + request.hostname());
-		while (keys.contains(request.keyID())) {
+		while (keys	.contains(request.keyID())) {
 			keys.remove(request.keyID());
 		}
 	}

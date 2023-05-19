@@ -289,5 +289,28 @@ public class Player extends Sprite{
 			cd3 -= 1;
 		}
 	}
+	
+	public void walk(int dir) {
+		if (dir == Player.RIGHT)
+			setxVel(getxVel() + getAccelerationFactor());
+			if (getxVel() > getMaxVelocity()) {
+				setxVel(getMaxVelocity());
+			}
+		if (dir == Player.LEFT)
+			setxVel(getxVel() - getAccelerationFactor());
+			if (getxVel() < -1 * getMaxVelocity()) {
+				setxVel(-1 * getMaxVelocity());
+			}
+		if (dir == Player.UP)
+			setyVel(getyVel() - getAccelerationFactor());
+			if (getyVel() < -1 * getMaxVelocity()) {
+				setyVel(-1 * getMaxVelocity());
+			}
+		if (dir == Player.DOWN)
+			setyVel(getyVel() + getAccelerationFactor());
+			if (getyVel() > getMaxVelocity()) {
+				setyVel(getMaxVelocity());
+			}
+	}
 
 }

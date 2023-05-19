@@ -3,6 +3,7 @@ package piggy.client;
 import static data.Constant.SERVER_PORT;
 
 import java.awt.Point;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -30,12 +31,12 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private final Socket socket;
 	private final ObjectOutputStream output;
 	private Actor actor = Actor.UNKNOWN;
-	
+
 	private int playerID;
 	private ArrayList<Player> players;
-	
+
 	public float ratioX, ratioY;
-	
+
 	private Screen activeScreen;
 	private ArrayList<Screen> screens;
 
@@ -49,7 +50,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	// Listening to data sent from the server
 	@Override
 	public void run() {
-		
+
 		try {
 			ObjectInputStream input = new ObjectInputStream(socket.getInputStream());
 
@@ -71,8 +72,8 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		} catch (ClassNotFoundException | IOException e) {
 			e.printStackTrace();
 		}
-		
-		
+
+
 	}
 
 	// Send actions back to the server.
@@ -90,8 +91,8 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		}
 		send(new ActorRequest("127.0.0.1"));
 	}
-	
-	
+
+
 	/**
 	 * sets window size
 	 */
@@ -99,27 +100,27 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		size(800, 600);
 
 	}
-	
+
 	/**
 	 * initializes fields related to draw method in each screen
 	 */
 	public void setup() {
-		
+
 		screens = new ArrayList<Screen>();
-		
-		
+
+
 		MenuScreen screen1 = new MenuScreen(this);
 		screens.add(screen1);
-		
+
 		MapScreen screen2 = new MapScreen(this);
 		screens.add(screen2);
-		
+
 		activeScreen = screens.get(1);
-		
+
 		for (Screen s : screens)
 			s.setup();
 	}
-	
+
 	/**
 	 * draw method constantly being run by processing
 	 */
@@ -128,14 +129,43 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		ratioY = (float)height/activeScreen.DRAWING_HEIGHT;
 
 		push();
-		
+
 		scale(ratioX, ratioY);
-		
+
+		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {
+			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+			return;
+		}
+		if (surface.isPressed(KeyEvent.VK_A))
+			piggy.walk(Player.LEFT);
+		if (surface.isPressed(KeyEvent.VK_D))
+			piggy.walk(Player.RIGHT);
+		if (surface.isPressed(KeyEvent.VK_W))
+			piggy.walk(Player.UP);
+		if (surface.isPressed(KeyEvent.VK_S))
+			piggy.walk(Player.DOWN);
+		if (surface.isPressed(49)) {
+			if (piggy.getCD(1) == 0)
+				piggy.ability1();
+		}
+		if (surface.isPressed(50)) {
+			if (piggy.getCD(2) == 0)
+				piggy.ability2();
+		}
+		if (surface.isPressed(51)) {
+			if (piggy.getCD(3) == 0)
+				piggy.ability3();
+		}
+		if (surface.isPressed(32)) {
+			piggy.dealDamage(1);
+		}
+
+
 		activeScreen.draw();
-		
+
 		pop();
 	}
-	
+
 	/**
 	 * method for when key is pressed
 	 */
@@ -161,36 +191,36 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 			e.printStackTrace();
 		}
 	}
-	
-	
+
+
 	/**
 	 * run when mouse is pressed
 	 */
 	public void mousePressed() {
 		activeScreen.mousePressed();
 	}
-	
+
 	/**
 	 * run when mouse is moved
 	 */
 	public void mouseMoved() {
 		activeScreen.mouseMoved();
 	}
-	
+
 	/**
 	 * run when mouse is dragged
 	 */
 	public void mouseDragged() {
 		activeScreen.mouseDragged();
 	}
-	
+
 	/**
 	 * run when mouse is released
 	 */
 	public void mouseReleased() {
 		activeScreen.mouseReleased();
 	}
-	
+
 	public Point assumedCoordinatesToActual(Point assumed) {
 		return new Point((int)(assumed.getX()*ratioX), (int)(assumed.getY()*ratioY));
 	}
@@ -203,5 +233,5 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	public void switchScreen(int i) {
 		activeScreen = screens.get(i);
 	}
-	
+
 }

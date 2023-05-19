@@ -23,6 +23,7 @@ import screens.MapScreen;
 import screens.MenuScreen;
 import screens.Screen;
 import screens.ScreenSwitcher;
+import sprites.Farmer;
 import sprites.Piggy;
 import sprites.Player;
 
@@ -39,6 +40,9 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	private Screen activeScreen;
 	private ArrayList<Screen> screens;
+	
+	private Piggy piggyPlayer;
+	private Farmer farmerPlayer;
 
 	public PiggyClient(String hostname) throws Exception {
 		socket = new Socket(hostname, SERVER_PORT);
@@ -61,9 +65,9 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 					this.playerID = ((ActorResponse) message).playerID();
 					System.out.println("Server assigned role " + actor + " to me, player id" + playerID);
 					if (actor == Actor.PIGGY) {
-						send(new AddPlayerRequest("127.0.0.1", new Piggy(this.loadImage("img/SURPRISEPIGGY.png"), this.loadImage("img/TRANSPARENT.png"), 100,50), playerID));
+						send(new AddPlayerRequest("127.0.0.1", piggyPlayer, playerID));
 					} else if (actor == Actor.FARMER) {
-						send(new AddPlayerRequest("127.0.0.1", new Piggy(this.loadImage("img/SURPRISEPIGGY.png"), this.loadImage("img/TRANSPARENT.png"), 100,50), playerID));
+						send(new AddPlayerRequest("127.0.0.1", farmerPlayer, playerID));
 					}
 				} else if (message instanceof UpdatePlayerResponse) {
 					this.players = ((UpdatePlayerResponse) message).players();
@@ -108,7 +112,9 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 		screens = new ArrayList<Screen>();
 
-
+		piggyPlayer = new Piggy(this.loadImage("img/SURPRISEPIGGY.png"), this.loadImage("img/TRANSPARENT.png"), 100,50);
+		farmerPlayer = new Farmer(this.loadImage("img/SURPRISEPIGGY.png"), 100,50);
+		
 		MenuScreen screen1 = new MenuScreen(this);
 		screens.add(screen1);
 
@@ -204,6 +210,10 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	@Override
 	public void switchScreen(int i) {
 		activeScreen = screens.get(i);
+	}
+	
+	public ArrayList<Player> getPlayers() {
+		return this.players;
 	}
 
 }

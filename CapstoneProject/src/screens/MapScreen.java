@@ -70,10 +70,9 @@ public class MapScreen extends Screen {
 			s.draw(surface);
 		}
 
-		piggy.draw(surface);
-		
-		
-
+		for (Player p : surface.getPlayers()) {
+			p.draw(surface);
+		}
 		
 		// modifying stuff
 

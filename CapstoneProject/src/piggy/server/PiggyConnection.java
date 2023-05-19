@@ -64,7 +64,6 @@ public class PiggyConnection implements Runnable {
 		System.out.println("Received actor request from " + request.hostname());
 		System.out.println("Responding with role " + this.role);
 		send(new ActorResponse(this.role, this.id));
-		new Thread(manager).start();
 	}
 	
 	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
@@ -85,6 +84,7 @@ public class PiggyConnection implements Runnable {
 		System.out.println("Recieved add player request from " + request.hostname());
 		PiggyServer.getPlayers().add((int)request.playerID(), request.player());
 		PiggyServer.updatePlayers();
+		new Thread(manager).start();
 	}
 	
 	/**

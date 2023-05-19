@@ -10,6 +10,9 @@ import processing.core.PImage;
  */
 public class Farmer extends Player{
 	
+	public static final int FARMER_WIDTH = 69;
+	public static final int FARMER_HEIGHT = 57;
+	
 	/**
 	 * 
 	 */
@@ -19,11 +22,9 @@ public class Farmer extends Player{
 	 * @param img the image representation of this Farmer
 	 * @param x the X location
 	 * @param y the Y location
-	 * @param w the width of the image
-	 * @param h the height of the image
 	 */
-	public Farmer(PImage img, int x, int y, int w, int h) {
-		super(img, x, y, w, h, 0, 0, 0, 0.2, 1);
+	public Farmer(PImage img, int x, int y) {
+		super(img, x, y, FARMER_WIDTH, FARMER_HEIGHT, 0, 0, 0, 0.2, 1);
 		// TODO Auto-generated constructor stub
 	}
 	public void walk(int dir) {

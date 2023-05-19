@@ -132,32 +132,32 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 		scale(ratioX, ratioY);
 
-		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {
-			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+		if (this.isPressed(KeyEvent.VK_ESCAPE)) {
+			this.switchScreen(ScreenSwitcher.MENU_SCREEN);
 			return;
 		}
-		if (surface.isPressed(KeyEvent.VK_A))
-			piggy.walk(Player.LEFT);
-		if (surface.isPressed(KeyEvent.VK_D))
-			piggy.walk(Player.RIGHT);
-		if (surface.isPressed(KeyEvent.VK_W))
-			piggy.walk(Player.UP);
-		if (surface.isPressed(KeyEvent.VK_S))
-			piggy.walk(Player.DOWN);
-		if (surface.isPressed(49)) {
-			if (piggy.getCD(1) == 0)
-				piggy.ability1();
+		if (this.isPressed(KeyEvent.VK_A))
+			players.get(playerID).walk(Player.LEFT);
+		if (this.isPressed(KeyEvent.VK_D))
+			players.get(playerID).walk(Player.RIGHT);
+		if (this.isPressed(KeyEvent.VK_W))
+			players.get(playerID).walk(Player.UP);
+		if (this.isPressed(KeyEvent.VK_S))
+			players.get(playerID).walk(Player.DOWN);
+		if (this.isPressed(49)) {
+			if (players.get(playerID).getCD(1) == 0)
+				players.get(playerID).ability1();
 		}
-		if (surface.isPressed(50)) {
-			if (piggy.getCD(2) == 0)
-				piggy.ability2();
+		if (this.isPressed(50)) {
+			if (players.get(playerID).getCD(2) == 0)
+				players.get(playerID).ability2();
 		}
-		if (surface.isPressed(51)) {
-			if (piggy.getCD(3) == 0)
-				piggy.ability3();
+		if (this.isPressed(51)) {
+			if (players.get(playerID).getCD(3) == 0)
+				players.get(playerID).ability3();
 		}
-		if (surface.isPressed(32)) {
-			piggy.dealDamage(1);
+		if (this.isPressed(32)) {
+			players.get(playerID).dealDamage(1);
 		}
 
 

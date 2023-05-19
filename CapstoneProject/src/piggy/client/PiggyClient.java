@@ -65,11 +65,15 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 					this.playerID = ((ActorResponse) message).playerID();
 					System.out.println("Server assigned role " + actor + " to me, player id" + playerID);
 					if (actor == Actor.PIGGY) {
+						System.out.println("Sending Add Piggy Request");
 						send(new AddPlayerRequest("127.0.0.1", piggyPlayer, playerID));
 					} else if (actor == Actor.FARMER) {
+						System.out.println("Sending Add Farmer Request");
 						send(new AddPlayerRequest("127.0.0.1", farmerPlayer, playerID));
 					}
 				} else if (message instanceof UpdatePlayerResponse) {
+					System.out.println("Server updated players");
+					System.out.println(((UpdatePlayerResponse) message).players().size());
 					this.players = ((UpdatePlayerResponse) message).players();
 				}
 			}

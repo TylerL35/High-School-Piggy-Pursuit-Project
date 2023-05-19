@@ -70,8 +70,9 @@ public class MapScreen extends Screen {
 			s.draw(surface);
 		}
 
-		for (Player p : surface.getPlayers()) {
-			p.draw(surface);
+		for (int i = 0; i < surface.getPlayers().size(); i++) {
+			System.out.println("Attempting to draw");
+			surface.getPlayers().get(i).draw(surface);
 		}
 		
 		// modifying stuff

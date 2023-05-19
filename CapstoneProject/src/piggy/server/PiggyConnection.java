@@ -67,22 +67,22 @@ public class PiggyConnection implements Runnable {
 	}
 	
 	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
-		System.out.println("Received key pressed request from " + request.hostname());
+//		System.out.println("Received key pressed request from " + request.hostname());
 		if (!keys.contains(request.keyID())) {
 			keys.add(request.keyID());
 		}
 	}
 	
 	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
-		System.out.println("Received key released request from " + request.hostname());
+//		System.out.println("Received key released request from " + request.hostname());
 		while (keys	.contains(request.keyID())) {
 			keys.remove(request.keyID());
 		}
 	}
 	
 	private void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {
-		System.out.println("Recieved add player request from " + request.hostname());
-		PiggyServer.getPlayers().add((int)request.playerID(), request.player());
+		System.out.println("Recieved add player request from " + request.hostname() + " player id " + id);
+		PiggyServer.getPlayers().add((int)request.playerID() - 1, request.player());
 		PiggyServer.updatePlayers();
 		new Thread(manager).start();
 	}

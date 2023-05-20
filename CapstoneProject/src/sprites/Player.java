@@ -71,6 +71,7 @@ public class Player extends Sprite{
 		prevX = x;
 		prevY = y;
 		
+		
 		double l = Math.sqrt((getWidth() / 2.0) *  (getWidth() / 2.0) + (getHeight() / 2.0) * (getHeight() / 2.0));
 		l1 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.atan(height / width), (int) l);
 		l2 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.PI / 2 + Math.atan(width / height), (int) l);
@@ -203,17 +204,15 @@ public class Player extends Sprite{
 	
 	public void act(List<Obstacle> obstacles)
 	{
-		
+		System.out.println(getDir());
 		updateCD();
 		boolean notouch = true;
 		for (Obstacle s : obstacles)
 		{
 			
 			double l = Math.sqrt((getWidth() / 2.0) *  (getWidth() / 2.0) + (getHeight() / 2.0) * (getHeight() / 2.0));
-			l1 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.PI / 2 + Math.atan(height / width), (int) l);
-			l2 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.atan(width / height), (int) l);
-			l3 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.PI / 2 + Math.atan(height / width), (int) l);
-			l4 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.PI + Math.atan(width / height), (int) l);
+			l1 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.atan(this.getHeight() / this.getWidth()), (int) l);
+
 			
 			double px1 = l1.getX2();
 			double py1 = l1.getY2();
@@ -223,11 +222,11 @@ public class Player extends Sprite{
 			double py3 = l3.getY2();
 			double px4 = l4.getX2();
 			double py4 = l4.getY2();
-			
-			l1 = new Line(px1, py1, px2, py2);
-			l2 = new Line(px2, py2, px3, py3);
-			l3 = new Line(px3, py3, px4, py4);
-			l4 = new Line(px4, py4, px1, py1);
+//			
+//			l1 = new Line(px1, py1, px2, py2);
+//			l2 = new Line(px2, py2, px3, py3);
+//			l3 = new Line(px3, py3, px4, py4);
+//			l4 = new Line(px4, py4, px1, py1);
 			
 			ArrayList<Boolean> touched = s.sidesTouched(l1, l2, l3, l4);
 			

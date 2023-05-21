@@ -58,9 +58,10 @@ public class Piggy extends Player {
 			setyVel(getMaxVelocity());
 		}
 	}
+	
 
 	@Override
-	public void act(List<Obstacle> obstacles) {
+	public void act() {
 
 		// for invisibility
 		if (invisCountdown > 0) {
@@ -69,11 +70,8 @@ public class Piggy extends Player {
 		if (invisCountdown == 0) {
 			isVisible = true;
 		}
-
-		super.act(obstacles);
-
-		x += super.getxVel();
-		y += super.getyVel();
+		
+		super.act();
 
 	}
 

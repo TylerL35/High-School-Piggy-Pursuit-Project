@@ -69,24 +69,31 @@ public class PiggyServer {
 		}
 	}
 
-	public static ArrayList<Player> getPlayers() {
+	public synchronized static ArrayList<Player> getPlayers() {
 		return players;
 	}
 
-	public static void addPlayer(AddPlayerRequest addPlayerRequest) {
+	public synchronized static void addPlayer(AddPlayerRequest addPlayerRequest) {
 		for (Player player : players) {
 			if (player.getPlayerId() == addPlayerRequest.playerID()) {
-				throw new RuntimeException("Received add player request with an existing player ID.");
+				System.out.println("Received add player request with an existing player ID.");
+				return;
 			}
 		}
 		players.add(addPlayerRequest.player());
+		try {
+			updatePlayers();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 	public static synchronized void updatePlayers() throws IOException {
 		System.out.println("Send update players to all connections size = " + connections.size());
 		UpdatePlayerResponse response = new UpdatePlayerResponse("127.0.0.1", players);
 		for (PiggyConnection c : connections) {
-			System.out.println("Send update player response to connection " + c.id() + " : " + response);
+//			System.out.println("Send update player response to connection " + c.id() + " : " + response);
 			c.send(response);
 		}
 	}

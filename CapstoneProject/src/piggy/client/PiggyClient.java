@@ -43,7 +43,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private ArrayList<Screen> screens;
 
 	private Piggy piggyPlayer;
-	private Farmer farmerPlayer;
+	private Piggy farmerPlayer;
 
 	public PiggyClient(String hostname) throws Exception {
 		socket = new Socket(hostname, SERVER_PORT);
@@ -96,14 +96,13 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 						}
 					}).start();
 				} else if (message instanceof UpdatePlayerResponse) {
-					System.out.println("Server updated players");
-					System.out.println(((UpdatePlayerResponse) message).players().size());
+//					System.out.println("Server updated players");
 					UpdatePlayerResponse updatePlayerResponse = ((UpdatePlayerResponse) message);
-					System.out.println("UpdatePlayerResponse = " + updatePlayerResponse);
+//					System.out.println("UpdatePlayerResponse = " + updatePlayerResponse);
 					synchronized (this) {
-						System.out.println("before players update players = " + this.players);
+//						System.out.println("before players update players = " + this.players);
 						this.players = updatePlayerResponse.players();
-						System.out.println("after players update players = " + this.players);
+//						System.out.println("after players update players = " + this.players);
 					}
 				}
 			}
@@ -147,7 +146,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 		Image.loadImages(this);
 		piggyPlayer = new Piggy(this.playerID, 100.0, 50.0);
-		farmerPlayer = new Farmer(this.playerID, 100.0, 50.0);
+		farmerPlayer = new Piggy(this.playerID, 200.0, 50.0);
 
 		isAppletSetupCalled = true;
 		System.out.println("PiggyClient.setup isAppletSetupCalled = true");
@@ -169,6 +168,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	 */
 	@Override
 	public void draw() {
+		System.out.println("DRAWING SOMETHING NEW MONKEY");
 		ratioX = (float) width / activeScreen.DRAWING_WIDTH;
 		ratioY = (float) height / activeScreen.DRAWING_HEIGHT;
 
@@ -283,7 +283,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	}
 
 	public synchronized ArrayList<Player> getPlayers() {
-		System.out.println("players = " + this.players);
+//		System.out.println("players = " + this.players);
 		return this.players;
 	}
 

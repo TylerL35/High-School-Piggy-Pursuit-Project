@@ -21,8 +21,6 @@ public class MapScreen extends Screen {
 
 	private Rectangle screenRect;
 
-	private Piggy piggy;
-	private Farmer farmer;
 	private List<Obstacle> obstacles;
 
 	/**
@@ -72,7 +70,7 @@ public class MapScreen extends Screen {
 		}
 
 		for (Player player : surface.getPlayers()) {
-			System.out.println("Attempting to draw");
+//			player.interactWithObstacles(obstacles);
 			player.draw(surface);
 		}
 
@@ -105,8 +103,6 @@ public class MapScreen extends Screen {
 //		if (surface.isPressed(32)) {
 //			piggy.dealDamage(1);
 //		}
-
-		// piggy.act(obstacles);
 
 		// if (!screenRect.intersects(piggy))
 		// piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"),

@@ -1,11 +1,14 @@
 package piggy.server;
 
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import data.Actor;
 import data.ActorRequest;
@@ -13,6 +16,7 @@ import data.ActorResponse;
 import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import sprites.Player;
 
 public class PiggyConnection implements Runnable {
 
@@ -74,16 +78,15 @@ public class PiggyConnection implements Runnable {
 	}
 
 	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
-//		System.out.println("Received key released request from " + request.hostname());
+		System.out.println("Received key released request from " + request.hostname());
 		while (keys.contains(request.keyID())) {
 			keys.remove(request.keyID());
 		}
 	}
 
-	private void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {
+	private synchronized void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {
 		System.out.println("Recieved add player request: " + request);
 		PiggyServer.addPlayer(request);
-		PiggyServer.updatePlayers();
 		new Thread(manager).start();
 	}
 

@@ -44,12 +44,9 @@ public class Farmer extends Player {
 	}
 
 	@Override
-	public void act(List<Obstacle> obstacles) {
+	public void act() {
 
-		super.act(obstacles);
-
-		x += super.getxVel();
-		y += super.getyVel();
+		super.act();
 
 	}
 

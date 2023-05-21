@@ -25,6 +25,7 @@ public class PiggyManager implements Runnable {
 	private PiggyConnection connection;
 
 	public PiggyManager(int id, PiggyConnection connection) {
+		System.out.println("MANAGER CREATED");
 		this.id = id;
 		this.connection = connection;
 	}
@@ -32,12 +33,15 @@ public class PiggyManager implements Runnable {
 	// Listen to events sent by the Piggy client in this connection
 	@Override
 	public void run() {
-
-		Timer timer = new Timer(); 
-		timer.schedule( new TimerTask() 
-		{ 
-		    public void run() { 
-		    	ArrayList<Player> players = PiggyServer.getPlayers();
+		long lastTime = System.nanoTime();
+		final double ns = 1000000000.0 / 60.0;
+		double delta = 0;
+		while (true) {
+			long now = System.nanoTime();
+			delta += (now - lastTime) / ns;
+			lastTime = now;
+			while (delta >= 1) {
+				ArrayList<Player> players = PiggyServer.getPlayers();
 				if (connection.isPressed(KeyEvent.VK_A))
 					players.get(id).walk(Player.LEFT);
 				if (connection.isPressed(KeyEvent.VK_D))
@@ -61,13 +65,15 @@ public class PiggyManager implements Runnable {
 				if (connection.isPressed(32)) {
 					players.get(id).dealDamage(1);
 				}
+				
+				players.get(id).act();
+				
 				try {
 					PiggyServer.updatePlayers();
 				} catch (IOException e) {
 					e.printStackTrace();
 				}
-		    	
-		    } 
-		}, 0, 60*(1000*1));
+			}
+		}
 	}
 }

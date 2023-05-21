@@ -7,28 +7,31 @@ import sprites.Player;
 public class AddPlayerRequest implements Serializable {
 
 	/**
-	 * 
+	 * Auto generated serial version UID
 	 */
 	private static final long serialVersionUID = 1064969104559081037L;
 	private final String hostname;
 	private final Player player;
-	private final Integer playerID;
 
-	public AddPlayerRequest(String hostname, Player player, Integer playerID) {
+	public AddPlayerRequest(String hostname, Player player) {
 		this.hostname = hostname;
 		this.player = player;
-		this.playerID = playerID;
 	}
 
 	public Player player() {
 		return this.player;
 	}
 
-	public Integer playerID() {
-		return this.playerID;
+	public int playerID() {
+		return this.player.getPlayerId();
 	}
-	
+
 	public String hostname() {
 		return this.hostname;
+	}
+
+	@Override
+	public String toString() {
+		return "hostname=" + hostname + ", player=" + player;
 	}
 }

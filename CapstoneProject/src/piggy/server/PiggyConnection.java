@@ -65,34 +65,39 @@ public class PiggyConnection implements Runnable {
 		System.out.println("Responding with role " + this.role);
 		send(new ActorResponse(this.role, this.id));
 	}
-	
+
 	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
 //		System.out.println("Received key pressed request from " + request.hostname());
 		if (!keys.contains(request.keyID())) {
 			keys.add(request.keyID());
 		}
 	}
-	
+
 	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
 //		System.out.println("Received key released request from " + request.hostname());
-		while (keys	.contains(request.keyID())) {
+		while (keys.contains(request.keyID())) {
 			keys.remove(request.keyID());
 		}
 	}
-	
+
 	private void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {
-		System.out.println("Recieved add player request from " + request.hostname() + " player id " + id);
-		PiggyServer.getPlayers().add((int)request.playerID() - 1, request.player());
+		System.out.println("Recieved add player request: " + request);
+		PiggyServer.addPlayer(request);
 		PiggyServer.updatePlayers();
 		new Thread(manager).start();
 	}
-	
+
 	/**
 	 * method occurs whenever a key is pressed
+	 * 
 	 * @param code key pressed
 	 * @return if parameter is within an arraylist of keys
 	 */
 	public boolean isPressed(Integer code) {
 		return keys.contains(code);
 	}
+
+	public int id() {
+		return id;
+	};
 }

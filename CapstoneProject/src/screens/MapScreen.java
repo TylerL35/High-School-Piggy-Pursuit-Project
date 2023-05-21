@@ -1,9 +1,6 @@
 package screens;
 
-
 import java.awt.Rectangle;
-import java.awt.Shape;
-import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,12 +12,13 @@ import sprites.Player;
 import sprites.Sprite;
 
 /**
- * The MapScreen class represents the primary game window of the program. It contains the players, obstacles, and other entities of the game. 
+ * The MapScreen class represents the primary game window of the program. It
+ * contains the players, obstacles, and other entities of the game.
  * 
  * @author Larry (Lead)
  */
 public class MapScreen extends Screen {
-	
+
 	private Rectangle screenRect;
 
 	private Piggy piggy;
@@ -34,47 +32,50 @@ public class MapScreen extends Screen {
 	 */
 	public MapScreen(PiggyClient surface) {
 		super(surface, 800, 600);
-		screenRect = new Rectangle(0,0,DRAWING_WIDTH,DRAWING_HEIGHT);
+		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
 		obstacles = new ArrayList<Obstacle>();
 
-		obstacles.add(new Obstacle(0,250,100,50));
-		obstacles.add(new Obstacle(700,250,100,50));
-		obstacles.add(new Obstacle(200,400,400,50));
-		obstacles.add(new Obstacle(375,300,50,100));
-		obstacles.add(new Obstacle(300,250,200,50));
+		obstacles.add(new Obstacle(0, 250, 100, 50));
+		obstacles.add(new Obstacle(700, 250, 100, 50));
+		obstacles.add(new Obstacle(200, 400, 400, 50));
+		obstacles.add(new Obstacle(375, 300, 50, 100));
+		obstacles.add(new Obstacle(300, 250, 200, 50));
 	}
-	
-	// The statements in the setup() function 
+
+	// The statements in the setup() function
 	// execute once when the program begins
 	/**
-	 * Executed once the program begins, initializes all the fields related to the draw method
+	 * Executed once the program begins, initializes all the fields related to the
+	 * draw method
 	 */
+	@Override
 	public void setup() {
 		PiggyClient surface = getSurface();
-		piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), surface.loadImage("img/TRANSPARENT.png"), 100,50);
+		// piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"),
+		// surface.loadImage("img/TRANSPARENT.png"), 100,50);
 	}
-	
 
 	/**
 	 * Draws the MapScreen on the PiggyClient field surface
 	 */
+	@Override
 	public void draw() {
-		
+
 		PiggyClient surface = getSurface();
-		
+
 		// drawing stuff
-		
-		surface.background(0,255,255);   
+
+		surface.background(0, 255, 255);
 
 		for (Sprite s : obstacles) {
 			s.draw(surface);
 		}
 
-		for (int i = 0; i < surface.getPlayers().size(); i++) {
+		for (Player player : surface.getPlayers()) {
 			System.out.println("Attempting to draw");
-			surface.getPlayers().get(i).draw(surface);
+			player.draw(surface);
 		}
-		
+
 		// modifying stuff
 
 //		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {
@@ -105,23 +106,25 @@ public class MapScreen extends Screen {
 //			piggy.dealDamage(1);
 //		}
 
-		piggy.act(obstacles);
+		// piggy.act(obstacles);
 
-		if (!screenRect.intersects(piggy))
-			piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"), surface.loadImage("img/TRANSPARENT.png"), 100,50);
+		// if (!screenRect.intersects(piggy))
+		// piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"),
+		// surface.loadImage("img/TRANSPARENT.png"), 100,
+		// 50);
 
 	}
 
 	/**
 	 * Event handler for mouse moved
 	 */
-	public void mouseMoved()
-	{
+	@Override
+	public void mouseMoved() {
 		PiggyClient surface = getSurface();
-		
-		double scaleX = surface.mouseX*DRAWING_WIDTH/surface.width;
-		double scaleY = surface.mouseY*DRAWING_HEIGHT/surface.height;
-		piggy.turnToward(scaleX, scaleY);
+
+		double scaleX = surface.mouseX * DRAWING_WIDTH / surface.width;
+		double scaleY = surface.mouseY * DRAWING_HEIGHT / surface.height;
+		// piggy.turnToward(scaleX, scaleY);
 	}
-	
+
 }

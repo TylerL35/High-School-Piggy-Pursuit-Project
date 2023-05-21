@@ -1,15 +1,15 @@
 package sprites;
+
 import java.util.List;
-/**
- * This class represents a Piggy. 
- * The Piggy IS-A player that with three abilities that can move and interact with other Sprites.
- * @author Matthew Ng (Lead)
- */
-import processing.core.PImage;
+
+import data.Actor;
+import data.Image;
 
 /**
- * Piggy is a subclass of Player that has abilities which allow it to interact with other Sprites in the game. 
- * This class represents the opponent to the Farmer.
+ * Piggy is a subclass of Player that has abilities which allow it to interact
+ * with other Sprites in the game. This class represents the opponent to the
+ * Farmer.
+ * 
  * @author Matthew Ng (Lead)
  */
 public class Piggy extends Player {
@@ -17,98 +17,100 @@ public class Piggy extends Player {
 	 * 
 	 */
 	private static final long serialVersionUID = -1095984914083109147L;
-	public static final int PIGGY_WIDTH = 69;
-	public static final int PIGGY_HEIGHT = 57;
-	
-	private PImage norm;
-	private PImage invis;
+
 	private int invisCountdown;
+	private boolean isVisible;
+
 	/**
 	 * Constructs an object of type Piggy
-	 * @param img 
-	 * @param img the image representation of this Piggy
-	 * @param x the X location
-	 * @param y the Y location
+	 * 
+	 * @param playerId the id of this player
+	 * @param x        the X location
+	 * @param y        the Y location
 	 */
-	public Piggy(PImage img, PImage img2, double x, double y) {
-		super(img, x, y, PIGGY_WIDTH, PIGGY_HEIGHT, 0, 5, 5, 0.2, 4);
-		norm = img;
-		invis = img2;
+	public Piggy(int playerId, double x, double y) {
+		super(playerId, x, y, Image.of(Actor.PIGGY, true).width(), Image.of(Actor.PIGGY, true).height(), 0, 5, 5, 0.2,
+				4);
+		isVisible = true;
 		invisCountdown = 0;
 	}
 
+	@Override
 	public void walk(int dir) {
 		if (dir == Player.RIGHT)
 			setxVel(getxVel() + getAccelerationFactor());
-			if (getxVel() > getMaxVelocity()) {
-				setxVel(getMaxVelocity());
-			}
+		if (getxVel() > getMaxVelocity()) {
+			setxVel(getMaxVelocity());
+		}
 		if (dir == Player.LEFT)
 			setxVel(getxVel() - getAccelerationFactor());
-			if (getxVel() < -1 * getMaxVelocity()) {
-				setxVel(-1 * getMaxVelocity());
-			}
+		if (getxVel() < -1 * getMaxVelocity()) {
+			setxVel(-1 * getMaxVelocity());
+		}
 		if (dir == Player.UP)
 			setyVel(getyVel() - getAccelerationFactor());
-			if (getyVel() < -1 * getMaxVelocity()) {
-				setyVel(-1 * getMaxVelocity());
-			}
+		if (getyVel() < -1 * getMaxVelocity()) {
+			setyVel(-1 * getMaxVelocity());
+		}
 		if (dir == Player.DOWN)
 			setyVel(getyVel() + getAccelerationFactor());
-			if (getyVel() > getMaxVelocity()) {
-				setyVel(getMaxVelocity());
-			}
+		if (getyVel() > getMaxVelocity()) {
+			setyVel(getMaxVelocity());
+		}
 	}
 
+	@Override
 	public void act(List<Obstacle> obstacles) {
-		
+
 		// for invisibility
 		if (invisCountdown > 0) {
 			invisCountdown -= 1;
 		}
 		if (invisCountdown == 0) {
-			setImg(norm);
+			isVisible = true;
 		}
-		
+
 		super.act(obstacles);
-		
+
 		x += super.getxVel();
 		y += super.getyVel();
-		
+
 	}
 
 	/**
-	 * Mudball ability
-	 * Throws a mudball that slows down the Farmer
-	 * Upon pressing '1'
+	 * Mudball ability Throws a mudball that slows down the Farmer Upon pressing '1'
 	 */
+	@Override
 	public void ability1() {
-		
+
 	}
 
 	/**
-	 * Camo ability
-	 * Upon '2'
-	 * This piggy turns invisible temporarily
+	 * Camo ability Upon '2' This piggy turns invisible temporarily
 	 */
+	@Override
 	public void ability2() {
 		super.ability2();
 		this.invisCountdown = 180;
-		setImg(invis);
+		isVisible = false;
 	}
 
 	/**
-	 * Roll/Dash ability
-	 * Upon '3'
-	 * This piggy dashes forward, ignoring obstructions from obstacles
+	 * Roll/Dash ability Upon '3' This piggy dashes forward, ignoring obstructions
+	 * from obstacles
 	 */
+	@Override
 	public void ability3() {
 		super.ability3();
 		this.setxVel(0);
 		this.setyVel(0);
 		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);
-		
+
 	}
-	
+
+	@Override
+	Image getImage() {
+		return Image.of(Actor.PIGGY, isVisible);
+	}
 
 }

@@ -2,6 +2,7 @@ package data;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 import sprites.Player;
 
@@ -22,8 +23,14 @@ public class UpdatePlayerResponse implements Serializable {
 	public ArrayList<Player> players() {
 		return this.players;
 	}
-	
+
 	public String hostname() {
 		return this.hostname;
+	}
+
+	@Override
+	public String toString() {
+		return "hostname=" + hostname + ", players=["
+				+ players.stream().map(i -> i == null ? "null" : i.toString()).collect(Collectors.joining(", ")) + "]";
 	}
 }

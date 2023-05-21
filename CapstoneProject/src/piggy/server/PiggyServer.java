@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import data.Actor;
+import data.AddPlayerRequest;
 import data.UpdatePlayerResponse;
 import sprites.Player;
 
@@ -40,13 +41,12 @@ public class PiggyServer {
 		try {
 			serverSocket = new ServerSocket(SERVER_PORT);
 			System.out.println("Piggy server listening on port " + SERVER_PORT);
-			
 
 			while (true) {
 				Socket socket = serverSocket.accept();
 				System.out.println("Connected from a client");
 				Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
-				PiggyConnection c = new PiggyConnection(role, connections.size() + 1, socket);
+				PiggyConnection c = new PiggyConnection(role, connections.size(), socket);
 				new Thread(c).start();
 				connections.add(c);
 			}
@@ -68,15 +68,27 @@ public class PiggyServer {
 			}
 		}
 	}
-	
+
 	public static ArrayList<Player> getPlayers() {
 		return players;
 	}
-	
-	public static void updatePlayers() throws IOException {
+
+	public static void addPlayer(AddPlayerRequest addPlayerRequest) {
+		for (Player player : players) {
+			if (player.getPlayerId() == addPlayerRequest.playerID()) {
+				throw new RuntimeException("Received add player request with an existing player ID.");
+			}
+		}
+		players.add(addPlayerRequest.player());
+	}
+
+	public static synchronized void updatePlayers() throws IOException {
+		System.out.println("Send update players to all connections size = " + connections.size());
+		UpdatePlayerResponse response = new UpdatePlayerResponse("127.0.0.1", players);
 		for (PiggyConnection c : connections) {
-			c.send(new UpdatePlayerResponse("127.0.0.1", players));
+			System.out.println("Send update player response to connection " + c.id() + " : " + response);
+			c.send(response);
 		}
 	}
-	
+
 }

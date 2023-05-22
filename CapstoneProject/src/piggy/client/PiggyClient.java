@@ -14,6 +14,7 @@ import data.Actor;
 import data.ActorRequest;
 import data.ActorResponse;
 import data.AddPlayerRequest;
+import data.Data;
 import data.Image;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
@@ -23,7 +24,6 @@ import screens.MapScreen;
 import screens.MenuScreen;
 import screens.Screen;
 import screens.ScreenSwitcher;
-import sprites.Farmer;
 import sprites.Piggy;
 import sprites.Player;
 
@@ -60,7 +60,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 			ObjectInputStream input = new ObjectInputStream(socket.getInputStream());
 
 			while (true) {
-				Object message = input.readObject();
+				Object message = input.readUnshared();
 				if (message instanceof ActorResponse) {
 					this.actor = ((ActorResponse) message).actor();
 					this.playerID = ((ActorResponse) message).playerID();
@@ -95,14 +95,16 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 							}
 						}
 					}).start();
-				} else if (message instanceof UpdatePlayerResponse) {
-//					System.out.println("Server updated players");
-					UpdatePlayerResponse updatePlayerResponse = ((UpdatePlayerResponse) message);
-//					System.out.println("UpdatePlayerResponse = " + updatePlayerResponse);
-					synchronized (this) {
-//						System.out.println("before players update players = " + this.players);
+				} else if (message instanceof Data) {
+					Data receivedData = (Data) message;
+					switch (receivedData.type()) {
+					case UPDATE_PLAYER_RESPONSE: {
+						UpdatePlayerResponse updatePlayerResponse = ((UpdatePlayerResponse) receivedData.data());
 						this.players = updatePlayerResponse.players();
-//						System.out.println("after players update players = " + this.players);
+					}
+						break;
+					default:
+						throw new RuntimeException("Invalid data type received: " + receivedData.type());
 					}
 				}
 			}
@@ -168,7 +170,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	 */
 	@Override
 	public void draw() {
-		System.out.println("DRAWING SOMETHING NEW MONKEY");
+		// System.out.println("DRAWING SOMETHING NEW MONKEY");
 		ratioX = (float) width / activeScreen.DRAWING_WIDTH;
 		ratioY = (float) height / activeScreen.DRAWING_HEIGHT;
 

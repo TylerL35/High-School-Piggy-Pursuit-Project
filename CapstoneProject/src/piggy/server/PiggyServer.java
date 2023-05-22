@@ -13,6 +13,8 @@ import java.util.List;
 
 import data.Actor;
 import data.AddPlayerRequest;
+import data.Data;
+import data.DataType;
 import data.UpdatePlayerResponse;
 import sprites.Player;
 
@@ -90,11 +92,14 @@ public class PiggyServer {
 	}
 
 	public static synchronized void updatePlayers() throws IOException {
-		System.out.println("Send update players to all connections size = " + connections.size());
+		// System.out.println("Send update players to all connections size = " +
+		// connections.size());
 		UpdatePlayerResponse response = new UpdatePlayerResponse("127.0.0.1", players);
+		Data data = new Data(DataType.UPDATE_PLAYER_RESPONSE, response);
 		for (PiggyConnection c : connections) {
-//			System.out.println("Send update player response to connection " + c.id() + " : " + response);
-			c.send(response);
+			// System.out.println(
+			// "Send update player response to connection " + c.id() + " : " + response);
+			c.send(data);
 		}
 	}
 

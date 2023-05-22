@@ -12,12 +12,14 @@ public class UpdatePlayerResponse implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 7449003688606471523L;
+	private final long timestamp;
 	private final String hostname;
 	private final ArrayList<Player> players;
 
 	public UpdatePlayerResponse(String hostname, ArrayList<Player> players) {
+		this.timestamp = System.currentTimeMillis();
 		this.hostname = hostname;
-		this.players = players;
+		this.players = new ArrayList<>(players);
 	}
 
 	public ArrayList<Player> players() {
@@ -30,7 +32,7 @@ public class UpdatePlayerResponse implements Serializable {
 
 	@Override
 	public String toString() {
-		return "hostname=" + hostname + ", players=["
+		return "ts=" + timestamp + " hostname=" + hostname + ", players=["
 				+ players.stream().map(i -> i == null ? "null" : i.toString()).collect(Collectors.joining(", ")) + "]";
 	}
 }

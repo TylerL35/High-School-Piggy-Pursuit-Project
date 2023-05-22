@@ -3,6 +3,7 @@ package sprites;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
+import processing.core.PApplet;
 import processing.core.PImage;
 import tyler.shapes.Circle;
 import tyler.shapes.Line;
@@ -33,6 +34,15 @@ public class Obstacle extends Sprite{
 		l3 = new Line(x + w, y + h, x, y+ h);
 		l4 = new Line(x, y + h, x, y);
 	
+	}
+	
+	public void draw(PApplet g) {
+		super.draw(g);
+
+		l1.draw(g);
+		l2.draw(g);
+		l3.draw(g);
+		l4.draw(g);
 	}
 	
 	public ArrayList<Boolean> sidesTouched(Circle c)

@@ -174,11 +174,6 @@ public class Player extends Sprite{
 		g.text(Math.round((double)cd1 / 60) + "", (float)getX(), (float)getY() + 80);
 		g.text(Math.round((double)cd2 / 60) + "", (float)getX() + 30, (float)getY() + 80);
 		g.text(Math.round((double)cd3 / 60) + "", (float)getX() + 60, (float)getY() + 80);
-
-		g.push();
-		g.noFill();
-		hBox.draw(g);
-		g.pop();
 		
 	}
 
@@ -208,11 +203,8 @@ public class Player extends Sprite{
 					reflectX();
 					notouch = false;
 				}
-
 			}
-
 		}
-		
 		if (notouch)
 		{
 			prevX = this.getX();

@@ -194,21 +194,25 @@ public class Player extends Sprite{
 		{
 			
 			ArrayList<Boolean> touched = s.sidesTouched(hBox);
+			if (touched != null)
+			{
+				if (touched.get(0) || touched.get(2))
+				{
+					super.moveToLocation(prevX, prevY);
+					reflectY();
+					notouch = false;
+				}
+				if (touched.get(1) || touched.get(3))
+				{
+					super.moveToLocation(prevX, prevY);
+					reflectX();
+					notouch = false;
+				}
 
-			if (touched.get(0) || touched.get(2))
-			{
-				System.out.println("bounce");
-				super.moveToLocation(prevX, prevY);
-				notouch = false;
-			}
-			if (touched.get(1) || touched.get(3))
-			{
-				System.out.println("bounce");
-				super.moveToLocation(prevX, prevY);
-				notouch = false;
 			}
 
 		}
+		
 		if (notouch)
 		{
 			prevX = this.getX();

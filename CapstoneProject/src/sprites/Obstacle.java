@@ -38,29 +38,47 @@ public class Obstacle extends Sprite{
 	public ArrayList<Boolean> sidesTouched(Circle c)
 	{
 		ArrayList<Boolean> touched = new ArrayList<Boolean>(4);
-		double cx = c.getX();
-		double cy = c.getY();
-		
-		if (Point2D.distance(cx, cy, cx, l1.getY()) <= c.getRad())
-			touched.add(true);
-		else 
-			touched.add(false);
-		
-		if (Point2D.distance(cx, cy, l2.getX(), cy) <= c.getRad())
-			touched.add(true);
-		else 
-			touched.add(false);
-		
-		if (Point2D.distance(cx, cy, cx, l3.getY()) <= c.getRad())
-			touched.add(true);
-		else 
-			touched.add(false);
-		
-		if (Point2D.distance(cx, cy, l4.getX(), cy) <= c.getRad())
-			touched.add(true);
-		else 
-			touched.add(false);
-		
-		return touched;
+		double cDX = Math.abs(c.getX() - this.getCenterX());
+	    double cDY = Math.abs(c.getY() - this.getCenterY());
+
+	    if (cDX > (this.width/2 + c.getRad())) 
+	    	return null;
+	    if (cDY > (this.height/2 + c.getRad())) 
+	    	return null;
+
+	    double cornerDistanceSQ = (cDX - this.width/2) * (cDX - this.width/2)+
+                (cDY - this.height/2) * (cDY - this.height/2);
+	    
+	    if (cDX <= (this.width/2) || cDY <= (this.height/2) || cornerDistanceSQ <= (c.getRad() * c.getRad())) 
+	    {
+	    	if (c.getY() < this.getCenterY() - this.height / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+	    	
+	    	if (c.getX() > this.getCenterX() + this.width / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+
+	    	if (c.getY() > this.getCenterY() + this.height / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+	    	
+	    	if (c.getX() < this.getCenterX() - this.width / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+	    }
+	    else 
+	    {
+	    	return null;
+	    }
+	    
+	   
+	    return touched;
+
+	    
 	}
 }

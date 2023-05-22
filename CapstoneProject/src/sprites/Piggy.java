@@ -102,7 +102,7 @@ public class Piggy extends Player {
 		super.ability3();
 		this.setxVel(0);
 		this.setyVel(0);
-		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);
+		this.moveToLocation(getX() + Math.cos(getDir()) * 200, getY() + Math.sin(getDir()) * 200);
 		
 	}
 	

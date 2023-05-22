@@ -56,7 +56,7 @@ public class Image {
 		Image visiblePiggy = new Image(piggyImage, PIGGY_WIDTH, PIGGY_HEIGHT);
 		visibleImageByActor.put(Actor.PIGGY, visiblePiggy);
 
-		PImage invisiblePiggyImage = pApplet.loadImage("img/SURPRISEPIGGY.png");
+		PImage invisiblePiggyImage = pApplet.loadImage("img/TRANSPARENT.png");
 		Image invisiblePiggy = new Image(invisiblePiggyImage, PIGGY_WIDTH, PIGGY_HEIGHT);
 		invisibleImageByActor.put(Actor.PIGGY, invisiblePiggy);
 	}

@@ -1,9 +1,11 @@
 package screens;
 
 import java.awt.Rectangle;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import data.MouseMovedRequest;
 import piggy.client.PiggyClient;
 import sprites.Farmer;
 import sprites.Obstacle;
@@ -18,6 +20,8 @@ import sprites.Sprite;
  * @author Larry (Lead)
  */
 public class MapScreen extends Screen {
+	
+	private String hostname;
 
 	private Rectangle screenRect;
 
@@ -38,6 +42,8 @@ public class MapScreen extends Screen {
 		obstacles.add(new Obstacle(200, 400, 400, 50));
 		obstacles.add(new Obstacle(375, 300, 50, 100));
 		obstacles.add(new Obstacle(300, 250, 200, 50));
+		
+		hostname = "127.0.0.1";
 	}
 
 	// The statements in the setup() function
@@ -120,7 +126,13 @@ public class MapScreen extends Screen {
 
 		double scaleX = surface.mouseX * DRAWING_WIDTH / surface.width;
 		double scaleY = surface.mouseY * DRAWING_HEIGHT / surface.height;
-		// piggy.turnToward(scaleX, scaleY);
+		try {
+			surface.send(new MouseMovedRequest(hostname, scaleX, scaleY));
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		//piggy.turnToward(scaleX, scaleY);
 	}
 
 }

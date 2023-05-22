@@ -51,7 +51,8 @@ public class PiggyManager implements Runnable {
 			if (connection.isPressed(32)) {
 				players.get(id).dealDamage(1);
 			}
-
+			
+			players.get(id).turnToward(connection.mouseX(), connection.mouseY());
 			players.get(id).act();
 
 			try {

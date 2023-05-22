@@ -16,6 +16,7 @@ import data.ActorResponse;
 import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import data.MouseMovedRequest;
 import sprites.Player;
 
 public class PiggyConnection implements Runnable {
@@ -26,11 +27,16 @@ public class PiggyConnection implements Runnable {
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
 	private PiggyManager manager;
+	
+	private double mouseX;
+	private double mouseY;
 
 	public PiggyConnection(Actor playerRole, int id, Socket socket) throws IOException {
 		this.role = playerRole;
 		this.id = id;
 		this.manager = new PiggyManager(id, this);
+		this.mouseX = 0;
+		this.mouseY = 0;
 		keys = new ArrayList<Integer>();
 		input = new ObjectInputStream(socket.getInputStream());
 		output = new ObjectOutputStream(socket.getOutputStream());
@@ -50,6 +56,8 @@ public class PiggyConnection implements Runnable {
 					handleKeyReleasedRequest((KeyReleasedRequest) message);
 				} else if (message instanceof AddPlayerRequest) {
 					handleAddPlayerRequest((AddPlayerRequest) message);
+				} else if (message instanceof MouseMovedRequest) {
+					handleMouseMovedRequest((MouseMovedRequest) message);
 				}
 			}
 		} catch (ClassNotFoundException | IOException e) {
@@ -78,7 +86,7 @@ public class PiggyConnection implements Runnable {
 	}
 
 	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
-		System.out.println("Received key released request from " + request.hostname());
+//		System.out.println("Received key released request from " + request.hostname());
 		while (keys.contains(request.keyID())) {
 			keys.remove(request.keyID());
 		}
@@ -88,6 +96,15 @@ public class PiggyConnection implements Runnable {
 		System.out.println("Recieved add player request: " + request);
 		PiggyServer.addPlayer(request);
 		new Thread(manager).start();
+	}
+	
+	private synchronized void handleMouseMovedRequest(MouseMovedRequest request) throws IOException {
+		// System.out.println("Recieved mouse moved request: " + request);
+		
+//		PiggyServer.getPlayers().get(id).turnToward(request.mouseX(), request.mouseY());
+//		PiggyServer.updatePlayers();
+		this.mouseX = (double)request.mouseX();
+		this.mouseY = (double)request.mouseY();
 	}
 
 	/**
@@ -103,4 +120,12 @@ public class PiggyConnection implements Runnable {
 	public int id() {
 		return id;
 	};
+	
+	public double mouseX() {
+		return this.mouseX();
+	}
+	
+	public double mouseY() {
+		return this.mouseY();
+	}
 }

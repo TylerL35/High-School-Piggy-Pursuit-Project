@@ -217,6 +217,7 @@ public abstract class Player extends Sprite {
 	}
 	
 	public void act() {
+		this.updateCD();
 		x += getxVel();
 		y += getyVel();
 	}

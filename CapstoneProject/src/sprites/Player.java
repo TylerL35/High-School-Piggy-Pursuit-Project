@@ -6,6 +6,7 @@ import java.util.List;
 
 import processing.core.PApplet;
 import processing.core.PImage;
+import tyler.shapes.Circle;
 import tyler.shapes.Line;
 
 /**
@@ -14,33 +15,33 @@ import tyler.shapes.Line;
  *
  */
 public class Player extends Sprite{
-	
+
 	//cooldowns for abilities
 	private final int cooldown1;
 	private final int cooldown2;
 	private final int cooldown3;
-	
+
 	private int cd1;
 	private int cd2;
 	private int cd3;
-	
+
 	//x and y velocities
 	private double accelerationFactor;
 	private double maxVelocity;
 	private double xVel, yVel;
-	
+
 	private double prevX, prevY;
-	
+
 	private int health;
-	
-	private Line l1, l2, l3, l4;
-	
+
+	Circle hBox;
+
 	//static fields
 	public static final int RIGHT = 0;
 	public static final int LEFT = 1;
 	public static final int UP = 2;
 	public static final int DOWN = 3;
-	
+
 	/**
 	 * 
 	 * @param img image to use for player
@@ -67,42 +68,25 @@ public class Player extends Sprite{
 		setyVel(0);
 		prevX = x;
 		prevY = y;
-		
-		double l = Math.sqrt((getWidth() / 2.0) *  (getWidth() / 2.0) + (getHeight() / 2.0) * (getHeight() / 2.0));
-		l1 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.atan(height / width), (int) l);
-		l2 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.PI / 2 + Math.atan(width / height), (int) l);
-		l3 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.PI + Math.atan(height / width), (int) l);
-		l4 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.PI * 3 / 2 + Math.atan(width / height), (int) l);
-		
-		double px1 = l1.getX2();
-		double py1 = l1.getY2();
-		double px2 = l2.getX2();
-		double py2 = l2.getY2();
-		double px3 = l3.getX2();
-		double py3 = l3.getY2();
-		double px4 = l4.getX2();
-		double py4 = l4.getY2();
-		
-		l1 = new Line(px1, py1, px2, py2);
-		l2 = new Line(px2, py2, px3, py3);
-		l3 = new Line(px3, py3, px4, py4);
-		l4 = new Line(px4, py4, px1, py1);
+
+		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
+
 	}
-	
+
 	/**
 	 * Ability 1 method
 	 */
 	public void ability1() {
 		cd1 = cooldown1 * 60;
 	}
-	
+
 	/**
 	 * Ability 2 method
 	 */
 	public void ability2() {
 		cd2 = cooldown2 * 60;
 	}
-	
+
 	/**
 	 * Ability 3 method
 	 */
@@ -141,7 +125,7 @@ public class Player extends Sprite{
 	public void setyVel(double yVel) {
 		this.yVel = yVel;
 	}
-	
+
 	public void setAccelerationFactor(double n) {
 		this.accelerationFactor = n;
 	}
@@ -154,19 +138,19 @@ public class Player extends Sprite{
 	public double getMaxVelocity() {
 		return this.maxVelocity;
 	}
-	
+
 	public void reflectX()
 	{
 		xVel = -xVel / 2;
 	}
-	
+
 	public void reflectY()
 	{
 		yVel = -yVel / 2;
 	}
-	
+
 	public void draw(PApplet g) {
-		
+
 		super.draw(g);
 		g.fill(255);
 		g.strokeWeight(2);
@@ -190,78 +174,60 @@ public class Player extends Sprite{
 		g.text(Math.round((double)cd1 / 60) + "", (float)getX(), (float)getY() + 80);
 		g.text(Math.round((double)cd2 / 60) + "", (float)getX() + 30, (float)getY() + 80);
 		g.text(Math.round((double)cd3 / 60) + "", (float)getX() + 60, (float)getY() + 80);
+
+		g.push();
+		g.noFill();
+		hBox.draw(g);
+		g.pop();
 		
-		
-		l1.draw(g);
-		l2.draw(g);
-		l3.draw(g);
-		l4.draw(g);
 	}
-	
+
 	public void act(List<Obstacle> obstacles)
 	{
-		
+
 		updateCD();
 		boolean notouch = true;
+		
+		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getHeight() / 2);
+		
 		for (Obstacle s : obstacles)
 		{
 			
-			double l = Math.sqrt((getWidth() / 2.0) *  (getWidth() / 2.0) + (getHeight() / 2.0) * (getHeight() / 2.0));
-			l1 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.PI / 2 + Math.atan(height / width), (int) l);
-			l2 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.atan(width / height), (int) l);
-			l3 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.PI / 2 + Math.atan(height / width), (int) l);
-			l4 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() + Math.PI + Math.atan(width / height), (int) l);
-			
-			double px1 = l1.getX2();
-			double py1 = l1.getY2();
-			double px2 = l2.getX2();
-			double py2 = l2.getY2();
-			double px3 = l3.getX2();
-			double py3 = l3.getY2();
-			double px4 = l4.getX2();
-			double py4 = l4.getY2();
-			
-			l1 = new Line(px1, py1, px2, py2);
-			l2 = new Line(px2, py2, px3, py3);
-			l3 = new Line(px3, py3, px4, py4);
-			l4 = new Line(px4, py4, px1, py1);
-			
-			ArrayList<Boolean> touched = s.sidesTouched(l1, l2, l3, l4);
-			
+			ArrayList<Boolean> touched = s.sidesTouched(hBox);
+
 			if (touched.get(0) || touched.get(2))
 			{
-				
-				yVel = -yVel;
+				System.out.println("bounce");
 				super.moveToLocation(prevX, prevY);
 				notouch = false;
 			}
 			if (touched.get(1) || touched.get(3))
 			{
-				
-				xVel = -xVel;
+				System.out.println("bounce");
 				super.moveToLocation(prevX, prevY);
 				notouch = false;
 			}
-			
+
 		}
 		if (notouch)
 		{
 			prevX = this.getX();
 			prevY = this.getY();
+			
 		}
 	}
-	
+
 	public int getHealth() {
 		return this.health;
 	}
-	
+
 	public void dealDamage(int damage) {
 		this.health -= damage;
 		if (health < 0) {
 			health = 0;
 		}
 	}
-	
+
 	public int getCD(int ability) {
 		if (ability == 1) {
 			return this.cd1;
@@ -274,7 +240,7 @@ public class Player extends Sprite{
 		}
 		return 0;
 	}
-	
+
 	public void updateCD() {
 		if (cd1 > 0) {
 			cd1 -= 1;

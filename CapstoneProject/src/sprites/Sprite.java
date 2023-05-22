@@ -102,11 +102,15 @@ public class Sprite extends Rectangle2D.Double {
 	}
 
 	public void turnToward(double x, double y) {
-		dir = Math.atan(((double)this.getCenterY()-y)/(this.getCenterX()-x))  + Math.PI;
+		dir = Math.atan(((double)this.getCenterY()-y)/(this.getCenterX()-x));
 		if (this.getCenterX() > x)
 			dir += Math.PI;
 		
-		
+		if (dir < 0)
+		{
+			dir = Math.PI * 2 + dir;
+		}
+
 	}
 
 	public double getDir()

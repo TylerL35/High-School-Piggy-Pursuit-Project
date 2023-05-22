@@ -4,6 +4,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
 import processing.core.PImage;
+import tyler.shapes.Circle;
 import tyler.shapes.Line;
 
 
@@ -15,52 +16,51 @@ import tyler.shapes.Line;
 public class Obstacle extends Sprite{
 
 	private Line l1, l2, l3, l4;
-	ArrayList<Line> lines;
 	public Obstacle(PImage img, double x, double y, double w, double h) {
 		super(img, x, y, w, h);
-		lines = new ArrayList<Line>(4);
 		l1 = new Line(x, y, x + w, y);
 		l2 = new Line(x + w, y, x + w, y + h);
 		l3 = new Line(x + w, y + h, x, y+ h);
 		l4 = new Line(x, y + h, x, y);
 		
-		lines.add(l1);
-		lines.add(l2);
-		lines.add(l3);
-		lines.add(l4);
 	}
 
 	public Obstacle(double x, double y, double w, double h)
 	{
 		super(x, y, w, h);
-		lines = new ArrayList<Line>(4);
 		l1 = new Line(x, y, x + w, y);
 		l2 = new Line(x + w, y, x + w, y + h);
 		l3 = new Line(x + w, y + h, x, y+ h);
 		l4 = new Line(x, y + h, x, y);
-		
-		lines.add(l1);
-		lines.add(l2);
-		lines.add(l3);
-		lines.add(l4);
+	
 	}
 	
-	public ArrayList<Boolean> sidesTouched(Line l1, Line l2, Line l3, Line l4)
+	public ArrayList<Boolean> sidesTouched(Circle c)
 	{
 		ArrayList<Boolean> touched = new ArrayList<Boolean>(4);
+		double cx = c.getX();
+		double cy = c.getY();
 		
-		for (int i = 0; i < 4; i++)
-		{
-			if (l1.isTouching(lines.get(i)) || l2.isTouching(lines.get(i)) || l3.isTouching(lines.get(i)) || l4.isTouching(lines.get(i)))
-			{
-				touched.add(true);
-			}
-			else
-			{
-				touched.add(false);
-			}
-
-		}
+		if (Point2D.distance(cx, cy, cx, l1.getY()) <= c.getRad())
+			touched.add(true);
+		else 
+			touched.add(false);
+		
+		if (Point2D.distance(cx, cy, l2.getX(), cy) <= c.getRad())
+			touched.add(true);
+		else 
+			touched.add(false);
+		
+		if (Point2D.distance(cx, cy, cx, l3.getY()) <= c.getRad())
+			touched.add(true);
+		else 
+			touched.add(false);
+		
+		if (Point2D.distance(cx, cy, l4.getX(), cy) <= c.getRad())
+			touched.add(true);
+		else 
+			touched.add(false);
+		
 		return touched;
 	}
 }

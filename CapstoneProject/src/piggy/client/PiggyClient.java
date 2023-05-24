@@ -64,6 +64,10 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		this.players = new ArrayList<Player>();
 		gameReady = false;
 	}
+	
+	public void settings() {
+		super.setSize(800, 600);
+	}
 
 	// Listening to data sent from the server
 	@Override
@@ -144,14 +148,6 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	}
 
 	/**
-	 * sets window size
-	 */
-	@Override
-	public void settings() {
-		size(this.displayWidth, this.displayHeight);
-	}
-
-	/**
 	 * initializes fields related to draw method in each screen
 	 */
 	@Override
@@ -179,7 +175,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		MapScreen screen2 = new MapScreen(this);
 		screens.add(screen2);
 
-		activeScreen = screens.get(1);
+		activeScreen = screens.get(0);
 
 		for (Screen s : screens)
 			s.setup();

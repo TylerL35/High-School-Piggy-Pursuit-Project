@@ -33,12 +33,12 @@ public class MapScreen extends Screen {
 	 * @param surface PiggyClient to draw the screen on
 	 */
 	public MapScreen(PiggyClient surface) {
-		super(surface, surface.displayWidth, surface.displayHeight);
+		super(surface, 800, 600);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
 		obstacles = new ArrayList<Obstacle>();
 
-		obstacles.add(new Obstacle(0, 250, 100, 50));
-		obstacles.add(new Obstacle(700, 250, 100, 50));
+		obstacles.add(new Obstacle(0, 250, 100, 200));
+		obstacles.add(new Obstacle(700, 250, 100, 200));
 		obstacles.add(new Obstacle(200, 400, 400, 50));
 		obstacles.add(new Obstacle(375, 300, 50, 100));
 		obstacles.add(new Obstacle(300, 250, 200, 50));

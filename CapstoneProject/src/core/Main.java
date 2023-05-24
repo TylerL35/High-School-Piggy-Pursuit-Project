@@ -19,7 +19,7 @@ public class Main {
 		piggyClient.getPlayerRoleFromServer();
 		System.out.println("Piggy client actor request sent");
 		PApplet.runSketch(new String[] { "" }, piggyClient);
-		piggyClient.windowResizable(false);
+		piggyClient.windowResizable(true);
 	}
 
 }

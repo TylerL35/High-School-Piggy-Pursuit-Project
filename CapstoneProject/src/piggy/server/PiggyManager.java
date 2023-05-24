@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import sprites.Farmer;
 import sprites.Obstacle;
 import sprites.Player;
 
@@ -41,7 +42,13 @@ public class PiggyManager implements Runnable {
 			if (connection.isPressed(KeyEvent.VK_S))
 				player.walk(Player.DOWN);
 			if (connection.isPressed(49)) {
+				
 				if (player.getCD(1) == 0) {
+					if (id == 0) {
+						player.ability1(PiggyServer.getPlayers().get(1));
+					} else if (id == 1) {
+						player.ability1(PiggyServer.getPlayers().get(0));
+					}
 //					player.ability1();
 				}
 			}

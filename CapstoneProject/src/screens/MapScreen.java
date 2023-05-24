@@ -33,7 +33,7 @@ public class MapScreen extends Screen {
 	 * @param surface PiggyClient to draw the screen on
 	 */
 	public MapScreen(PiggyClient surface) {
-		super(surface, 800, 600);
+		super(surface, surface.displayWidth, surface.displayHeight);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
 		obstacles = new ArrayList<Obstacle>();
 
@@ -126,12 +126,14 @@ public class MapScreen extends Screen {
 
 		double scaleX = surface.mouseX * DRAWING_WIDTH / surface.width;
 		double scaleY = surface.mouseY * DRAWING_HEIGHT / surface.height;
+		
 		try {
-			surface.send(new MouseMovedRequest(hostname, scaleX, scaleY));
+			surface.send(new MouseMovedRequest(hostname, Double.valueOf(scaleX), Double.valueOf(scaleY)));
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		
 		//piggy.turnToward(scaleX, scaleY);
 	}
 

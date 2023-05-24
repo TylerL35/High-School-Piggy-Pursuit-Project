@@ -22,7 +22,7 @@ public class MenuScreen extends Screen {
 	 * @param surface DrawingSurface to draw the screen on
 	 */
 	public MenuScreen(PiggyClient surface) {
-		super(surface, 800, 600);
+		super(surface, surface.displayWidth, surface.displayHeight);
 
 		button = new Rectangle(800/2-100,600/2-50,200,100);
 	}

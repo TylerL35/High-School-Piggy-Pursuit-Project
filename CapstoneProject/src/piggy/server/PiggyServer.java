@@ -102,5 +102,9 @@ public class PiggyServer {
 			c.send(data);
 		}
 	}
+	
+	public static synchronized ArrayList<PiggyConnection> getConnections() {
+		return connections;
+	}
 
 }

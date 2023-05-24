@@ -28,6 +28,7 @@ public class PiggyManager implements Runnable {
 				e1.printStackTrace();
 			}
 			ArrayList<Player> players = PiggyServer.getPlayers();
+			players.get(id).moveMouse(connection.mouseX(), connection.mouseY());
 			if (connection.isPressed(KeyEvent.VK_A))
 				players.get(id).walk(Player.LEFT);
 			if (connection.isPressed(KeyEvent.VK_D))
@@ -52,7 +53,6 @@ public class PiggyManager implements Runnable {
 				players.get(id).dealDamage(1);
 			}
 			
-			players.get(id).turnToward(connection.mouseX(), connection.mouseY());
 			players.get(id).act();
 
 			try {

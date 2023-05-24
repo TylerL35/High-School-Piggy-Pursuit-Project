@@ -37,6 +37,9 @@ public abstract class Player extends Sprite {
 	private double xVel, yVel;
 
 	private double prevX, prevY;
+	
+	private double mouseX;
+	private double mouseY;
 
 	private int health;
 
@@ -75,6 +78,8 @@ public abstract class Player extends Sprite {
 		setyVel(0);
 		prevX = x;
 		prevY = y;
+		this.mouseX = 0;
+		this.mouseY = 0;
 
 		double l = Math.sqrt((getWidth() / 2.0) * (getWidth() / 2.0) + (getHeight() / 2.0) * (getHeight() / 2.0));
 //		l1 = Line.makeAngleLine(getCenterX(), getCenterY(), getDir() - Math.atan(height / width), (int) l);
@@ -122,6 +127,7 @@ public abstract class Player extends Sprite {
 	 * Ability 3 method
 	 */
 	public void ability3() {
+		this.turnToward(this.mouseX, this.mouseY);
 		cd3 = cooldown3 * 60;
 	}
 
@@ -187,7 +193,7 @@ public abstract class Player extends Sprite {
 
 	@Override
 	public void draw(PApplet g) {
-
+		this.turnToward(this.mouseX, this.mouseY);
 		super.draw(g);
 		g.fill(255);
 		g.strokeWeight(2);
@@ -216,10 +222,29 @@ public abstract class Player extends Sprite {
 		 */
 	}
 	
+	public void moveMouse(double x, double y) {
+		this.mouseX = x;
+		this.mouseY = y;
+	}
+	
 	public void act() {
 		this.updateCD();
 		x += getxVel();
 		y += getyVel();
+		if (getxVel() > 0.05) {
+			setxVel(getxVel() - 0.05);
+		} else if (getxVel() < -0.05) {
+			setxVel(getxVel() + 0.05);
+		} else {
+			setxVel(0);
+		}
+		if (getyVel() > 0.05) {
+			setyVel(getyVel() - 0.05);
+		} else if (getyVel() < -0.05) {
+			setyVel(getyVel() + 0.05);
+		} else {
+			setyVel(0);
+		}
 	}
 
 	public void interactWithObstacles(List<Obstacle> obstacles) {
@@ -328,6 +353,6 @@ public abstract class Player extends Sprite {
 
 	@Override
 	public String toString() {
-		return "playerId=" + this.playerId + " cd2=" + this.cd2 + " super=" + super.toString();
+		return "playerId=" + this.playerId + " super=" + super.toString();
 	}
 }

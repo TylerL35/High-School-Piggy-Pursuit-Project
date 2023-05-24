@@ -122,10 +122,10 @@ public class PiggyConnection implements Runnable {
 	};
 	
 	public double mouseX() {
-		return this.mouseX();
+		return this.mouseX;
 	}
 	
 	public double mouseY() {
-		return this.mouseY();
+		return this.mouseY;
 	}
 }

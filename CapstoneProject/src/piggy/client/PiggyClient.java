@@ -44,12 +44,15 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	private Piggy piggyPlayer;
 	private Piggy farmerPlayer;
+	
+	private boolean gameReady;
 
 	public PiggyClient(String hostname) throws Exception {
 		socket = new Socket(hostname, SERVER_PORT);
 		socket.setKeepAlive(true);
 		output = new ObjectOutputStream(socket.getOutputStream());
 		this.players = new ArrayList<Player>();
+		gameReady = false;
 	}
 
 	// Listening to data sent from the server
@@ -135,7 +138,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	 */
 	@Override
 	public void settings() {
-		size(800, 600);
+		size(this.displayWidth, this.displayHeight);
 	}
 
 	/**
@@ -177,34 +180,6 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		push();
 
 		scale(ratioX, ratioY);
-//
-////		if (this.isPressed(KeyEvent.VK_ESCAPE)) {
-////			this.switchScreen(ScreenSwitcher.MENU_SCREEN);
-////			return;
-////		}
-////		if (this.isPressed(KeyEvent.VK_A))
-////			players.get(playerID).walk(Player.LEFT);
-////		if (this.isPressed(KeyEvent.VK_D))
-////			players.get(playerID).walk(Player.RIGHT);
-////		if (this.isPressed(KeyEvent.VK_W))
-////			players.get(playerID).walk(Player.UP);
-////		if (this.isPressed(KeyEvent.VK_S))
-////			players.get(playerID).walk(Player.DOWN);
-////		if (this.isPressed(49)) {
-////			if (players.get(playerID).getCD(1) == 0)
-////				players.get(playerID).ability1();
-////		}
-////		if (this.isPressed(50)) {
-////			if (players.get(playerID).getCD(2) == 0)
-////				players.get(playerID).ability2();
-////		}
-////		if (this.isPressed(51)) {
-////			if (players.get(playerID).getCD(3) == 0)
-////				players.get(playerID).ability3();
-////		}
-////		if (this.isPressed(32)) {
-////			players.get(playerID).dealDamage(1);
-////		}
 
 		activeScreen.draw();
 
@@ -217,7 +192,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	@Override
 	public void keyPressed() {
 		if (key == ESC) // This prevents a processing program from closing on escape key
-			key = 0;
+			this.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		try {
 			send(new KeyPressedRequest("127.0.0.1", keyCode, playerID));
 		} catch (IOException e) {
@@ -285,8 +260,12 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	}
 
 	public synchronized ArrayList<Player> getPlayers() {
-//		System.out.println("players = " + this.players);
 		return this.players;
 	}
+	
+	public int getPlayerID() {
+		return this.playerID;
+	}
+	
 
 }

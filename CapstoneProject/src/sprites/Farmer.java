@@ -45,9 +45,9 @@ public class Farmer extends Player {
 	}
 
 	@Override
-	public void act(ArrayList<Obstacle> obstacles) {
+	public void act() {
 
-		super.act(obstacles);
+		super.act();
 
 	}
 

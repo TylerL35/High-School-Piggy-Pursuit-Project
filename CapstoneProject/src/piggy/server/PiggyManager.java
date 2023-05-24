@@ -23,14 +23,14 @@ public class PiggyManager implements Runnable {
 	public void run() {
 		while (true) {
 			try {
-				Thread.sleep(15);
+				Thread.sleep(30);
 			} catch (InterruptedException e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
 			}
 			Player player = PiggyServer.getPlayers().get(id);
-//			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
-//			player.interactWithObstacles(obstacles);
+			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
+			player.interactWithObstacles(obstacles);
 			player.moveMouse(connection.mouseX(), connection.mouseY());
 			if (connection.isPressed(KeyEvent.VK_A))
 				player.walk(Player.LEFT);

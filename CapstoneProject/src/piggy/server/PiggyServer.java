@@ -15,6 +15,7 @@ import data.Actor;
 import data.AddPlayerRequest;
 import data.Data;
 import data.DataType;
+import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import sprites.Obstacle;
 import sprites.Player;
@@ -58,6 +59,7 @@ public class PiggyServer {
 				PiggyConnection c = new PiggyConnection(role, connections.size(), socket);
 				new Thread(c).start();
 				connections.add(c);
+				updateObstacles();
 			}
 		} catch (Exception e) {
 			shutDown();
@@ -110,6 +112,18 @@ public class PiggyServer {
 		for (PiggyConnection c : connections) {
 			// System.out.println(
 			// "Send update player response to connection " + c.id() + " : " + response);
+			c.send(data);
+		}
+	}
+	
+	public static synchronized void updateObstacles() throws IOException {
+		// System.out.println("Send update players to all connections size = " +
+		// connections.size());
+		UpdateObstacleResponse response = new UpdateObstacleResponse("127.0.0.1", obstacles);
+		Data data = new Data(DataType.UPDATE_OBSTACLE_RESPONSE, response);
+		for (PiggyConnection c : connections) {
+			// System.out.println(
+			// "Send update obstacle response to connection " + c.id() + " : " + response);
 			c.send(data);
 		}
 	}

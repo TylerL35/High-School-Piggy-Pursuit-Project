@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import processing.core.PApplet;
+import tyler.shapes.Circle;
 //import tyler.shapes.Circle;
 
 /**
@@ -44,7 +45,7 @@ public abstract class Player extends Sprite {
 
 	private int health;
 
-//	Circle hBox;
+	Circle hBox;
 
 
 	// static fields
@@ -83,7 +84,7 @@ public abstract class Player extends Sprite {
 		this.mouseX = 0;
 		this.mouseY = 0;
 
-//		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
+		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
 	}
 
 	/** Player Id */
@@ -220,35 +221,35 @@ public abstract class Player extends Sprite {
 	}
 
 	public void interactWithObstacles(List<Obstacle> obstacles) {
-//		boolean notouch = true;
-//
-//		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getHeight() / 2);
-//		for (Obstacle s : obstacles)
-//		{
-//
-//			ArrayList<Boolean> touched = s.sidesTouched(hBox);
-//			if (touched != null)
-//			{
-//				if (touched.get(0) || touched.get(2))
-//				{
-//					super.moveToLocation(prevX, prevY);
-//					reflectY();
-//					notouch = false;
-//				}
-//				if (touched.get(1) || touched.get(3))
-//				{
-//					super.moveToLocation(prevX, prevY);
-//					reflectX();
-//					notouch = false;
-//				}
-//			}
-//		}
-//		if (notouch)
-//		{
-//			prevX = this.getX();
-//			prevY = this.getY();
-//
-//		}
+		boolean notouch = true;
+
+		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getHeight() / 2);
+		for (Obstacle s : obstacles)
+		{
+
+			ArrayList<Boolean> touched = s.sidesTouched(hBox);
+			if (touched != null)
+			{
+				if (touched.get(0) || touched.get(2))
+				{
+					super.moveToLocation(prevX, prevY);
+					reflectY();
+					notouch = false;
+				}
+				if (touched.get(1) || touched.get(3))
+				{
+					super.moveToLocation(prevX, prevY);
+					reflectX();
+					notouch = false;
+				}
+			}
+		}
+		if (notouch)
+		{
+			prevX = this.getX();
+			prevY = this.getY();
+
+		}
 	}
 
 	public int getHealth() {

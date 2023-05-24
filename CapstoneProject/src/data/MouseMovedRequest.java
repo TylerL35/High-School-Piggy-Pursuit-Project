@@ -4,10 +4,11 @@ import java.io.Serializable;
 
 public class MouseMovedRequest implements Serializable {
 
+
 	/**
 	 * 
 	 */
-	private static final long serialVersionUID = 2647182328723855695L;
+	private static final long serialVersionUID = -8434724280214852663L;
 	private final String hostname;
 	private final Double mouseX;
 	private final Double mouseY;

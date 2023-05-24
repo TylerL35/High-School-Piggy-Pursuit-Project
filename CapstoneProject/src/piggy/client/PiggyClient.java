@@ -124,11 +124,11 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 						this.players = updatePlayerResponse.players();
 					}
 					break;
-//					case UPDATE_OBSTACLE_RESPONSE: {
-//						UpdateObstacleResponse updateObstacleResponse = ((UpdateObstacleResponse) receivedData.data());
-//						this.obstacles = updateObstacleResponse.obstacles();
-//					}
-//						break;
+					case UPDATE_OBSTACLE_RESPONSE: {
+						UpdateObstacleResponse updateObstacleResponse = ((UpdateObstacleResponse) receivedData.data());
+						this.obstacles = updateObstacleResponse.obstacles();
+					}
+					break;
 					default:
 						throw new RuntimeException("Invalid data type received: " + receivedData.type());
 					}

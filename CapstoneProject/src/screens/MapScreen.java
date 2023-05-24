@@ -25,8 +25,6 @@ public class MapScreen extends Screen {
 
 	private Rectangle screenRect;
 
-	private List<Obstacle> obstacles;
-
 	/**
 	 * Creates a new MapScreen with default width and height
 	 * 
@@ -35,13 +33,6 @@ public class MapScreen extends Screen {
 	public MapScreen(PiggyClient surface) {
 		super(surface, 800, 600);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
-		obstacles = new ArrayList<Obstacle>();
-
-		obstacles.add(new Obstacle(0, 250, 100, 200));
-		obstacles.add(new Obstacle(700, 250, 100, 200));
-		obstacles.add(new Obstacle(200, 400, 400, 50));
-		obstacles.add(new Obstacle(375, 300, 50, 100));
-		obstacles.add(new Obstacle(300, 250, 200, 50));
 		
 		hostname = "127.0.0.1";
 	}
@@ -71,7 +62,7 @@ public class MapScreen extends Screen {
 
 		surface.background(0, 255, 255);
 
-		for (Obstacle s : obstacles) {
+		for (Obstacle s : surface.getObstacles()) {
 			s.draw(surface);
 		}
 

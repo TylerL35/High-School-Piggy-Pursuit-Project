@@ -2,7 +2,9 @@ package piggy.server;
 
 import java.awt.event.KeyEvent;
 import java.io.IOException;
+import java.util.ArrayList;
 
+import sprites.Obstacle;
 import sprites.Player;
 
 public class PiggyManager implements Runnable {
@@ -27,6 +29,8 @@ public class PiggyManager implements Runnable {
 				e1.printStackTrace();
 			}
 			Player player = PiggyServer.getPlayers().get(id);
+			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
+			player.interactWithObstacles(obstacles);
 			player.moveMouse(connection.mouseX(), connection.mouseY());
 			if (connection.isPressed(KeyEvent.VK_A))
 				player.walk(Player.LEFT);

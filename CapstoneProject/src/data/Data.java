@@ -40,6 +40,8 @@ public class Data implements Serializable {
 			Object object = ois.readObject();
 			if (type == DataType.UPDATE_PLAYER_RESPONSE) {
 				assert (object instanceof UpdatePlayerResponse);
+			} else if (type == DataType.UPDATE_OBSTACLE_RESPONSE) {
+				assert (object instanceof UpdateObstacleResponse);
 			}
 			return object;
 		} catch (IOException | ClassNotFoundException e) {

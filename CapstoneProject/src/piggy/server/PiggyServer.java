@@ -16,6 +16,7 @@ import data.AddPlayerRequest;
 import data.Data;
 import data.DataType;
 import data.UpdatePlayerResponse;
+import sprites.Obstacle;
 import sprites.Player;
 
 /**
@@ -29,10 +30,16 @@ public class PiggyServer {
 	private static List<Actor> playerRoles = new ArrayList<>();
 	private static ArrayList<Player> players = new ArrayList<Player>();
 	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
+	private static ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
 
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);
 		playerRoles.add(Actor.PIGGY);
+		obstacles.add(new Obstacle(0, 250, 100, 200));
+		obstacles.add(new Obstacle(700, 250, 100, 200));
+		obstacles.add(new Obstacle(200, 400, 400, 50));
+		obstacles.add(new Obstacle(375, 300, 50, 100));
+		obstacles.add(new Obstacle(300, 250, 200, 50));
 		Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
 			@Override
 			public void run() {
@@ -73,6 +80,10 @@ public class PiggyServer {
 
 	public synchronized static ArrayList<Player> getPlayers() {
 		return players;
+	}
+	
+	public synchronized static ArrayList<Obstacle> getObstacles() {
+		return obstacles;
 	}
 
 	public synchronized static void addPlayer(AddPlayerRequest addPlayerRequest) {

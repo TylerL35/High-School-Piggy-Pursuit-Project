@@ -29,8 +29,8 @@ public class PiggyManager implements Runnable {
 				e1.printStackTrace();
 			}
 			Player player = PiggyServer.getPlayers().get(id);
-			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
-			player.interactWithObstacles(obstacles);
+//			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
+//			player.interactWithObstacles(obstacles);
 			player.moveMouse(connection.mouseX(), connection.mouseY());
 			if (connection.isPressed(KeyEvent.VK_A))
 				player.walk(Player.LEFT);
@@ -41,8 +41,9 @@ public class PiggyManager implements Runnable {
 			if (connection.isPressed(KeyEvent.VK_S))
 				player.walk(Player.DOWN);
 			if (connection.isPressed(49)) {
-				if (player.getCD(1) == 0)
-					player.ability1();
+				if (player.getCD(1) == 0) {
+//					player.ability1();
+				}
 			}
 			if (connection.isPressed(50)) {
 				if (player.getCD(2) == 0)

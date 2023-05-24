@@ -18,12 +18,14 @@ import data.Data;
 import data.Image;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import processing.core.PApplet;
 import screens.MapScreen;
 import screens.MenuScreen;
 import screens.Screen;
 import screens.ScreenSwitcher;
+import sprites.Obstacle;
 import sprites.Piggy;
 import sprites.Player;
 
@@ -46,6 +48,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	private int playerID;
 	private ArrayList<Player> players;
+	private ArrayList<Obstacle> obstacles;
 
 	public float ratioX, ratioY;
 
@@ -62,6 +65,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		socket.setKeepAlive(true);
 		output = new ObjectOutputStream(socket.getOutputStream());
 		this.players = new ArrayList<Player>();
+		this.obstacles = new ArrayList<Obstacle>();
 		gameReady = false;
 	}
 	
@@ -119,7 +123,12 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 						UpdatePlayerResponse updatePlayerResponse = ((UpdatePlayerResponse) receivedData.data());
 						this.players = updatePlayerResponse.players();
 					}
-						break;
+					break;
+//					case UPDATE_OBSTACLE_RESPONSE: {
+//						UpdateObstacleResponse updateObstacleResponse = ((UpdateObstacleResponse) receivedData.data());
+//						this.obstacles = updateObstacleResponse.obstacles();
+//					}
+//						break;
 					default:
 						throw new RuntimeException("Invalid data type received: " + receivedData.type());
 					}
@@ -175,7 +184,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		MapScreen screen2 = new MapScreen(this);
 		screens.add(screen2);
 
-		activeScreen = screens.get(0);
+		activeScreen = screens.get(1);
 
 		for (Screen s : screens)
 			s.setup();
@@ -278,6 +287,10 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	public int getPlayerID() {
 		return this.playerID;
+	}
+	
+	public ArrayList<Obstacle> getObstacles() {
+		return this.obstacles;
 	}
 
 }

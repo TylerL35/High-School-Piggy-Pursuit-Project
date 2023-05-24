@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.stream.Collectors;
 
 import sprites.Obstacle;
-import sprites.Player;
 
 public class UpdateObstacleResponse implements Serializable {
 

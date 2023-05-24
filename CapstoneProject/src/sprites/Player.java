@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import processing.core.PApplet;
-import tyler.shapes.Circle;
+//import tyler.shapes.Circle;
 
 /**
  * Player is the superclass for user-controlled players that have health and
@@ -44,10 +44,8 @@ public abstract class Player extends Sprite {
 
 	private int health;
 
-	Circle hBox;
+//	Circle hBox;
 
-
-	//	private Line l1, l2, l3, l4;
 
 	// static fields
 	public static final int RIGHT = 0;
@@ -85,7 +83,7 @@ public abstract class Player extends Sprite {
 		this.mouseX = 0;
 		this.mouseY = 0;
 
-		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
+//		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
 	}
 
 	/** Player Id */
@@ -210,38 +208,47 @@ public abstract class Player extends Sprite {
 
 	public void act() {
 		this.updateCD();
+		x += getxVel();
+		y += getyVel();
+		if (getxVel() > 0.05) {
+			setxVel(getxVel() - 0.05);
+		} else if (getxVel() < -0.05) {
+			setxVel(getxVel() + 0.05);
+		} else {
+			setxVel(0);
+		}
 	}
 
 	public void interactWithObstacles(List<Obstacle> obstacles) {
-		boolean notouch = true;
-
-		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getHeight() / 2);
-		for (Obstacle s : obstacles)
-		{
-
-			ArrayList<Boolean> touched = s.sidesTouched(hBox);
-			if (touched != null)
-			{
-				if (touched.get(0) || touched.get(2))
-				{
-					super.moveToLocation(prevX, prevY);
-					reflectY();
-					notouch = false;
-				}
-				if (touched.get(1) || touched.get(3))
-				{
-					super.moveToLocation(prevX, prevY);
-					reflectX();
-					notouch = false;
-				}
-			}
-		}
-		if (notouch)
-		{
-			prevX = this.getX();
-			prevY = this.getY();
-
-		}
+//		boolean notouch = true;
+//
+//		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getHeight() / 2);
+//		for (Obstacle s : obstacles)
+//		{
+//
+//			ArrayList<Boolean> touched = s.sidesTouched(hBox);
+//			if (touched != null)
+//			{
+//				if (touched.get(0) || touched.get(2))
+//				{
+//					super.moveToLocation(prevX, prevY);
+//					reflectY();
+//					notouch = false;
+//				}
+//				if (touched.get(1) || touched.get(3))
+//				{
+//					super.moveToLocation(prevX, prevY);
+//					reflectX();
+//					notouch = false;
+//				}
+//			}
+//		}
+//		if (notouch)
+//		{
+//			prevX = this.getX();
+//			prevY = this.getY();
+//
+//		}
 	}
 
 	public int getHealth() {

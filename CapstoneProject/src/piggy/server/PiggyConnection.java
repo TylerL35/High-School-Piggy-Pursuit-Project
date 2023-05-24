@@ -1,14 +1,12 @@
 package piggy.server;
 
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.HashSet;
+import java.util.Set;
 
 import data.Actor;
 import data.ActorRequest;
@@ -17,17 +15,16 @@ import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
 import data.MouseMovedRequest;
-import sprites.Player;
 
 public class PiggyConnection implements Runnable {
 
 	private final Actor role;
 	private int id;
-	private ArrayList<Integer> keys;
+	private Set<Integer> keys;
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
 	private PiggyManager manager;
-	
+
 	private double mouseX;
 	private double mouseY;
 
@@ -37,7 +34,7 @@ public class PiggyConnection implements Runnable {
 		this.manager = new PiggyManager(id, this);
 		this.mouseX = 0;
 		this.mouseY = 0;
-		keys = new ArrayList<Integer>();
+		keys = new HashSet<Integer>();
 		input = new ObjectInputStream(socket.getInputStream());
 		output = new ObjectOutputStream(socket.getOutputStream());
 	}
@@ -97,14 +94,14 @@ public class PiggyConnection implements Runnable {
 		PiggyServer.addPlayer(request);
 		new Thread(manager).start();
 	}
-	
+
 	private synchronized void handleMouseMovedRequest(MouseMovedRequest request) throws IOException {
 		// System.out.println("Recieved mouse moved request: " + request);
-		
+
 //		PiggyServer.getPlayers().get(id).turnToward(request.mouseX(), request.mouseY());
 //		PiggyServer.updatePlayers();
-		this.mouseX = (double)request.mouseX();
-		this.mouseY = (double)request.mouseY();
+		this.mouseX = request.mouseX();
+		this.mouseY = request.mouseY();
 	}
 
 	/**
@@ -120,11 +117,11 @@ public class PiggyConnection implements Runnable {
 	public int id() {
 		return id;
 	};
-	
+
 	public double mouseX() {
 		return this.mouseX;
 	}
-	
+
 	public double mouseY() {
 		return this.mouseY;
 	}

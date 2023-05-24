@@ -2,7 +2,6 @@ package piggy.server;
 
 import java.awt.event.KeyEvent;
 import java.io.IOException;
-import java.util.ArrayList;
 
 import sprites.Player;
 
@@ -27,33 +26,33 @@ public class PiggyManager implements Runnable {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
 			}
-			ArrayList<Player> players = PiggyServer.getPlayers();
-			players.get(id).moveMouse(connection.mouseX(), connection.mouseY());
+			Player player = PiggyServer.getPlayers().get(id);
+			player.moveMouse(connection.mouseX(), connection.mouseY());
 			if (connection.isPressed(KeyEvent.VK_A))
-				players.get(id).walk(Player.LEFT);
+				player.walk(Player.LEFT);
 			if (connection.isPressed(KeyEvent.VK_D))
-				players.get(id).walk(Player.RIGHT);
+				player.walk(Player.RIGHT);
 			if (connection.isPressed(KeyEvent.VK_W))
-				players.get(id).walk(Player.UP);
+				player.walk(Player.UP);
 			if (connection.isPressed(KeyEvent.VK_S))
-				players.get(id).walk(Player.DOWN);
+				player.walk(Player.DOWN);
 			if (connection.isPressed(49)) {
-				if (players.get(id).getCD(1) == 0)
-					players.get(id).ability1();
+				if (player.getCD(1) == 0)
+					player.ability1();
 			}
 			if (connection.isPressed(50)) {
-				if (players.get(id).getCD(2) == 0)
-					players.get(id).ability2();
+				if (player.getCD(2) == 0)
+					player.ability2();
 			}
 			if (connection.isPressed(51)) {
-				if (players.get(id).getCD(3) == 0)
-					players.get(id).ability3();
+				if (player.getCD(3) == 0)
+					player.ability3();
 			}
 			if (connection.isPressed(32)) {
-				players.get(id).dealDamage(1);
+				player.dealDamage(1);
 			}
-			
-			players.get(id).act();
+
+			player.act();
 
 			try {
 				PiggyServer.updatePlayers();

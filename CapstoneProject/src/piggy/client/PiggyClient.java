@@ -27,6 +27,16 @@ import screens.ScreenSwitcher;
 import sprites.Piggy;
 import sprites.Player;
 
+/**
+ * Suspect that the slow response in the lab computer is caused by the overhead
+ * in calling the draw() function. Reduced the frequency of calling the draw
+ * function from 60 frames per second to 30 to see if it improves the response.
+ * In home computer, it used slightly over 20% of GPU (graphics processor) per
+ * piggy client at peak, and less than 320MB of memory. So memory is unlikely
+ * the issue. When running the program, can open "Task Manager" and under Apps
+ * find the Java(TM) Platform SE binary > PiggyClient and inspect the
+ * CPU/Memory/GPU usage stats to troubleshoot further.
+ */
 public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	private final Socket socket;
@@ -44,7 +54,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	private Piggy piggyPlayer;
 	private Piggy farmerPlayer;
-	
+
 	private boolean gameReady;
 
 	public PiggyClient(String hostname) throws Exception {
@@ -147,6 +157,13 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	@Override
 	public void setup() {
 		System.out.println("PiggyClient.setup ...");
+
+		// Tried to reduce the drawing frequency, that is
+		// how many times the draw function will be called per second,
+		// to minimize the drawing overhead.
+		delay(30); // sleep for 30 milliseconds in between draw().
+		frameRate(30.0f); // call draw() 30 times per second (default=60)
+
 		screens = new ArrayList<Screen>();
 
 		Image.loadImages(this);
@@ -262,10 +279,9 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	public synchronized ArrayList<Player> getPlayers() {
 		return this.players;
 	}
-	
+
 	public int getPlayerID() {
 		return this.playerID;
 	}
-	
 
 }

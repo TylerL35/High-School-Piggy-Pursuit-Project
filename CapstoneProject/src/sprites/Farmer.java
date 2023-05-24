@@ -45,15 +45,22 @@ public class Farmer extends Player {
 	}
 
 	@Override
-	public void act() {
+	public void act(ArrayList<Obstacle> obstacles) {
 
-		super.act();
+		super.act(obstacles);
 
 	}
 
 	@Override
+	/**
+	 *
+	 */
 	public void ability1(Player other) {
-		
+		double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
+		//TODO add rake animation 
+		if(dist <= 50) {
+			other.dealDamage(20);
+		}
 	}
 
 	@Override

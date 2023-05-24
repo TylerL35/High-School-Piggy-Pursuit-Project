@@ -79,7 +79,7 @@ public class Piggy extends Player {
 	 * Mudball ability Throws a mudball that slows down the Farmer Upon pressing '1'
 	 */
 	@Override
-	public void ability1() {
+	public void ability1(Player other) {
 
 	}
 

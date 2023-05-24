@@ -96,7 +96,7 @@ public abstract class Player extends Sprite {
 	/**
 	 * Ability 1 method
 	 */
-	public void ability1() {
+	public void ability1(Player other) {
 		cd1 = cooldown1 * 60;
 	}
 

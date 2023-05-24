@@ -52,9 +52,8 @@ public class Farmer extends Player {
 	}
 
 	@Override
-	public void ability1() {
-		// TODO Auto-generated method stub
-
+	public void ability1(Player other) {
+		
 	}
 
 	@Override

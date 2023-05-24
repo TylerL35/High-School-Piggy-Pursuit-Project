@@ -1,5 +1,6 @@
 package sprites;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import data.Actor;
@@ -44,9 +45,9 @@ public class Farmer extends Player {
 	}
 
 	@Override
-	public void act() {
+	public void act(ArrayList<Obstacle> obstacles) {
 
-		super.act();
+		super.act(obstacles);
 
 	}
 

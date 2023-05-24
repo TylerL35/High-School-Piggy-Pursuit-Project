@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import data.Image;
 import processing.core.PImage;
+import tyler.shapes.Circle;
 import tyler.shapes.Line;
 
 /**
@@ -50,19 +51,51 @@ public class Obstacle extends Sprite {
 		lines.add(l4);
 	}
 
-	public ArrayList<Boolean> sidesTouched(Line l1, Line l2, Line l3, Line l4) {
+	public ArrayList<Boolean> sidesTouched(Circle c)
+	{
 		ArrayList<Boolean> touched = new ArrayList<Boolean>(4);
+		double cDX = Math.abs(c.getX() - this.getCenterX());
+	    double cDY = Math.abs(c.getY() - this.getCenterY());
 
-		for (int i = 0; i < 4; i++) {
-			if (l1.isTouching(lines.get(i)) || l2.isTouching(lines.get(i)) || l3.isTouching(lines.get(i))
-					|| l4.isTouching(lines.get(i))) {
-				touched.add(true);
-			} else {
-				touched.add(false);
-			}
+	    if (cDX > (this.width/2 + c.getRad())) 
+	    	return null;
+	    if (cDY > (this.height/2 + c.getRad())) 
+	    	return null;
 
-		}
-		return touched;
+	    double cornerDistanceSQ = (cDX - this.width/2) * (cDX - this.width/2)+
+                (cDY - this.height/2) * (cDY - this.height/2);
+	    
+	    if (cDX <= (this.width/2) || cDY <= (this.height/2) || cornerDistanceSQ <= (c.getRad() * c.getRad())) 
+	    {
+	    	if (c.getY() < this.getCenterY() - this.height / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+	    	
+	    	if (c.getX() > this.getCenterX() + this.width / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+
+	    	if (c.getY() > this.getCenterY() + this.height / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+	    	
+	    	if (c.getX() < this.getCenterX() - this.width / 2)
+	    		touched.add(true);
+	    	else
+	    		touched.add(false);
+	    }
+	    else 
+	    {
+	    	return null;
+	    }
+	    
+	   
+	    return touched;
+
+	    
 	}
 
 	@Override

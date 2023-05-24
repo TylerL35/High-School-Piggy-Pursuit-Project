@@ -71,7 +71,7 @@ public class MapScreen extends Screen {
 
 		surface.background(0, 255, 255);
 
-		for (Sprite s : obstacles) {
+		for (Obstacle s : obstacles) {
 			s.draw(surface);
 		}
 

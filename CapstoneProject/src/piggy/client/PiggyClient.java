@@ -70,7 +70,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	}
 	
 	public void settings() {
-		super.setSize(800, 600);
+		super.setSize(800, 800);
 	}
 
 	// Listening to data sent from the server

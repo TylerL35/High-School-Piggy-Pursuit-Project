@@ -31,7 +31,7 @@ public class MapScreen extends Screen {
 	 * @param surface PiggyClient to draw the screen on
 	 */
 	public MapScreen(PiggyClient surface) {
-		super(surface, 800, 600);
+		super(surface, 800, 800);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
 		
 		hostname = "127.0.0.1";

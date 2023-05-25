@@ -23,7 +23,7 @@ public class MenuScreen extends Screen {
 	 * @param surface DrawingSurface to draw the screen on
 	 */
 	public MenuScreen(PiggyClient surface) {
-		super(surface, 800, 600);
+		super(surface, 800, 800);
 		join = surface.loadImage("img/JOIN.png");
 		title = surface.loadImage("img/TITLEFINAL.png");
 		x = surface.loadImage("img/X.png");

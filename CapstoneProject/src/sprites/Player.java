@@ -42,11 +42,9 @@ public abstract class Player extends Sprite {
 	private double mouseX;
 	private double mouseY;
 
-
 	private int health;
 
 	Circle hBox;
-
 
 	// static fields
 	public static final int RIGHT = 0;
@@ -209,8 +207,8 @@ public abstract class Player extends Sprite {
 
 	public void act() {
 		this.updateCD();
+		// Update x
 		x += getxVel();
-		y += getyVel();
 		if (getxVel() > 0.05) {
 			setxVel(getxVel() - 0.05);
 		} else if (getxVel() < -0.05) {
@@ -218,34 +216,40 @@ public abstract class Player extends Sprite {
 		} else {
 			setxVel(0);
 		}
+
+		// Update y
+		y += getyVel();
+		if (getyVel() > 0.05) {
+			setyVel(getyVel() - 0.05);
+		} else if (getyVel() < -0.05) {
+			setyVel(getyVel() + 0.05);
+		} else {
+			setyVel(0);
+		}
+
 	}
 
 	public void interactWithObstacles(List<Obstacle> obstacles) {
 		boolean notouch = true;
 
 		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getHeight() / 2);
-		for (Obstacle s : obstacles)
-		{
+		for (Obstacle s : obstacles) {
 
 			ArrayList<Boolean> touched = s.sidesTouched(hBox);
-			if (touched != null)
-			{
-				if (touched.get(0) || touched.get(2))
-				{
+			if (touched != null) {
+				if (touched.get(0) || touched.get(2)) {
 					super.moveToLocation(prevX, prevY);
 					reflectY();
 					notouch = false;
 				}
-				if (touched.get(1) || touched.get(3))
-				{
+				if (touched.get(1) || touched.get(3)) {
 					super.moveToLocation(prevX, prevY);
 					reflectX();
 					notouch = false;
 				}
 			}
 		}
-		if (notouch)
-		{
+		if (notouch) {
 			prevX = this.getX();
 			prevY = this.getY();
 

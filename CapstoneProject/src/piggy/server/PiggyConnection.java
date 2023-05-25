@@ -23,7 +23,7 @@ public class PiggyConnection implements Runnable {
 	private Set<Integer> keys;
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
-	private PiggyManager manager;
+	private final PiggyManager manager;
 
 	private double mouseX;
 	private double mouseY;
@@ -77,16 +77,12 @@ public class PiggyConnection implements Runnable {
 
 	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
 //		System.out.println("Received key pressed request from " + request.hostname());
-		if (!keys.contains(request.keyID())) {
-			keys.add(request.keyID());
-		}
+		keys.add(request.keyID());
 	}
 
 	private void handleKeyReleasedRequest(KeyReleasedRequest request) throws IOException {
 //		System.out.println("Received key released request from " + request.hostname());
-		while (keys.contains(request.keyID())) {
-			keys.remove(request.keyID());
-		}
+		keys.remove(request.keyID());
 	}
 
 	private synchronized void handleAddPlayerRequest(AddPlayerRequest request) throws IOException {

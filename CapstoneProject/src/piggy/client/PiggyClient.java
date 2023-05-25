@@ -184,7 +184,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		MapScreen screen2 = new MapScreen(this);
 		screens.add(screen2);
 
-		activeScreen = screens.get(1);
+		activeScreen = screens.get(0);
 
 		for (Screen s : screens)
 			s.setup();

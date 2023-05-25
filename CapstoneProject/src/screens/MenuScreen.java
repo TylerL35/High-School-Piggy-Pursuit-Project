@@ -65,9 +65,9 @@ public class MenuScreen extends Screen {
 		PiggyClient surface = getSurface();
 		Point p = surface.actualCoordinatesToAssumed(new Point(surface.mouseX,surface.mouseY));
 		if (button.contains(p))
-			join.resize(240, 110);
+			join.resize((int) (224 * 2), (int) ( 91 * 2));
 		else
-			join.resize(224, 97);
+			join.resize(224, 91);
 	}
 }
 

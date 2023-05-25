@@ -3,11 +3,15 @@ package piggy.server;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
 import sprites.Obstacle;
 import sprites.Player;
 
 public class PiggyManager implements Runnable {
+
+	private static final long TWO_MILLIS = TimeUnit.MILLISECONDS.toNanos(1);
+	private static final long SLEEP_DURATION = TimeUnit.MILLISECONDS.toNanos(30);
 
 	private int id;
 	private PiggyConnection connection;
@@ -21,13 +25,15 @@ public class PiggyManager implements Runnable {
 	// Listen to events sent by the Piggy client in this connection
 	@Override
 	public void run() {
+		long endTimeNanos = System.nanoTime();
 		while (true) {
-			try {
-				Thread.sleep(30);
-			} catch (InterruptedException e1) {
-				// TODO Auto-generated catch block
-				e1.printStackTrace();
-			}
+			endTimeNanos += SLEEP_DURATION;
+			sleepUntil(endTimeNanos);
+
+//			Uncomment following three lines to collect debug data on scheduling.			
+//			long end = System.nanoTime();
+//			System.out.println(
+//					" Update " + end + " " + endTimeNanos / 1_000_000 + " [" + (end - endTimeNanos) / 1_000_000 + "]");
 			Player player = PiggyServer.getPlayers().get(id);
 			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
 			player.interactWithObstacles(obstacles);
@@ -41,7 +47,13 @@ public class PiggyManager implements Runnable {
 			if (connection.isPressed(KeyEvent.VK_S))
 				player.walk(Player.DOWN);
 			if (connection.isPressed(49)) {
+
 				if (player.getCD(1) == 0) {
+					if (id == 0) {
+						player.ability1(PiggyServer.getPlayers().get(1));
+					} else if (id == 1) {
+						player.ability1(PiggyServer.getPlayers().get(0));
+					}
 //					player.ability1();
 				}
 			}
@@ -65,5 +77,24 @@ public class PiggyManager implements Runnable {
 				e.printStackTrace();
 			}
 		}
+	}
+
+	public static void sleepUntil(long endNanoTimestamp) {
+		long timeLeft = endNanoTimestamp - System.nanoTime();
+		boolean yielded = false;
+		do {
+			if (timeLeft > TWO_MILLIS) {
+				try {
+					Thread.sleep(1);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			} else {
+				Thread.yield();
+				yielded = true;
+			}
+			timeLeft = endNanoTimestamp - System.nanoTime();
+		} while (timeLeft > 0 && !yielded);
 	}
 }

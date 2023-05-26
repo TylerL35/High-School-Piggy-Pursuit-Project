@@ -11,7 +11,7 @@ import sprites.Player;
 public class PiggyManager implements Runnable {
 
 	private static final long TWO_MILLIS = TimeUnit.MILLISECONDS.toNanos(1);
-	private static final long SLEEP_DURATION = TimeUnit.MILLISECONDS.toNanos(30);
+	private static final long SLEEP_DURATION = TimeUnit.MILLISECONDS.toNanos(15);
 
 	private int id;
 	private PiggyConnection connection;
@@ -35,6 +35,12 @@ public class PiggyManager implements Runnable {
 //			System.out.println(
 //					" Update " + end + " " + endTimeNanos / 1_000_000 + " [" + (end - endTimeNanos) / 1_000_000 + "]");
 			Player player = PiggyServer.getPlayers().get(id);
+			Player other = null;
+			if (id == 0) {
+				other = PiggyServer.getPlayers().get(1);
+			} else if (id == 1) {
+				other = PiggyServer.getPlayers().get(0);
+			}
 			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
 			player.interactWithObstacles(obstacles);
 			player.moveMouse(connection.mouseX(), connection.mouseY());
@@ -49,11 +55,7 @@ public class PiggyManager implements Runnable {
 			if (connection.isPressed(49)) {
 
 				if (player.getCD(1) == 0) {
-					if (id == 0) {
-						player.ability1(PiggyServer.getPlayers().get(1));
-					} else if (id == 1) {
-						player.ability1(PiggyServer.getPlayers().get(0));
-					}
+					player.ability1(other);
 //					player.ability1();
 				}
 			}
@@ -69,6 +71,7 @@ public class PiggyManager implements Runnable {
 				player.dealDamage(1);
 			}
 
+			player.collide(other);
 			player.act();
 
 			try {

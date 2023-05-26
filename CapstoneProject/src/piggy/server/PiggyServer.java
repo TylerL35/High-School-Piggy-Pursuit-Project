@@ -32,6 +32,8 @@ public class PiggyServer {
 	private static ArrayList<Player> players = new ArrayList<Player>();
 	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 	private static ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
+	
+	private static int MAX_PLAYERS = 2;
 
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);

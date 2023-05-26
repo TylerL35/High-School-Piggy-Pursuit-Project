@@ -27,11 +27,17 @@ public class PiggyManager implements Runnable {
 	// Listen to events sent by the Piggy client in this connection
 	@Override
 	public void run() {
-		long endTimeNanos = System.nanoTime();
+//		long endTimeNanos = System.nanoTime();
 		if (PiggyServer.getPlayers().size() > 1) {
 			while (true) {
-				endTimeNanos += SLEEP_DURATION;
-				sleepUntil(endTimeNanos);
+//				endTimeNanos += SLEEP_DURATION;
+//				sleepUntil(endTimeNanos);
+				try {
+					Thread.sleep(15);
+				} catch (InterruptedException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
 	
 	//			Uncomment following three lines to collect debug data on scheduling.			
 	//			long end = System.nanoTime();
@@ -71,9 +77,9 @@ public class PiggyManager implements Runnable {
 						player.ability3();
 				}
 				
-				if (player instanceof Farmer) {
-					player.collide(other);
-				}
+//				if (player instanceof Farmer) {
+//					player.collide(other);
+//				}
 				player.act();
 	
 				try {

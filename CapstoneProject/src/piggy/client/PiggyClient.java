@@ -21,6 +21,7 @@ import data.KeyReleasedRequest;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import processing.core.PApplet;
+import processing.sound.SoundFile;
 import screens.MapScreen;
 import screens.MenuScreen;
 import screens.Screen;
@@ -51,7 +52,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private ArrayList<Player> players;
 	private ArrayList<Obstacle> obstacles;
 
-	public float ratioX, ratioY;
+	private float ratioX, ratioY;
 
 	private Screen activeScreen;
 	private ArrayList<Screen> screens;
@@ -59,6 +60,8 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private Piggy piggyPlayer;
 	private Farmer farmerPlayer;
 
+	public static SoundFile s;
+	
 	private boolean gameReady;
 
 	public PiggyClient(String hostname) throws Exception {
@@ -68,6 +71,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		this.players = new ArrayList<Player>();
 		this.obstacles = new ArrayList<Obstacle>();
 		gameReady = false;
+		
 	}
 	
 	public void settings() {
@@ -170,6 +174,8 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		delay(30); // sleep for 30 milliseconds in between draw().
 		frameRate(30.0f); // call draw() 30 times per second (default=60)
 
+		s = new SoundFile(this, "sounds/Forget the Whale - Vampires of South Dakota (Instrumental).mp3");
+		s.loop();
 		screens = new ArrayList<Screen>();
 
 		Image.loadImages(this);

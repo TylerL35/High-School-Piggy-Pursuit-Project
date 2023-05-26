@@ -71,6 +71,7 @@ public class Farmer extends Player {
 	 *
 	 */
 	public void ability1(Player other) {
+		super.ability1(other);
 		double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
 		//TODO add rake animation 
 		if(dist <= 50) {
@@ -81,6 +82,7 @@ public class Farmer extends Player {
   
 	@Override
 	public void ability2() {
+		super.ability2();
 		System.out.println("Did farmer thing");
 		// TODO Auto-generated method stub
 

@@ -34,8 +34,8 @@ public class MenuScreen extends Screen {
 		button = new Rectangle(800/2-108,600/2-85/2, 216, 85);
 		xButton = new Rectangle(0, 0, 117, 117);
 
-		t = new GTextField(surface, 300, 600, 200, 20);
-		t.setText("ENTER IP");
+		t = new GTextField(surface, 250, 600, 300, 20);
+		t.setText("ENTER IP (Larry use dispose() to get this to go away)");
 	}
 
 

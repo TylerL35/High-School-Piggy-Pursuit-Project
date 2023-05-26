@@ -7,6 +7,7 @@ import java.util.List;
 
 import data.MouseMovedRequest;
 import piggy.client.PiggyClient;
+import processing.core.PImage;
 import sprites.Farmer;
 import sprites.Obstacle;
 import sprites.Piggy;
@@ -22,9 +23,11 @@ import sprites.Sprite;
 public class MapScreen extends Screen {
 	
 	private String hostname;
-
+	private int countdown;
 	private Rectangle screenRect;
-
+	private PImage victory;
+	private PImage defeat;
+	public int winLose;
 	/**
 	 * Creates a new MapScreen with default width and height
 	 * 
@@ -33,8 +36,11 @@ public class MapScreen extends Screen {
 	public MapScreen(PiggyClient surface) {
 		super(surface, 800, 800);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
-		
+		countdown = 120000;
 		hostname = "127.0.0.1";
+		victory = surface.loadImage("img/WINNER.png");
+		defeat = surface.loadImage("img/DEFEAT.png");
+		winLose = 0;
 	}
 
 	// The statements in the setup() function
@@ -70,7 +76,13 @@ public class MapScreen extends Screen {
 //			player.interactWithObstacles(obstacles);
 			player.draw(surface);
 		}
-
+		
+		surface.text("Timer: " + countdown, 380, 20);
+		
+		if (winLose == 1)
+			surface.image(victory, 0, 0);
+		if (winLose == 2)
+			surface.image(defeat, 0, 0);
 		// modifying stuff
 
 //		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {
@@ -108,6 +120,15 @@ public class MapScreen extends Screen {
 
 	}
 
+	public void setWin(Boolean didWin)
+	{
+		if (didWin)
+		{
+			winLose = 1;
+		}
+		else 
+			winLose = 2;
+	}
 	/**
 	 * Event handler for mouse moved
 	 */

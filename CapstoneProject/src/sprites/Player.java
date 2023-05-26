@@ -176,7 +176,7 @@ public abstract class Player extends Sprite {
 	public void reflectY() {
 		yVel = -yVel / 2;
 	}
-
+ 
 	@Override
 	public void draw(PApplet g) {
 		this.turnToward(this.mouseX, this.mouseY);

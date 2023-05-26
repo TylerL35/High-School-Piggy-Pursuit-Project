@@ -68,19 +68,22 @@ public class Farmer extends Player {
 
 	@Override
 	/**
-	 *
+	 * Rake ability
 	 */
 	public void ability1(Player other) {
 		super.ability1(other);
 		double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
 		//TODO add rake animation 
-		if(dist <= 50) {
+		if(dist <= 100) {
 			System.out.println("Farmer used RAKE ability!");
-			other.dealDamage(20);
+			other.dealDamage(5);
 		}
 	}   
   
 	@Override
+	/**
+	 * Trap ability
+	 */
 	public void ability2() {
 		super.ability2();
 		System.out.println("Did farmer thing");
@@ -88,6 +91,9 @@ public class Farmer extends Player {
 
 	}
 
+	/**
+	 * Grapple Hook
+	 */
 	@Override
 	public void ability3() {
 		super.ability3();

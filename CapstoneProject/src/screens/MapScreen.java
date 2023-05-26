@@ -78,7 +78,7 @@ public class MapScreen extends Screen {
 		}
 		
 		int seconds = countdown/30;
-		surface.text("Timer " + seconds/60 + ": " + seconds%60, 380, 20);
+		surface.text(seconds/60 + ": " + seconds%60, 380, 20);
 		
 		if (winLose == 1)
 			surface.image(victory, 0, 0);

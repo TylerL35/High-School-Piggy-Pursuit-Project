@@ -25,6 +25,7 @@ import screens.MapScreen;
 import screens.MenuScreen;
 import screens.Screen;
 import screens.ScreenSwitcher;
+import sprites.Farmer;
 import sprites.Obstacle;
 import sprites.Piggy;
 import sprites.Player;
@@ -56,7 +57,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private ArrayList<Screen> screens;
 
 	private Piggy piggyPlayer;
-	private Piggy farmerPlayer;
+	private Farmer farmerPlayer;
 
 	private boolean gameReady;
 
@@ -173,7 +174,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 		Image.loadImages(this);
 		piggyPlayer = new Piggy(this.playerID, 100.0, 50.0);
-		farmerPlayer = new Piggy(this.playerID, 200.0, 50.0);
+		farmerPlayer = new Farmer(this.playerID, 200.0, 50.0);
 
 		isAppletSetupCalled = true;
 		System.out.println("PiggyClient.setup isAppletSetupCalled = true");

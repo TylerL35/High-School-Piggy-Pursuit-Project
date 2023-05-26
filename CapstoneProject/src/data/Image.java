@@ -47,7 +47,7 @@ public class Image {
 	}
 
 	public static void loadImages(PApplet pApplet) {
-		PImage farmerImage = pApplet.loadImage("img/SURPRISEPIGGY.png");
+		PImage farmerImage = pApplet.loadImage("img/FARMER.png");
 		Image visiableFarmer = new Image(farmerImage, FARMER_WIDTH, FARMER_HEIGHT);
 		visibleImageByActor.put(Actor.FARMER, visiableFarmer);
 		invisibleImageByActor.put(Actor.FARMER, visiableFarmer);

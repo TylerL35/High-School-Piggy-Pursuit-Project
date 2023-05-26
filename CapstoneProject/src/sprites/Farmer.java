@@ -81,6 +81,7 @@ public class Farmer extends Player {
   
 	@Override
 	public void ability2() {
+		System.out.println("Did farmer thing");
 		// TODO Auto-generated method stub
 
 	}

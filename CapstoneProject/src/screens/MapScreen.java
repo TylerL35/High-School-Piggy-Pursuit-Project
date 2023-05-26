@@ -36,7 +36,7 @@ public class MapScreen extends Screen {
 	public MapScreen(PiggyClient surface) {
 		super(surface, 800, 800);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
-		countdown = 120000;
+		countdown = 120 * 30;
 		hostname = "127.0.0.1";
 		victory = surface.loadImage("img/WINNER.png");
 		defeat = surface.loadImage("img/DEFEAT.png");
@@ -77,12 +77,14 @@ public class MapScreen extends Screen {
 			player.draw(surface);
 		}
 		
-		surface.text("Timer: " + countdown, 380, 20);
+		int seconds = countdown/30;
+		surface.text("Timer " + seconds/60 + ": " + seconds%60, 380, 20);
 		
 		if (winLose == 1)
 			surface.image(victory, 0, 0);
 		if (winLose == 2)
 			surface.image(defeat, 0, 0);
+		countdown--;
 		// modifying stuff
 
 //		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {

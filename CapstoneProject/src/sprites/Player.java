@@ -44,7 +44,7 @@ public abstract class Player extends Sprite {
 
 	private int health;
 
-	Circle hBox;
+	private Circle hBox;
 
 	// static fields
 	public static final int RIGHT = 0;
@@ -148,6 +148,11 @@ public abstract class Player extends Sprite {
 		this.yVel = yVel;
 	}
 
+	public Circle getHBox()
+	{
+		return hBox;
+	}
+	
 	public void setAccelerationFactor(double n) {
 		this.accelerationFactor = n;
 	}
@@ -292,6 +297,29 @@ public abstract class Player extends Sprite {
 		}
 	}
 
+	public void collide(Player other)
+	{
+		double xD, yD;
+        xD = this.getCenterX() - other.getCenterX();
+        yD = this.getCenterY() - other.getCenterY();
+        double dSquared = xD * xD + yD * yD;
+        if (dSquared <= (this.hBox.getRad() + other.hBox.getRad()) * (this.hBox.getRad() + other.hBox.getRad()))
+        {
+            double speedX = other.getxVel() - xVel;
+            double speedY = other.getyVel() - yVel;
+            double dotProduct = xD * speedX + yD * speedY;
+            if (dotProduct > 0) {
+                double collisionScale = dotProduct / dSquared;
+                double xCollision = xD * collisionScale;
+                double yCollision = yD * collisionScale;
+                xVel += (xCollision);
+                yVel += (yCollision);
+                other.setxVel(other.getxVel() - xCollision); 
+                other.setyVel(other.getyVel() - yCollision); 
+            }
+        }
+	}
+	
 	public void walk(int dir) {
 		if (dir == Player.RIGHT)
 			setxVel(getxVel() + getAccelerationFactor());

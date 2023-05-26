@@ -15,6 +15,7 @@ import data.Actor;
 import data.AddPlayerRequest;
 import data.Data;
 import data.DataType;
+import data.ReadyResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import sprites.Obstacle;
@@ -32,6 +33,9 @@ public class PiggyServer {
 	private static ArrayList<Player> players = new ArrayList<Player>();
 	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 	private static ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
+	
+	private static boolean player1Ready = false;
+	private static boolean player2Ready = false;
 	
 	private static int MAX_PLAYERS = 2;
 
@@ -52,6 +56,29 @@ public class PiggyServer {
 				shutDown();
 			}
 		}));
+		
+		new Thread(new Runnable() {
+			@Override
+			public void run() {
+				while (!isReady(1) && !isReady(2)) {
+					try {
+						Thread.sleep(200);
+						if (isReady(1) && isReady(2)) {
+							try {
+								for (PiggyConnection c : connections) {
+									System.out.println("Sending Ready Request");
+									c.send(new ReadyResponse("127.0.0.1"));
+								}
+							} catch (IOException ioe) {
+								throw new RuntimeException(ioe);
+							}
+						}
+					} catch (InterruptedException e) {
+						// continue;
+					}
+				}
+			}
+		}).start();
 
 		try {
 			serverSocket = new ServerSocket(SERVER_PORT);
@@ -135,6 +162,30 @@ public class PiggyServer {
 	
 	public static synchronized ArrayList<PiggyConnection> getConnections() {
 		return connections;
+	}
+	
+	public static void ready(int id) {
+		switch (id) {
+		case 1:
+			player1Ready = true;
+			break;
+		case 2:
+			player2Ready = true;
+			break;
+		default:
+			break;
+		}
+	}
+	
+	public static boolean isReady(int id) {
+		switch (id) {
+		case 1:
+			return player1Ready;
+		case 2: 
+			return player2Ready;
+		default:
+			return false;
+		}
 	}
 
 }

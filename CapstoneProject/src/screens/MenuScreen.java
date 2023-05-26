@@ -4,9 +4,11 @@ package screens;
 
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.io.IOException;
 
 import javax.swing.JTextField;
 
+import data.ReadyRequest;
 import g4p_controls.GTextField;
 import piggy.client.PiggyClient;
 import processing.core.PImage;
@@ -18,6 +20,7 @@ import processing.core.PImage;
  */
 public class MenuScreen extends Screen {
 	
+	private String hostname;
 	private Rectangle button, xButton;
 	private PImage join, title, x;
 	private GTextField t;
@@ -33,6 +36,7 @@ public class MenuScreen extends Screen {
 		x = surface.loadImage("img/X.png");
 		button = new Rectangle(800/2-108,600/2-85/2, 216, 85);
 		xButton = new Rectangle(0, 0, 117, 117);
+		hostname = "127.0.0.1";
 
 		t = new GTextField(surface, 250, 600, 300, 20);
 		t.setText("ENTER IP (Larry use dispose() to get this to go away)");
@@ -66,10 +70,17 @@ public class MenuScreen extends Screen {
 	public void mousePressed() {
 		PiggyClient surface = getSurface();
 		Point p = surface.actualCoordinatesToAssumed(new Point(surface.mouseX,surface.mouseY));
-		if (button.contains(p))
-			surface.switchScreen(ScreenSwitcher.GAME_SCREEN);
-		else if (xButton.contains(p))
+		if (button.contains(p)) {
+			try {
+				surface.send(new ReadyRequest(hostname, surface.getPlayerID()));
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+//			surface.switchScreen(ScreenSwitcher.GAME_SCREEN);
+		} else if (xButton.contains(p)) {
 			System.out.println("quit");
+		}
 	}
 	
 	public void mouseMoved()

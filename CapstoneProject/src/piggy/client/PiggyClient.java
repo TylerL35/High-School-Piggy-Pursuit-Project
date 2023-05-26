@@ -18,6 +18,7 @@ import data.Data;
 import data.Image;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import data.ReadyResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import processing.core.PApplet;
@@ -99,10 +100,10 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 					new Thread(new Runnable() {
 						@Override
 						public void run() {
-							while (!isAppletSetupCalled) {
+							while (!isAppletSetupCalled && !gameReady) {
 								try {
 									Thread.sleep(200);
-									if (isAppletSetupCalled) {
+									if (isAppletSetupCalled && gameReady) {
 										try {
 											if (actor == Actor.PIGGY) {
 												System.out.println("Sending Add Piggy Request");
@@ -121,6 +122,10 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 							}
 						}
 					}).start();
+				} else if (message instanceof ReadyResponse) {
+					this.gameReady = true;
+					this.switchScreen(ScreenSwitcher.GAME_SCREEN);
+					System.out.println("RECIEVED READY RESPONSE");
 				} else if (message instanceof Data) {
 					Data receivedData = (Data) message;
 					switch (receivedData.type()) {
@@ -202,7 +207,6 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	 */
 	@Override
 	public void draw() {
-		// System.out.println("DRAWING SOMETHING NEW MONKEY");
 		ratioX = (float) width / activeScreen.DRAWING_WIDTH;
 		ratioY = (float) height / activeScreen.DRAWING_HEIGHT;
 

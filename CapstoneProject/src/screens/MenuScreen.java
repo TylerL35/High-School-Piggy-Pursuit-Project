@@ -5,6 +5,9 @@ package screens;
 import java.awt.Point;
 import java.awt.Rectangle;
 
+import javax.swing.JTextField;
+
+import g4p_controls.GTextField;
 import piggy.client.PiggyClient;
 import processing.core.PImage;
 
@@ -17,6 +20,7 @@ public class MenuScreen extends Screen {
 	
 	private Rectangle button, xButton;
 	private PImage join, title, x;
+	private GTextField t;
 	/**
 	 * Creates a new MenuScreen with default width and height
 	 * 
@@ -29,6 +33,9 @@ public class MenuScreen extends Screen {
 		x = surface.loadImage("img/X.png");
 		button = new Rectangle(800/2-108,600/2-85/2, 216, 85);
 		xButton = new Rectangle(0, 0, 117, 117);
+
+		t = new GTextField(surface, 300, 600, 200, 20);
+		t.setText("ENTER IP");
 	}
 
 
@@ -49,6 +56,7 @@ public class MenuScreen extends Screen {
 		surface.image(join, 400, 300);
 		surface.image(title, 400, 175);
 		surface.image(x, 117/2, 117/2);
+		t.draw();
 		surface.pop();
 	}
 

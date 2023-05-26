@@ -9,5 +9,6 @@
 	<classpathentry kind="lib" path="processing_core.jar"/>
 	<classpathentry kind="lib" path="protobuf-java-3.23.1.jar"/>
 	<classpathentry kind="lib" path="tylershapes.jar"/>
+	<classpathentry kind="lib" path="G4P.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

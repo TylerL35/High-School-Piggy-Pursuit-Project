@@ -28,7 +28,7 @@ public class MapScreen extends Screen {
 	private PImage victory;
 	private PImage defeat;
 	private int winLose;
-	private Piggy Juan;
+
 	/**
 	 * Creates a new MapScreen with default width and height
 	 * 
@@ -37,7 +37,7 @@ public class MapScreen extends Screen {
 	public MapScreen(PiggyClient surface) {
 		super(surface, 800, 800);
 		screenRect = new Rectangle(0, 0, DRAWING_WIDTH, DRAWING_HEIGHT);
-		countdown = 120000;
+		countdown = 120 * 60;
 		hostname = "127.0.0.1";
 		victory = surface.loadImage("img/WINNER.png");
 		defeat = surface.loadImage("img/DEFEAT.png");
@@ -79,7 +79,9 @@ public class MapScreen extends Screen {
 			player.draw(surface);
 		}
 		
-		surface.text("Timer: " + countdown, 380, 20);
+		int seconds = countdown / 60;
+		surface.text(seconds/60 + ": " + ((seconds%60>9) ? seconds%60 : "0" + seconds%60), 380, 20);
+		countdown--;
 		
 		if (winLose == 1)
 			surface.image(victory, 0, 0);

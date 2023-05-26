@@ -36,11 +36,14 @@ public class PiggyServer {
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);
 		playerRoles.add(Actor.PIGGY);
-		obstacles.add(new Obstacle(0, 250, 100, 200));
+		obstacles.add(new Obstacle(0, 400, 100, 200));
 		obstacles.add(new Obstacle(700, 250, 100, 200));
-		obstacles.add(new Obstacle(200, 400, 400, 50));
 		obstacles.add(new Obstacle(375, 300, 50, 100));
 		obstacles.add(new Obstacle(300, 250, 200, 50));
+		obstacles.add(new Obstacle(100, 0, 200, 50));
+		obstacles.add(new Obstacle(300, 600, 200, 20));
+		obstacles.add(new Obstacle(600, 600, 50, 50));
+
 		Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
 			@Override
 			public void run() {

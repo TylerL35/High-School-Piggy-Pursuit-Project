@@ -58,9 +58,6 @@ public class Farmer extends Player {
 		}
 	}
 
-	public void jump() {
-		setyVel(getyVel() - 3);
-	}
 
 	@Override
 	public void act() {
@@ -80,8 +77,8 @@ public class Farmer extends Player {
 			System.out.println("Farmer used RAKE ability!");
 			other.dealDamage(20);
 		}
-	}
-
+	}   
+  
 	@Override
 	public void ability2() {
 		// TODO Auto-generated method stub
@@ -90,7 +87,10 @@ public class Farmer extends Player {
 
 	@Override
 	public void ability3() {
-		// TODO Auto-generated method stub
+		super.ability3();
+		this.setxVel(0);
+		this.setyVel(0);
+		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);
 
 	}
 

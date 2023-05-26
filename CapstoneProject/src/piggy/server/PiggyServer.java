@@ -34,8 +34,8 @@ public class PiggyServer {
 	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 	private static ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
 	
-	private static boolean player1Ready = false;
-	private static boolean player2Ready = false;
+	private static boolean player1Ready;
+	private static boolean player2Ready;
 	
 	private static int MAX_PLAYERS = 2;
 
@@ -60,10 +60,11 @@ public class PiggyServer {
 		new Thread(new Runnable() {
 			@Override
 			public void run() {
-				while (!isReady(1) && !isReady(2)) {
+				while (!isReady(0) || !isReady(1)) {
 					try {
 						Thread.sleep(200);
-						if (isReady(1) && isReady(2)) {
+						if (isReady(0) && isReady(1)) {
+							System.out.println("BOTH ARE READY");
 							try {
 								for (PiggyConnection c : connections) {
 									System.out.println("Sending Ready Request");
@@ -88,9 +89,11 @@ public class PiggyServer {
 				Socket socket = serverSocket.accept();
 				System.out.println("Connected from a client");
 				Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
-				PiggyConnection c = new PiggyConnection(role, connections.size(), socket);
-				new Thread(c).start();
-				connections.add(c);
+				if (connections.size() < 3) {
+					PiggyConnection c = new PiggyConnection(role, connections.size(), socket);
+					new Thread(c).start();
+					connections.add(c);
+				}
 				updateObstacles();
 			}
 		} catch (Exception e) {
@@ -166,10 +169,10 @@ public class PiggyServer {
 	
 	public static void ready(int id) {
 		switch (id) {
-		case 1:
+		case 0:
 			player1Ready = true;
 			break;
-		case 2:
+		case 1:
 			player2Ready = true;
 			break;
 		default:
@@ -179,9 +182,9 @@ public class PiggyServer {
 	
 	public static boolean isReady(int id) {
 		switch (id) {
-		case 1:
+		case 0:
 			return player1Ready;
-		case 2: 
+		case 1: 
 			return player2Ready;
 		default:
 			return false;

@@ -85,6 +85,7 @@ public class MapScreen extends Screen {
 		if (winLose == 2)
 			surface.image(defeat, 0, 0);
 		countdown--;
+		
 		// modifying stuff
 
 //		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {

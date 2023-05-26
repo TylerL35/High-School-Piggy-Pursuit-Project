@@ -80,7 +80,7 @@ public class Piggy extends Player {
 	 */
 	@Override
 	public void ability1(Player other) {
-
+		((Farmer) other).reduceSpeed();
 	}
 
 	/**

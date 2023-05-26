@@ -19,7 +19,9 @@ public class Farmer extends Player {
 	 * 
 	 */
 	private static final long serialVersionUID = -6201111639069630227L;
-
+	private boolean isSlowed;
+	private int slowedCountdown;
+	
 	/**
 	 * Constructs an object of type Farmer
 	 * 
@@ -31,6 +33,7 @@ public class Farmer extends Player {
 	public Farmer(int playerId, double x, double y) {
 		super(playerId, x, y, Image.of(Actor.FARMER, true).width(), Image.of(Actor.FARMER, true).height(), 0, 0, 0, 0.2,
 				1);
+		slowedCountdown = 0;
 		// TODO Auto-generated constructor stub
 	}
 
@@ -61,11 +64,25 @@ public class Farmer extends Player {
 
 	@Override
 	public void act() {
-
+		if(slowedCountdown > 0) {
+			slowedCountdown--;
+		}
+		if(slowedCountdown == 0) {
+			isSlowed = false;
+		}
+		
+		if(isSlowed) {
+			setxVel(getxVel()*0.5);
+			setyVel(getyVel()*0.5);
+		}
 		super.act();
-
 	}
 
+	public void reduceSpeed() {
+		slowedCountdown = 180;
+		isSlowed = true;
+	}
+	
 	@Override
 	/**
 	 * Rake ability

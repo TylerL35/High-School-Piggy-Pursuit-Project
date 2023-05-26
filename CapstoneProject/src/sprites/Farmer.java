@@ -77,6 +77,7 @@ public class Farmer extends Player {
 		double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
 		//TODO add rake animation 
 		if(dist <= 50) {
+			System.out.println("Farmer used RAKE ability!");
 			other.dealDamage(20);
 		}
 	}

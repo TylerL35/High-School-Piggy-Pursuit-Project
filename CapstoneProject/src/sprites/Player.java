@@ -47,6 +47,9 @@ public abstract class Player extends Sprite {
 
 	private Circle hBox;
 
+	private PVector pos, vel;
+	private double mass;
+	
 	// static fields
 	public static final int RIGHT = 0;
 	public static final int LEFT = 1;
@@ -82,7 +85,9 @@ public abstract class Player extends Sprite {
 		prevY = y;
 		this.mouseX = 0;
 		this.mouseY = 0;
-
+		pos = new PVector((float) this.getCenterX(), (float) this.getCenterY());
+		vel = new PVector((float) xVel, (float) yVel);
+		mass = 5;
 		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
 	}
 
@@ -153,7 +158,7 @@ public abstract class Player extends Sprite {
 	{
 		return hBox;
 	}
-	
+
 	public void setAccelerationFactor(double n) {
 		this.accelerationFactor = n;
 	}
@@ -177,7 +182,7 @@ public abstract class Player extends Sprite {
 	public void reflectY() {
 		yVel = -yVel / 2;
 	}
- 
+
 	@Override
 	public void draw(PApplet g) {
 		this.turnToward(this.mouseX, this.mouseY);
@@ -214,6 +219,7 @@ public abstract class Player extends Sprite {
 	public void act() {
 		this.updateCD();
 		// Update x
+							
 		x += getxVel();
 		if (getxVel() > 0.05) {
 			setxVel(getxVel() - 0.05);
@@ -300,121 +306,119 @@ public abstract class Player extends Sprite {
 
 	public void collide(Player other)
 	{
-		double xD, yD;
-        xD = this.getCenterX() - other.getCenterX();
-        yD = this.getCenterY() - other.getCenterY();
-        double dSquared = xD * xD + yD * yD;
-        if (dSquared <= (this.hBox.getRad() + other.hBox.getRad()) * (this.hBox.getRad() + other.hBox.getRad()))
-        {
-            double speedX = other.getxVel() - xVel;
-            double speedY = other.getyVel() - yVel;
-            double dotProduct = xD * speedX + yD * speedY;
-            if (dotProduct > 0) {
-                double collisionScale = dotProduct / dSquared;
-                double xCollision = xD * collisionScale * 5;
-                double yCollision = yD * collisionScale * 5;
-                xVel += (xCollision);
-                yVel += (yCollision);
-                other.setxVel(other.getxVel() - xCollision); 
-                other.setyVel(other.getyVel() - yCollision); 
-            }
-        }
-        
-        
-//        // Get distances between the balls components
-//        PVector distanceVect = PVector.sub(other.position, position);
-//
-//        // Calculate magnitude of the vector separating the balls
-//        double distanceVectMag = distanceVect.mag();
-//
-//        // Minimum distance before they are touching
-//        double minDistance = hBox.getRad() + other.getHBox().getRad();
-//
-//        if (distanceVectMag < minDistance) {
-//          double distanceCorrection = (minDistance-distanceVectMag)/2.0;
-//          PVector d = distanceVect.copy();
-//          PVector correctionVector = d.normalize().mult((float) distanceCorrection);
-//          other.position.add(correctionVector);
-//          position.sub(correctionVector);
-//
-//          // get angle of distanceVect
-//          float theta  = distanceVect.heading();
-//          // precalculate trig values
-//          float sine = sin(theta);
-//          float cosine = cos(theta);
-//
-//          /* bTemp will hold rotated ball positions. You 
-//           just need to worry about bTemp[1] position*/
-//          PVector[] bTemp = {
-//            new PVector(), new PVector()
-//          };
-//
-//          /* this ball's position is relative to the other
-//           so you can use the vector between them (bVect) as the 
-//           reference point in the rotation expressions.
-//           bTemp[0].position.x and bTemp[0].position.y will initialize
-//           automatically to 0.0, which is what you want
-//           since b[1] will rotate around b[0] */
-//          bTemp[1].x  = cosine * distanceVect.x + sine * distanceVect.y;
-//          bTemp[1].y  = cosine * distanceVect.y - sine * distanceVect.x;
-//
-//          // rotate Temporary velocities
-//          PVector[] vTemp = {
-//            new PVector(), new PVector()
-//          };
-//
-//          vTemp[0].x  = cosine * velocity.x + sine * velocity.y;
-//          vTemp[0].y  = cosine * velocity.y - sine * velocity.x;
-//          vTemp[1].x  = cosine * other.velocity.x + sine * other.velocity.y;
-//          vTemp[1].y  = cosine * other.velocity.y - sine * other.velocity.x;
-//
-//          /* Now that velocities are rotated, you can use 1D
-//           conservation of momentum equations to calculate 
-//           the final velocity along the x-axis. */
-//          PVector[] vFinal = {  
-//            new PVector(), new PVector()
-//          };
-//
-//          // final rotated velocity for b[0]
-//          vFinal[0].x = ((m - other.m) * vTemp[0].x + 2 * other.m * vTemp[1].x) / (m + other.m);
-//          vFinal[0].y = vTemp[0].y;
-//
-//          // final rotated velocity for b[0]
-//          vFinal[1].x = ((other.m - m) * vTemp[1].x + 2 * m * vTemp[0].x) / (m + other.m);
-//          vFinal[1].y = vTemp[1].y;
-//
-//          // hack to avoid clumping
-//          bTemp[0].x += vFinal[0].x;
-//          bTemp[1].x += vFinal[1].x;
-//
-//          /* Rotate ball positions and velocities back
-//           Reverse signs in trig expressions to rotate 
-//           in the opposite direction */
-//          // rotate balls
-//          PVector[] bFinal = { 
-//            new PVector(), new PVector()
-//          };
-//
-//          bFinal[0].x = cosine * bTemp[0].x - sine * bTemp[0].y;
-//          bFinal[0].y = cosine * bTemp[0].y + sine * bTemp[0].x;
-//          bFinal[1].x = cosine * bTemp[1].x - sine * bTemp[1].y;
-//          bFinal[1].y = cosine * bTemp[1].y + sine * bTemp[1].x;
-//
-//          // update balls to screen position
-//          other.position.x = position.x + bFinal[1].x;
-//          other.position.y = position.y + bFinal[1].y;
-//
-//          position.add(bFinal[0]);
-//
-//          // update velocities
-//          velocity.x = cosine * vFinal[0].x - sine * vFinal[0].y;
-//          velocity.y = cosine * vFinal[0].y + sine * vFinal[0].x;
-//          other.velocity.x = cosine * vFinal[1].x - sine * vFinal[1].y;
-//          other.velocity.y = cosine * vFinal[1].y + sine * vFinal[1].x;
-//        }
-//      }
+		pos = new PVector((float) this.getCenterX(), (float) this.getCenterY());
+		vel = new PVector((float) xVel, (float) yVel);
+		
+		PVector distanceVect = PVector.sub(other.getPosVec(), pos);
+
+		// Calculate magnitude of the vector separating the balls
+		double distanceVectMag = distanceVect.mag();
+
+		// Minimum distance before they are touching
+		double minDistance = hBox.getRad() + other.getHBox().getRad();
+
+		if (distanceVectMag < minDistance) {
+			System.out.println("toque");
+			double distanceCorrection = (minDistance-distanceVectMag)/2.0;
+			PVector d = distanceVect.copy();
+			PVector correctionVector = d.normalize().mult((float) distanceCorrection);
+			other.getPosVec().add(correctionVector);
+			pos.sub(correctionVector);
+
+			// get angle of distanceVect
+			float theta  = distanceVect.heading();
+			// precalculate trig values
+			float sine = (float) Math.sin(theta);
+			float cosine = (float) Math.cos(theta);
+
+			/* bTemp will hold rotated ball positions. You 
+           just need to worry about bTemp[1] position*/
+			PVector[] bTemp = {
+					new PVector(), new PVector()
+			};
+
+			/* this ball's position is relative to the other
+           so you can use the vector between them (bVect) as the 
+           reference point in the rotation expressions.
+           bTemp[0].position.x and bTemp[0].position.y will initialize
+           automatically to 0.0, which is what you want
+           since b[1] will rotate around b[0] */
+			bTemp[1].x  = cosine * distanceVect.x + sine * distanceVect.y;
+			bTemp[1].y  = cosine * distanceVect.y - sine * distanceVect.x;
+
+			// rotate Temporary velocities
+			PVector[] vTemp = {
+					new PVector(), new PVector()
+			};
+
+			vTemp[0].x  = cosine * vel.x + sine * vel.y;
+			vTemp[0].y  = cosine * vel.y - sine * vel.x;
+			vTemp[1].x  = cosine * other.getVelVec().x + sine * other.getVelVec().y;
+			vTemp[1].y  = cosine * other.getVelVec().y - sine * other.getVelVec().x;
+
+			/* Now that velocities are rotated, you can use 1D
+           conservation of momentum equations to calculate 
+           the final velocity along the x-axis. */
+			PVector[] vFinal = {  
+					new PVector(), new PVector()
+			};
+
+			// final rotated velocity for b[0]
+			vFinal[0].x = (float) (((mass - other.m()) * vTemp[0].x + 2 * other.m() * vTemp[1].x) / (mass + other.m()));
+			vFinal[0].y = vTemp[0].y;
+
+			// final rotated velocity for b[0]
+			vFinal[1].x = (float) (((other.m() - mass) * vTemp[1].x + 2 * mass * vTemp[0].x) / (mass + other.m()));
+			vFinal[1].y = vTemp[1].y;
+
+			// hack to avoid clumping
+			bTemp[0].x += vFinal[0].x;
+			bTemp[1].x += vFinal[1].x;
+
+			/* Rotate ball positions and velocities back
+           Reverse signs in trig expressions to rotate 
+           in the opposite direction */
+			// rotate balls
+			PVector[] bFinal = { 
+					new PVector(), new PVector()
+			};
+
+			bFinal[0].x = cosine * bTemp[0].x - sine * bTemp[0].y;
+			bFinal[0].y = cosine * bTemp[0].y + sine * bTemp[0].x;
+			bFinal[1].x = cosine * bTemp[1].x - sine * bTemp[1].y;
+			bFinal[1].y = cosine * bTemp[1].y + sine * bTemp[1].x;
+
+			// update balls to screen position
+			other.getPosVec().x = pos.x + bFinal[1].x;
+			other.getPosVec().y = pos.y + bFinal[1].y;
+
+			pos.add(bFinal[0]);
+
+			// update velocities
+			vel.x = cosine * vFinal[0].x - sine * vFinal[0].y;
+			vel.y = cosine * vFinal[0].y + sine * vFinal[0].x;
+			xVel = vel.x;
+			yVel = vel.y;
+			other.getVelVec().x = cosine * vFinal[1].x - sine * vFinal[1].y;
+			other.getVelVec().y = cosine * vFinal[1].y + sine * vFinal[1].x;
+		}
+
+	}
+ 
+	public PVector getVelVec() 
+	{
+		return vel;
 	}
 	
+	public PVector getPosVec()
+	{
+		return pos;
+	}
+	
+	public double m()
+	{
+		return mass;
+	}
 	public void walk(int dir) {
 		if (dir == Player.RIGHT)
 			setxVel(getxVel() + getAccelerationFactor());

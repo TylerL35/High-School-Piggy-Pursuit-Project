@@ -6,16 +6,20 @@ package piggy.server;
 import static data.Constant.SERVER_PORT;
 
 import java.io.IOException;
+import java.net.InterfaceAddress;
+import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketException;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Enumeration;
 import java.util.List;
 
 import data.Actor;
 import data.AddPlayerRequest;
 import data.Data;
 import data.DataType;
-import data.ReadyResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import sprites.Obstacle;
@@ -33,10 +37,7 @@ public class PiggyServer {
 	private static ArrayList<Player> players = new ArrayList<Player>();
 	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 	private static ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
-	
-	private static boolean player1Ready;
-	private static boolean player2Ready;
-	
+
 	private static int MAX_PLAYERS = 2;
 
 	public static void main(String[] args) throws IOException {
@@ -56,49 +57,57 @@ public class PiggyServer {
 				shutDown();
 			}
 		}));
-		
-		new Thread(new Runnable() {
-			@Override
-			public void run() {
-				while (!isReady(0) || !isReady(1)) {
-					try {
-						Thread.sleep(200);
-						if (isReady(0) && isReady(1)) {
-							System.out.println("BOTH ARE READY");
-							try {
-								for (PiggyConnection c : connections) {
-									System.out.println("Sending Ready Request");
-									c.send(new ReadyResponse("127.0.0.1"));
-								}
-							} catch (IOException ioe) {
-								throw new RuntimeException(ioe);
-							}
-						}
-					} catch (InterruptedException e) {
-						// continue;
-					}
-				}
-			}
-		}).start();
 
 		try {
 			serverSocket = new ServerSocket(SERVER_PORT);
-			System.out.println("Piggy server listening on port " + SERVER_PORT);
+			System.out.println("Piggy server listening on server " + getServerHostAddress() + ", port " + SERVER_PORT);
 
 			while (true) {
 				Socket socket = serverSocket.accept();
 				System.out.println("Connected from a client");
-				Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
-				if (connections.size() < 3) {
+				if (connections.size() < MAX_PLAYERS) {
+					Actor role = playerRoles.isEmpty() ? Actor.UNKNOWN : playerRoles.remove(0);
 					PiggyConnection c = new PiggyConnection(role, connections.size(), socket);
 					new Thread(c).start();
 					connections.add(c);
+					if (connections.size() == MAX_PLAYERS) {
+						updateObstacles();
+					}
+				} else {
+					System.out.println("No room for new players, rejecting the new connection.");
+					socket.close();
 				}
-				updateObstacles();
 			}
 		} catch (Exception e) {
 			shutDown();
 		}
+	}
+
+	private static String getServerHostAddress() {
+		ArrayList<InterfaceAddress> ipAddresses = new ArrayList<>();
+		try {
+			Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+			while (networkInterfaces.hasMoreElements()) {
+				NetworkInterface networkInterface = networkInterfaces.nextElement();
+				if (!networkInterface.isUp()) {
+					continue; // skip downed network interface
+				}
+				for (InterfaceAddress interfaceAddress : networkInterface.getInterfaceAddresses()) {
+					if (interfaceAddress.getAddress().isSiteLocalAddress()) {
+						ipAddresses.add(interfaceAddress);
+					}
+				}
+			}
+		} catch (SocketException e) {
+			e.printStackTrace();
+		}
+		ipAddresses.sort(new Comparator<InterfaceAddress>() {
+			@Override
+			public int compare(InterfaceAddress o1, InterfaceAddress o2) {
+				return Integer.compare(o1.getAddress().getAddress().length, o2.getAddress().getAddress().length);
+			}
+		});
+		return ipAddresses.get(0).getAddress().getHostAddress();
 	}
 
 	public static synchronized void shutDown() {
@@ -118,7 +127,7 @@ public class PiggyServer {
 	public synchronized static ArrayList<Player> getPlayers() {
 		return players;
 	}
-	
+
 	public synchronized static ArrayList<Obstacle> getObstacles() {
 		return obstacles;
 	}
@@ -150,7 +159,7 @@ public class PiggyServer {
 			c.send(data);
 		}
 	}
-	
+
 	public static synchronized void updateObstacles() throws IOException {
 		// System.out.println("Send update players to all connections size = " +
 		// connections.size());
@@ -162,33 +171,8 @@ public class PiggyServer {
 			c.send(data);
 		}
 	}
-	
+
 	public static synchronized ArrayList<PiggyConnection> getConnections() {
 		return connections;
 	}
-	
-	public static void ready(int id) {
-		switch (id) {
-		case 0:
-			player1Ready = true;
-			break;
-		case 1:
-			player2Ready = true;
-			break;
-		default:
-			break;
-		}
-	}
-	
-	public static boolean isReady(int id) {
-		switch (id) {
-		case 0:
-			return player1Ready;
-		case 1: 
-			return player2Ready;
-		default:
-			return false;
-		}
-	}
-
 }

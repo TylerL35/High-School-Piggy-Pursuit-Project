@@ -2,17 +2,16 @@ package data;
 
 import java.io.Serializable;
 
-public class ReadyRequest implements Serializable {
-
+public class ActorReadyRequest implements Serializable {
 
 	/**
-	 * 
+	 * Auto generated serial version UID
 	 */
 	private static final long serialVersionUID = 645875570648218640L;
 	private final String hostname;
 	private final Integer id;
 
-	public ReadyRequest(String hostname, Integer id) {
+	public ActorReadyRequest(String hostname, Integer id) {
 		this.hostname = hostname;
 		this.id = id;
 	}

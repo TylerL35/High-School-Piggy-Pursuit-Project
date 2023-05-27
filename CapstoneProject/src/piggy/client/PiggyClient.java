@@ -1,7 +1,5 @@
 package piggy.client;
 
-import static data.Constant.SERVER_PORT;
-
 import java.awt.Point;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -11,6 +9,7 @@ import java.net.Socket;
 import java.util.ArrayList;
 
 import data.Actor;
+import data.ActorReadyResponse;
 import data.ActorRequest;
 import data.ActorResponse;
 import data.AddPlayerRequest;
@@ -18,7 +17,6 @@ import data.Data;
 import data.Image;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
-import data.ReadyResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import processing.core.PApplet;
@@ -62,19 +60,20 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private Farmer farmerPlayer;
 
 	public static SoundFile s;
-	
+
 	private boolean gameReady;
 
-	public PiggyClient(String hostname) throws Exception {
-		socket = new Socket(hostname, SERVER_PORT);
+	public PiggyClient(String serverAddress, int serverPort) throws Exception {
+		socket = new Socket(serverAddress, serverPort);
 		socket.setKeepAlive(true);
 		output = new ObjectOutputStream(socket.getOutputStream());
 		this.players = new ArrayList<Player>();
 		this.obstacles = new ArrayList<Obstacle>();
 		gameReady = false;
-		
+
 	}
-	
+
+	@Override
 	public void settings() {
 		super.setSize(800, 800);
 	}
@@ -120,7 +119,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 												}
 											}
 										}
-											
+
 									}
 								} catch (InterruptedException e) {
 									// continue;
@@ -128,7 +127,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 							}
 						}
 					}).start();
-				} else if (message instanceof ReadyResponse) {
+				} else if (message instanceof ActorReadyResponse) {
 					System.out.println("Recieved ready response");
 					this.gameReady = true;
 					this.switchScreen(ScreenSwitcher.GAME_SCREEN);
@@ -139,12 +138,12 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 						UpdatePlayerResponse updatePlayerResponse = ((UpdatePlayerResponse) receivedData.data());
 						this.players = updatePlayerResponse.players();
 					}
-					break;
+						break;
 					case UPDATE_OBSTACLE_RESPONSE: {
 						UpdateObstacleResponse updateObstacleResponse = ((UpdateObstacleResponse) receivedData.data());
 						this.obstacles = updateObstacleResponse.obstacles();
 					}
-					break;
+						break;
 					default:
 						throw new RuntimeException("Invalid data type received: " + receivedData.type());
 					}
@@ -305,7 +304,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	public int getPlayerID() {
 		return this.playerID;
 	}
-	
+
 	public ArrayList<Obstacle> getObstacles() {
 		return this.obstacles;
 	}

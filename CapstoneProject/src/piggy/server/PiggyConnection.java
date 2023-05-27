@@ -5,27 +5,31 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.Socket;
+import java.net.SocketAddress;
 import java.util.HashSet;
 import java.util.Set;
 
 import data.Actor;
+import data.ActorReadyRequest;
+import data.ActorReadyResponse;
 import data.ActorRequest;
 import data.ActorResponse;
 import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
 import data.MouseMovedRequest;
-import data.ReadyRequest;
 
 public class PiggyConnection implements Runnable {
 
 	private final Actor role;
 	private int id;
 	private Set<Integer> keys;
+	private SocketAddress piggyClientAddress;
 	private final ObjectInputStream input;
 	private final ObjectOutputStream output;
 	private final PiggyManager manager;
 
+	private boolean isReady;
 	private double mouseX;
 	private double mouseY;
 
@@ -35,7 +39,9 @@ public class PiggyConnection implements Runnable {
 		this.manager = new PiggyManager(id, this);
 		this.mouseX = 0;
 		this.mouseY = 0;
+		this.isReady = false;
 		keys = new HashSet<Integer>();
+		piggyClientAddress = socket.getRemoteSocketAddress();
 		input = new ObjectInputStream(socket.getInputStream());
 		output = new ObjectOutputStream(socket.getOutputStream());
 	}
@@ -56,8 +62,8 @@ public class PiggyConnection implements Runnable {
 					handleAddPlayerRequest((AddPlayerRequest) message);
 				} else if (message instanceof MouseMovedRequest) {
 					handleMouseMovedRequest((MouseMovedRequest) message);
-				} else if (message instanceof ReadyRequest) {
-					PiggyServer.ready(id);
+				} else if (message instanceof ActorReadyRequest) {
+					handleActorReadyRequest((ActorReadyRequest) message);
 				}
 			}
 		} catch (ClassNotFoundException | IOException e) {
@@ -73,9 +79,15 @@ public class PiggyConnection implements Runnable {
 	}
 
 	private void handleActorRequest(ActorRequest request) throws IOException {
-		System.out.println("Received actor request from " + request.hostname());
+		System.out.println("Received actor request from [" + piggyClientAddress + "] " + request.hostname());
 		System.out.println("Responding with role " + this.role);
 		send(new ActorResponse(this.role, this.id));
+	}
+
+	private void handleActorReadyRequest(ActorReadyRequest request) throws IOException {
+		this.isReady = true;
+		System.out.println("Received actor ready from [" + piggyClientAddress + "] " + request.hostname());
+		send(new ActorReadyResponse(request));
 	}
 
 	private void handleKeyPressedRequest(KeyPressedRequest request) throws IOException {
@@ -123,5 +135,9 @@ public class PiggyConnection implements Runnable {
 
 	public double mouseY() {
 		return this.mouseY;
+	}
+
+	public boolean isReady() {
+		return this.isReady;
 	}
 }

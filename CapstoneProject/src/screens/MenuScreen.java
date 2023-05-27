@@ -8,7 +8,7 @@ import java.io.IOException;
 
 import javax.swing.JTextField;
 
-import data.ReadyRequest;
+import data.ActorReadyRequest;
 import g4p_controls.GTextField;
 import piggy.client.PiggyClient;
 import processing.core.PImage;
@@ -72,7 +72,7 @@ public class MenuScreen extends Screen {
 		Point p = surface.actualCoordinatesToAssumed(new Point(surface.mouseX,surface.mouseY));
 		if (button.contains(p)) {
 			try {
-				surface.send(new ReadyRequest(hostname, surface.getPlayerID()));
+				surface.send(new ActorReadyRequest(hostname, surface.getPlayerID()));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

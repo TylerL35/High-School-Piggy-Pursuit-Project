@@ -1,5 +1,13 @@
 package core;
 
+import java.net.InetAddress;
+
+import org.apache.commons.cli.CommandLine;
+import org.apache.commons.cli.CommandLineParser;
+import org.apache.commons.cli.DefaultParser;
+import org.apache.commons.cli.Option;
+import org.apache.commons.cli.Options;
+
 import piggy.client.PiggyClient;
 import processing.core.PApplet;
 
@@ -10,10 +18,31 @@ import processing.core.PApplet;
  *
  */
 public class Main {
+	private static final Option serverIpOption = Option.builder().option("s").longOpt("server").hasArg(true)
+			.required(true).desc("IP address of the Piggy server").build();
+	private static final Option serverPortOption = Option.builder().option("p").longOpt("port").hasArg(true)
+			.required(true).desc("Port number of the Piggy server").type(Integer.class).build();
+
+	private static InetAddress serverIp = null;
+	private static Integer serverPort = null;
 
 	public static void main(String args[]) throws Exception {
-		System.out.println("Starting piggy client");
-		PiggyClient piggyClient = new PiggyClient("127.0.0.1");
+		// Parse the command line arguments
+		Options options = new Options();
+		options.addOption(serverIpOption);
+		options.addOption(serverPortOption);
+		CommandLineParser parser = new DefaultParser();
+		CommandLine line = parser.parse(options, args);
+		try {
+			serverIp = InetAddress.getByName(line.getOptionValue(serverIpOption));
+			serverPort = Integer.valueOf(line.getOptionValue(serverPortOption));
+		} catch (Exception e) {
+			throw new RuntimeException("Please specify piggy server IP address and port number"
+					+ " with --server=<ip> and --port=<number> command line flags");
+		}
+
+		System.out.println("Connecting to server " + serverIp.getHostAddress() + ":" + serverPort);
+		PiggyClient piggyClient = new PiggyClient(serverIp.getHostAddress(), serverPort);
 		new Thread(piggyClient).start();
 		// Ask server what role am I playing in this game.
 		piggyClient.getPlayerRoleFromServer();
@@ -21,5 +50,4 @@ public class Main {
 		PApplet.runSketch(new String[] { "" }, piggyClient);
 		piggyClient.windowResizable(true);
 	}
-
 }

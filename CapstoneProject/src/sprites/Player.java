@@ -412,7 +412,7 @@ public abstract class Player extends Sprite {
 //          other.velocity.x = cosine * vFinal[1].x - sine * vFinal[1].y;
 //          other.velocity.y = cosine * vFinal[1].y + sine * vFinal[1].x;
 //        }
-      }
+//      }
 	}
 	
 	public void walk(int dir) {

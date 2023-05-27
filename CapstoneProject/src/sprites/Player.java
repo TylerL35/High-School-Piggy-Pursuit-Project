@@ -317,8 +317,11 @@ public abstract class Player extends Sprite {
 		// Minimum distance before they are touching
 		double minDistance = hBox.getRad() + other.getHBox().getRad();
 
-		if (distanceVectMag < minDistance) {
+		System.out.println(pos.x + ", " + pos.y + " | " + vel.x + ", " + vel.y);
+		
+		if (distanceVectMag <= minDistance) {
 			System.out.println("toque");
+			
 			double distanceCorrection = (minDistance-distanceVectMag)/2.0;
 			PVector d = distanceVect.copy();
 			PVector correctionVector = d.normalize().mult((float) distanceCorrection);

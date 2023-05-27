@@ -15,6 +15,7 @@ import data.AddPlayerRequest;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
 import data.MouseMovedRequest;
+import data.ReadyRequest;
 
 public class PiggyConnection implements Runnable {
 
@@ -55,6 +56,8 @@ public class PiggyConnection implements Runnable {
 					handleAddPlayerRequest((AddPlayerRequest) message);
 				} else if (message instanceof MouseMovedRequest) {
 					handleMouseMovedRequest((MouseMovedRequest) message);
+				} else if (message instanceof ReadyRequest) {
+					PiggyServer.ready(id);
 				}
 			}
 		} catch (ClassNotFoundException | IOException e) {

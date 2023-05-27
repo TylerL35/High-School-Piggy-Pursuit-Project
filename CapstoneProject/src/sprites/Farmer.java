@@ -31,7 +31,7 @@ public class Farmer extends Player {
 	 * @param y        the Y location
 	 */
 	public Farmer(int playerId, double x, double y) {
-		super(playerId, x, y, Image.of(Actor.FARMER, true).width(), Image.of(Actor.FARMER, true).height(), 0, 0, 0, 0.2,
+		super(playerId, x, y, Image.of(Actor.FARMER, true).width(), Image.of(Actor.FARMER, true).height(), 3, 10, 5, 0.2,
 				1);
 		slowedCountdown = 0;
 		// TODO Auto-generated constructor stub
@@ -93,7 +93,7 @@ public class Farmer extends Player {
 		//TODO add rake animation 
 		if(dist <= 100) {
 			System.out.println("Farmer used RAKE ability!");
-			other.dealDamage(5);
+			other.dealDamage(25);
 		}
 	}   
   

@@ -18,6 +18,7 @@ import data.Data;
 import data.Image;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import data.ReadyResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
 import processing.core.PApplet;
@@ -103,17 +104,23 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 								try {
 									Thread.sleep(200);
 									if (isAppletSetupCalled) {
-										try {
-											if (actor == Actor.PIGGY) {
-												System.out.println("Sending Add Piggy Request");
-												send(new AddPlayerRequest("127.0.0.1", piggyPlayer));
-											} else if (actor == Actor.FARMER) {
-												System.out.println("Sending Add Farmer Request");
-												send(new AddPlayerRequest("127.0.0.1", farmerPlayer));
+										while (!gameReady) {
+											Thread.sleep(200);
+											if (gameReady) {
+												try {
+													if (actor == Actor.PIGGY) {
+														System.out.println("Sending Add Piggy Request");
+														send(new AddPlayerRequest("127.0.0.1", piggyPlayer));
+													} else if (actor == Actor.FARMER) {
+														System.out.println("Sending Add Farmer Request");
+														send(new AddPlayerRequest("127.0.0.1", farmerPlayer));
+													}
+												} catch (IOException ioe) {
+													throw new RuntimeException(ioe);
+												}
 											}
-										} catch (IOException ioe) {
-											throw new RuntimeException(ioe);
 										}
+											
 									}
 								} catch (InterruptedException e) {
 									// continue;
@@ -121,6 +128,10 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 							}
 						}
 					}).start();
+				} else if (message instanceof ReadyResponse) {
+					System.out.println("Recieved ready response");
+					this.gameReady = true;
+					this.switchScreen(ScreenSwitcher.GAME_SCREEN);
 				} else if (message instanceof Data) {
 					Data receivedData = (Data) message;
 					switch (receivedData.type()) {
@@ -202,7 +213,6 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	 */
 	@Override
 	public void draw() {
-		// System.out.println("DRAWING SOMETHING NEW MONKEY");
 		ratioX = (float) width / activeScreen.DRAWING_WIDTH;
 		ratioY = (float) height / activeScreen.DRAWING_HEIGHT;
 

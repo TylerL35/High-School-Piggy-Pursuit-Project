@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
+import sprites.Farmer;
 import sprites.Obstacle;
+import sprites.Piggy;
 import sprites.Player;
 
 public class PiggyManager implements Runnable {
@@ -25,59 +27,66 @@ public class PiggyManager implements Runnable {
 	// Listen to events sent by the Piggy client in this connection
 	@Override
 	public void run() {
-		long endTimeNanos = System.nanoTime();
-		while (true) {
-			endTimeNanos += SLEEP_DURATION;
-			sleepUntil(endTimeNanos);
-
-//			Uncomment following three lines to collect debug data on scheduling.			
-//			long end = System.nanoTime();
-//			System.out.println(
-//					" Update " + end + " " + endTimeNanos / 1_000_000 + " [" + (end - endTimeNanos) / 1_000_000 + "]");
-			Player player = PiggyServer.getPlayers().get(id);
-			Player other = null;
-			if (id == 0) {
-				other = PiggyServer.getPlayers().get(1);
-			} else if (id == 1) {
-				other = PiggyServer.getPlayers().get(0);
-			}
-			ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
-			player.interactWithObstacles(obstacles);
-			player.moveMouse(connection.mouseX(), connection.mouseY());
-			if (connection.isPressed(KeyEvent.VK_A))
-				player.walk(Player.LEFT);
-			if (connection.isPressed(KeyEvent.VK_D))
-				player.walk(Player.RIGHT);
-			if (connection.isPressed(KeyEvent.VK_W))
-				player.walk(Player.UP);
-			if (connection.isPressed(KeyEvent.VK_S))
-				player.walk(Player.DOWN);
-			if (connection.isPressed(49)) {
-
-				if (player.getCD(1) == 0) {
-					player.ability1(other);
-//					player.ability1();
+//		long endTimeNanos = System.nanoTime();
+		if (PiggyServer.getPlayers().size() > 1) {
+			while (true) {
+//				endTimeNanos += SLEEP_DURATION;
+//				sleepUntil(endTimeNanos);
+				try {
+					Thread.sleep(15);
+				} catch (InterruptedException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
 				}
-			}
-			if (connection.isPressed(50)) {
-				if (player.getCD(2) == 0)
-					player.ability2();
-			}
-			if (connection.isPressed(51)) {
-				if (player.getCD(3) == 0)
-					player.ability3();
-			}
-			if (connection.isPressed(32)) {
-				player.dealDamage(1);
-			}
-
-			player.collide(other);
-			player.act();
-
-			try {
-				PiggyServer.updatePlayers();
-			} catch (IOException e) {
-				e.printStackTrace();
+	
+	//			Uncomment following three lines to collect debug data on scheduling.			
+	//			long end = System.nanoTime();
+	//			System.out.println(
+	//					" Update " + end + " " + endTimeNanos / 1_000_000 + " [" + (end - endTimeNanos) / 1_000_000 + "]");
+				Player player = PiggyServer.getPlayers().get(id);
+				Player other = null;
+				if (id == 0) {
+					other = PiggyServer.getPlayers().get(1);
+				} else if (id == 1) {
+					other = PiggyServer.getPlayers().get(0);
+				}
+				ArrayList<Obstacle> obstacles = PiggyServer.getObstacles();
+				player.interactWithObstacles(obstacles);
+				player.moveMouse(connection.mouseX(), connection.mouseY());
+				if (connection.isPressed(KeyEvent.VK_A))
+					player.walk(Player.LEFT);
+				if (connection.isPressed(KeyEvent.VK_D))
+					player.walk(Player.RIGHT);
+				if (connection.isPressed(KeyEvent.VK_W))
+					player.walk(Player.UP);
+				if (connection.isPressed(KeyEvent.VK_S))
+					player.walk(Player.DOWN);
+				if (connection.isPressed(49)) {
+	
+					if (player.getCD(1) == 0) {
+						player.ability1(other);
+	//					player.ability1();
+					}
+				}
+				if (connection.isPressed(50)) {
+					if (player.getCD(2) == 0)
+						player.ability2();
+				}
+				if (connection.isPressed(51)) {
+					if (player.getCD(3) == 0)
+						player.ability3();
+				}
+				
+//				if (player instanceof Farmer) {
+//					player.collide(other);
+//				}
+				player.act();
+	
+				try {
+					PiggyServer.updatePlayers();
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
 			}
 		}
 	}

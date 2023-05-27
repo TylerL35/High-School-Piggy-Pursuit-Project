@@ -32,8 +32,8 @@ public class Main {
 		options.addOption(serverIpOption);
 		options.addOption(serverPortOption);
 		CommandLineParser parser = new DefaultParser();
-		CommandLine line = parser.parse(options, args);
 		try {
+			CommandLine line = parser.parse(options, args);
 			serverIp = InetAddress.getByName(line.getOptionValue(serverIpOption));
 			serverPort = Integer.valueOf(line.getOptionValue(serverPortOption));
 		} catch (Exception e) {

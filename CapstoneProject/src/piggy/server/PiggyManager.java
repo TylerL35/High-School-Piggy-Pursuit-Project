@@ -28,8 +28,8 @@ public class PiggyManager implements Runnable {
 	@Override
 	public void run() {
 //		long endTimeNanos = System.nanoTime();
-		if (PiggyServer.getPlayers().size() > 1) {
-			while (true) {
+		while (true) {
+			if (PiggyServer.getPlayers().size() > 1) {
 //				endTimeNanos += SLEEP_DURATION;
 //				sleepUntil(endTimeNanos);
 				try {

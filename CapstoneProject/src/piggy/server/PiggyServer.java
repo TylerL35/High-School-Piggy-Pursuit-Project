@@ -17,6 +17,9 @@ import java.util.Comparator;
 import java.util.Enumeration;
 import java.util.List;
 
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
 import data.Actor;
 import data.AddPlayerRequest;
 import data.Data;
@@ -65,7 +68,20 @@ public class PiggyServer {
 
 		try {
 			serverSocket = new ServerSocket(SERVER_PORT);
-			System.out.println("Piggy server listening on server " + getServerHostAddress() + ", port " + SERVER_PORT);
+			System.out.println("Listening on server " + getServerHostAddress() + ", port " + SERVER_PORT);
+			
+			new Thread(new Runnable() {
+
+				@Override
+				public void run() {
+					// TODO Auto-generated method stub
+					JFrame frame = new JFrame();
+					frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+					JOptionPane.showMessageDialog(frame, "Listening on server " + getServerHostAddress() + ", port " + SERVER_PORT);
+					frame.setVisible(false);
+				}
+			}).start();
+			
 
 			while (true) {
 				Socket socket = serverSocket.accept();

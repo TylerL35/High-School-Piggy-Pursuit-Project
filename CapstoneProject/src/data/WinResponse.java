@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class WinResponse implements Serializable {
 
-	private static final long serialVersionUID = 4614992509197436306L;
+	private static final long serialVersionUID = -1013249547027658462L;
 	private final String winner;
 	private final String hostname;
 

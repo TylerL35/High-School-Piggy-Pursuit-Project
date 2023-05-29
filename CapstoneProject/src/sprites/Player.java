@@ -192,6 +192,8 @@ public abstract class Player extends Sprite {
 			if (a.isVisible()) {
 				this.drawHealthBar(g);
 			}
+		} else {
+			this.drawHealthBar(g);
 		}
 //		g.fill(255);
 //		g.strokeWeight(2);

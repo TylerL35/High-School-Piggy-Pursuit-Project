@@ -12,6 +12,7 @@ import org.apache.commons.cli.Options;
 
 import piggy.client.PiggyClient;
 import processing.core.PApplet;
+import data.Constant;
 
 /**
  * This class contains the main method.
@@ -44,10 +45,9 @@ public class Main {
 //		}
 		
 		String ip = JOptionPane.showInputDialog("Enter the ip address below");
-		String port = JOptionPane.showInputDialog("Enter the port number below");
 		
 		serverIp = InetAddress.getByName(ip);
-		serverPort = Integer.valueOf(port);
+		serverPort = Constant.SERVER_PORT;
 
 		System.out.println("Connecting to server " + serverIp.getHostAddress() + ":" + serverPort);
 		PiggyClient piggyClient = new PiggyClient(serverIp.getHostAddress(), serverPort);

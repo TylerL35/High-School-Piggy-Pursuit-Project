@@ -187,6 +187,37 @@ public abstract class Player extends Sprite {
 	public void draw(PApplet g) {
 		this.turnToward(this.mouseX, this.mouseY);
 		super.draw(g);
+		if (this instanceof Piggy) {
+			Piggy a = (Piggy) this;
+			if (a.isVisible()) {
+				this.drawHealthBar(g);
+			}
+		}
+//		g.fill(255);
+//		g.strokeWeight(2);
+//		g.rect((float) getX(), (float) getY(), 68, 10);
+//		g.noStroke();
+//		if (health < 40) {
+//			g.fill(255, 0, 0);
+//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+//		} else if (health < 60) {
+//			g.fill(255, 165, 0);
+//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+//		} else if (health < 80) {
+//			g.fill(255, 255, 0);
+//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+//		} else {
+//			g.fill(0, 255, 127);
+//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+//		}
+//		g.fill(0);
+//		g.textSize(14);
+//		g.text(Math.round((double) cd1 / 60) + "", (float) getX(), (float) getY() + 80);
+//		g.text(Math.round((double) cd2 / 60) + "", (float) getX() + 30, (float) getY() + 80);
+//		g.text(Math.round((double) cd3 / 60) + "", (float) getX() + 60, (float) getY() + 80);
+	}
+	
+	public void drawHealthBar(PApplet g) {
 		g.fill(255);
 		g.strokeWeight(2);
 		g.rect((float) getX(), (float) getY(), 68, 10);
@@ -204,6 +235,9 @@ public abstract class Player extends Sprite {
 			g.fill(0, 255, 127);
 			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
 		}
+	}
+	
+	public void drawCooldown(PApplet g) {
 		g.fill(0);
 		g.textSize(14);
 		g.text(Math.round((double) cd1 / 60) + "", (float) getX(), (float) getY() + 80);

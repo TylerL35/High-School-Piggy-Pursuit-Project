@@ -5,6 +5,7 @@ package piggy.server;
 
 import static data.Constant.SERVER_PORT;
 
+
 import java.io.IOException;
 import java.net.InterfaceAddress;
 import java.net.NetworkInterface;
@@ -20,8 +21,10 @@ import data.Actor;
 import data.AddPlayerRequest;
 import data.Data;
 import data.DataType;
+import data.UpdateCountdownResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
+import data.WinResponse;
 import sprites.Obstacle;
 import sprites.Player;
 
@@ -37,8 +40,10 @@ public class PiggyServer {
 	private static ArrayList<Player> players = new ArrayList<Player>();
 	private static ArrayList<PiggyConnection> connections = new ArrayList<PiggyConnection>();
 	private static ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
+	
+	private static int countdown = 120 * 60;
 
-	private static int MAX_PLAYERS = 2;
+	private static final int MAX_PLAYERS = 2;
 
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);
@@ -174,5 +179,39 @@ public class PiggyServer {
 
 	public static synchronized ArrayList<PiggyConnection> getConnections() {
 		return connections;
+	}
+	
+	public static synchronized void updateCD() {
+		countdown--;
+	}
+	
+	public static synchronized void updateCountdown() throws IOException { 
+		UpdateCountdownResponse response = new UpdateCountdownResponse("127.0.0.1", countdown);
+		for (PiggyConnection c : connections) {
+			c.send(response);
+		}
+	}
+	
+	public static int getCountdown() {
+		return countdown;
+	}
+	
+	public static synchronized void makeWinner(String winner) throws IOException {
+		WinResponse response = null;
+		if (winner.equals("piggy")) {
+			response = new WinResponse("127.0.0.1", "piggy");
+		} else if (winner.equals("farmer")) {
+			response = new WinResponse("127.0.0.1", "farmer");
+		}
+		for (PiggyConnection c : connections) {
+			c.send(response);
+		}
+		try {
+			Thread.sleep(100);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		shutDown();
 	}
 }

@@ -53,9 +53,6 @@ public class MapScreen extends Screen {
 	 */
 	@Override
 	public void setup() {
-		PiggyClient surface = getSurface();
-		// piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"),
-		// surface.loadImage("img/TRANSPARENT.png"), 100,50);
 	}
 
 	/**
@@ -75,64 +72,28 @@ public class MapScreen extends Screen {
 		}
 
 		for (Player player : surface.getPlayers()) {
-//			player.interactWithObstacles(obstacles);
 			player.draw(surface);
 		}
 		
-		int seconds = countdown / 60;
+		if (surface.getPlayers().size() > 1) {
+			surface.getPlayers().get(surface.getPlayerID()).drawCooldown(surface);
+		}
+		
+		int seconds = surface.getCountdown() / 60;
 		surface.text(seconds/60 + ": " + ((seconds%60>9) ? seconds%60 : "0" + seconds%60), 380, 20);
 		countdown--;
 		
-		if (winLose == 1)
-			surface.image(victory, 0, 0);
-		if (winLose == 2)
-			surface.image(defeat, 0, 0);
-		// modifying stuff
-
-//		if (surface.isPressed(KeyEvent.VK_ESCAPE)) {
-//			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
-//			return;
-//		}
-//		if (surface.isPressed(KeyEvent.VK_A))
-//			piggy.walk(Player.LEFT);
-//		if (surface.isPressed(KeyEvent.VK_D))
-//			piggy.walk(Player.RIGHT);
-//		if (surface.isPressed(KeyEvent.VK_W))
-//			piggy.walk(Player.UP);
-//		if (surface.isPressed(KeyEvent.VK_S))
-//			piggy.walk(Player.DOWN);
-//		if (surface.isPressed(49)) {
-//			if (piggy.getCD(1) == 0)
-//				piggy.ability1();
-//		}
-//		if (surface.isPressed(50)) {
-//			if (piggy.getCD(2) == 0)
-//				piggy.ability2();
-//		}
-//		if (surface.isPressed(51)) {
-//			if (piggy.getCD(3) == 0)
-//				piggy.ability3();
-//		}
-//		if (surface.isPressed(32)) {
-//			piggy.dealDamage(1);
-//		}
-
-		// if (!screenRect.intersects(piggy))
-		// piggy = new Piggy(surface.loadImage("img/SURPRISEPIGGY.png"),
-		// surface.loadImage("img/TRANSPARENT.png"), 100,
-		// 50);
-
-	}
-
-	public void setWin(Boolean didWin)
-	{
-		if (didWin)
-		{
-			winLose = 1;
+		if (surface.getGameStatus()) {
+			if (surface.getWinner()) {
+				surface.image(victory, 0, 0);
+			} else {
+				surface.image(defeat, 0, 0);
+			}
 		}
-		else 
-			winLose = 2;
+
 	}
+
+	
 	/**
 	 * Event handler for mouse moved
 	 */
@@ -149,8 +110,6 @@ public class MapScreen extends Screen {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
-		//piggy.turnToward(scaleX, scaleY);
 	}
 
 }

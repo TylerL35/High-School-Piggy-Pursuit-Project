@@ -28,7 +28,7 @@ public class PiggyManager implements Runnable {
 	@Override
 	public void run() {
 //		long endTimeNanos = System.nanoTime();
-		while (true) {
+		while (true && PiggyServer.getCountdown() > 0) {
 			if (PiggyServer.getPlayers().size() > 1) {
 //				endTimeNanos += SLEEP_DURATION;
 //				sleepUntil(endTimeNanos);
@@ -77,9 +77,16 @@ public class PiggyManager implements Runnable {
 						player.ability3();
 				}
 				
-//				if (player instanceof Farmer) {
-//					player.collide(other);
-//				}
+				if (player instanceof Farmer) {
+					PiggyServer.updateCD();
+					try {
+						PiggyServer.updateCountdown();
+					} catch (IOException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					player.collide(other);
+				}
 				player.act();
 	
 				try {
@@ -87,6 +94,27 @@ public class PiggyManager implements Runnable {
 				} catch (IOException e) {
 					e.printStackTrace();
 				}
+				
+				if (player instanceof Piggy) {
+					if (player.getHealth() <= 0) {
+						try {
+							PiggyServer.makeWinner("farmer");
+							return;
+						} catch (IOException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+					}
+				}
+					
+			}
+		}
+		if (PiggyServer.getCountdown() <= 0) {
+			try {
+				PiggyServer.makeWinner("piggy");
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
 			}
 		}
 	}

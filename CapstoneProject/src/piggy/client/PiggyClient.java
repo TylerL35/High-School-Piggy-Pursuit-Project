@@ -17,8 +17,10 @@ import data.Data;
 import data.Image;
 import data.KeyPressedRequest;
 import data.KeyReleasedRequest;
+import data.UpdateCountdownResponse;
 import data.UpdateObstacleResponse;
 import data.UpdatePlayerResponse;
+import data.WinResponse;
 import processing.core.PApplet;
 import processing.sound.SoundFile;
 import screens.MapScreen;
@@ -60,8 +62,14 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	private Farmer farmerPlayer;
 
 	public static SoundFile s;
+	
+	private int countdown;
 
 	private boolean gameReady;
+	
+	private boolean gameOver;
+	
+	private boolean winner;
 
 	public PiggyClient(String serverAddress, int serverPort) throws Exception {
 		socket = new Socket(serverAddress, serverPort);
@@ -70,7 +78,9 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 		this.players = new ArrayList<Player>();
 		this.obstacles = new ArrayList<Obstacle>();
 		gameReady = false;
-
+		countdown = 120 * 60;
+		gameOver = false;
+		winner = false;
 	}
 
 	@Override
@@ -131,7 +141,12 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 					System.out.println("Recieved ready response");
 					this.gameReady = true;
 					this.switchScreen(ScreenSwitcher.GAME_SCREEN);
-				} else if (message instanceof Data) {
+				} else if (message instanceof UpdateCountdownResponse) {
+					handleCountdownResponse((UpdateCountdownResponse) message);
+				} else if (message instanceof WinResponse) { 
+					handleWinResponse((WinResponse) message);
+				}
+				else if (message instanceof Data) {
 					Data receivedData = (Data) message;
 					switch (receivedData.type()) {
 					case UPDATE_PLAYER_RESPONSE: {
@@ -307,6 +322,34 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 	public ArrayList<Obstacle> getObstacles() {
 		return this.obstacles;
+	}
+	
+	public int getCountdown() {
+		return this.countdown;
+	}
+	
+	private synchronized void handleCountdownResponse(UpdateCountdownResponse request) throws IOException {
+		this.countdown = request.countdown();
+	}
+	
+	private void handleWinResponse(WinResponse request) throws IOException {
+		String w = request.winner();
+		if (w.equals("piggy") && actor == Actor.PIGGY) {
+			winner = true;
+		} else if (w.equals("farmer") && actor == Actor.FARMER) {
+			winner = true;
+		} else {
+			winner = false;
+		}
+		gameOver = true;
+	}
+	
+	public boolean getGameStatus() {
+		return this.gameOver;
+	}
+	
+	public boolean getWinner() {
+		return this.winner;
 	}
 
 }

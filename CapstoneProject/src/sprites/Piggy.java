@@ -105,6 +105,10 @@ public class Piggy extends Player {
 		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);
 
 	}
+	
+	public boolean isVisible() {
+		return this.isVisible;
+	}
 
 	@Override
 	Image getImage() {

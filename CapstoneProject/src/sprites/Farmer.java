@@ -141,8 +141,8 @@ public class Farmer extends Player {
 		this.setxVel(0);
 		this.setyVel(0);
 		
-		float newX = (float) (getX() - Math.cos(getDir()) * 200);
-		float newY = (float) (getY() - Math.sin(getDir()) * 200);
+		float newX = (float) (getX() - Math.cos(getDir()) * 100);
+		float newY = (float) (getY() - Math.sin(getDir()) * 100);
 		
 		/*boolean shouldMove = false;
 		for(Obstacle other : obstacles) {

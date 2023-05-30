@@ -22,6 +22,9 @@ public class Farmer extends Player {
 	private boolean isSlowed;
 	private int slowedCountdown;
 	
+	private boolean isBoosted;
+	private int boostCountdown;
+	
 	/**
 	 * Constructs an object of type Farmer
 	 * 
@@ -70,9 +73,20 @@ public class Farmer extends Player {
 			isSlowed = false;
 		}
 		
+		if(boostCountdown > 0) {
+			boostCountdown--;
+		}
+		if(boostCountdown == 0) {
+			isBoosted = false;
+		}
+		
 		if(isSlowed) {
 			setxVel(getxVel()*0.5);
 			setyVel(getyVel()*0.5);
+		}
+		if(isBoosted) {
+			setxVel(getxVel()*2);
+			setyVel(getyVel()*2);
 		}
 		super.act();
 	}
@@ -81,6 +95,7 @@ public class Farmer extends Player {
 		slowedCountdown = 180;
 		isSlowed = true;
 	}
+	
 	
 	@Override
 	/**
@@ -103,7 +118,8 @@ public class Farmer extends Player {
 	public void ability2() {
 		super.ability2();
 		System.out.println("Did farmer thing");
-		// TODO Auto-generated method stub
+		boostCountdown = 180;
+		isBoosted = true;
 
 	}
 
@@ -111,12 +127,24 @@ public class Farmer extends Player {
 	 * Grapple Hook
 	 */
 	@Override
-	public void ability3() {
-		super.ability3();
+	public void ability3(ArrayList<Obstacle> obstacles) {
+		super.ability3(obstacles);
 		this.setxVel(0);
 		this.setyVel(0);
-		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);
-
+		
+		float newX = (float) (getX() - Math.cos(getDir()) * 200);
+		float newY = (float) (getY() - Math.sin(getDir()) * 200);
+		
+		/*boolean shouldMove = false;
+		for(Obstacle other : obstacles) {
+			double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
+			if(dist < 50) shouldMove = true;
+		}
+		if(shouldMove) {
+		
+		}*/
+		this.moveToLocation(newX, newY);
+		
 	}
 
 	@Override

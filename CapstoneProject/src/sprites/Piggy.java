@@ -1,5 +1,6 @@
 package sprites;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import data.Actor;
@@ -79,7 +80,12 @@ public class Piggy extends Player {
 	 */
 	@Override
 	public void ability1(Player other) {
-		((Farmer) other).reduceSpeed();
+		super.ability1(other);
+		double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
+		//TODO add rake animation 
+		if(dist <= 450) {
+			((Farmer) other).reduceSpeed();
+		}
 	}
 
 	/**
@@ -97,8 +103,8 @@ public class Piggy extends Player {
 	 * from obstacles
 	 */
 	@Override
-	public void ability3() {
-		super.ability3();
+	public void ability3(ArrayList<Obstacle> obstacles) {
+		super.ability3(obstacles);
 		this.setxVel(0);
 		this.setyVel(0);
 		this.moveToLocation(getX() - Math.cos(getDir()) * 200, getY() - Math.sin(getDir()) * 200);

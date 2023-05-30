@@ -51,6 +51,10 @@ public class PiggyServer {
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);
 		playerRoles.add(Actor.PIGGY);
+		obstacles.add(new Obstacle(0, 0, 800, 10));
+		obstacles.add(new Obstacle(0, 0, 10, 800));
+		obstacles.add(new Obstacle(0, 790, 800, 10));
+		obstacles.add(new Obstacle(790, 0, 10, 800));
 		obstacles.add(new Obstacle(0, 400, 100, 200));
 		obstacles.add(new Obstacle(700, 250, 100, 200));
 		obstacles.add(new Obstacle(375, 300, 50, 100));

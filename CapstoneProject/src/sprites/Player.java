@@ -114,7 +114,7 @@ public abstract class Player extends Sprite {
 	/**
 	 * Ability 3 method
 	 */
-	public void ability3() {
+	public void ability3(ArrayList<Obstacle> obstacles) {
 		this.turnToward(this.mouseX, this.mouseY);
 		cd3 = cooldown3 * 60;
 	}

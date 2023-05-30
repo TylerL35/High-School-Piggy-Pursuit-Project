@@ -144,16 +144,13 @@ public class Farmer extends Player {
 		float newX = (float) (getX() - Math.cos(getDir()) * 100);
 		float newY = (float) (getY() - Math.sin(getDir()) * 100);
 		
-		/*boolean shouldMove = false;
+		boolean shouldMove = true;
 		for(Obstacle other : obstacles) {
-			double dist = Math.sqrt((x-other.x)*(x-other.x)+(y-other.y)*(y-other.y));
-			if(dist < 50) shouldMove = true;
+			if(other.contains(newX, newY)) shouldMove = false;
 		}
 		if(shouldMove) {
-		
-		}*/
-		this.moveToLocation(newX, newY);
-		
+			this.moveToLocation(newX, newY);
+		}
 	}
 
 	@Override

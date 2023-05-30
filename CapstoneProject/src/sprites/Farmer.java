@@ -81,8 +81,8 @@ public class Farmer extends Player {
 		}
 		
 		if(isSlowed) {
-			setxVel(getxVel()*0.5);
-			setyVel(getyVel()*0.5);
+			setxVel(getxVel()*0.9);
+			setyVel(getyVel()*0.9);
 		}
 		if(isBoosted) {
 			super.act();
@@ -95,7 +95,7 @@ public class Farmer extends Player {
 	}
 
 	public void reduceSpeed() {
-		slowedCountdown = 180;
+		slowedCountdown = 120;
 		isSlowed = true;
 	}
 	

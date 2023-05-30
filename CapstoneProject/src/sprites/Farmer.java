@@ -34,7 +34,7 @@ public class Farmer extends Player {
 	 * @param y        the Y location
 	 */
 	public Farmer(int playerId, double x, double y) {
-		super(playerId, x, y, Image.of(Actor.FARMER, true).width(), Image.of(Actor.FARMER, true).height(), 3, 10, 5, 0.2, 1, 10);
+		super(playerId, x, y, Image.of(Actor.FARMER, true).width(), Image.of(Actor.FARMER, true).height(), 3, 10, 5, 0.2, 2.5, 10);
 		slowedCountdown = 0;
 		// TODO Auto-generated constructor stub
 	}

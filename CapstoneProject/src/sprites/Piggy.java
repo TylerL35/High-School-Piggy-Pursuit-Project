@@ -29,8 +29,7 @@ public class Piggy extends Player {
 	 * @param y        the Y location
 	 */
 	public Piggy(int playerId, double x, double y) {
-		super(playerId, x, y, Image.of(Actor.PIGGY, true).width(), Image.of(Actor.PIGGY, true).height(), 0, 5, 5, 0.2,
-				4);
+		super(playerId, x, y, Image.of(Actor.PIGGY, true).width(), Image.of(Actor.PIGGY, true).height(), 0, 5, 5, 0.2, 4 , 3);
 		isVisible = true;
 		invisCountdown = 0;
 	}

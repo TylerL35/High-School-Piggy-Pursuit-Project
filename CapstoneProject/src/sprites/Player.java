@@ -1,5 +1,6 @@
 package sprites;
 
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +34,8 @@ public abstract class Player extends Sprite {
 	private int cd2;
 	private int cd3;
 
+	private boolean touch;
+	
 	// x and y velocities
 	private double accelerationFactor;
 	private double maxVelocity;
@@ -47,15 +50,14 @@ public abstract class Player extends Sprite {
 
 	private Circle hBox;
 
-	private PVector pos, vel;
-	private double mass;
-	
 	// static fields
 	public static final int RIGHT = 0;
 	public static final int LEFT = 1;
 	public static final int UP = 2;
 	public static final int DOWN = 3;
 
+	private int mass;
+	
 	/**
 	 * 
 	 * @param x  x location of player
@@ -67,7 +69,7 @@ public abstract class Player extends Sprite {
 	 * @param c3 cool down time for ability 3
 	 */
 	public Player(int playerId, double x, double y, int w, int h, int c1, int c2, int c3, double accelerationFactor,
-			double maxVelocity) {
+			double maxVelocity, int mass) {
 		super(x, y, w, h);
 		this.playerId = playerId;
 		cooldown1 = c1;
@@ -85,10 +87,9 @@ public abstract class Player extends Sprite {
 		prevY = y;
 		this.mouseX = 0;
 		this.mouseY = 0;
-		pos = new PVector((float) this.getCenterX(), (float) this.getCenterY());
-		vel = new PVector((float) xVel, (float) yVel);
-		mass = 5;
 		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
+		this.mass = mass;
+		touch = false;
 	}
 
 	/** Player Id */
@@ -195,30 +196,30 @@ public abstract class Player extends Sprite {
 		} else {
 			this.drawHealthBar(g);
 		}
-//		g.fill(255);
-//		g.strokeWeight(2);
-//		g.rect((float) getX(), (float) getY(), 68, 10);
-//		g.noStroke();
-//		if (health < 40) {
-//			g.fill(255, 0, 0);
-//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
-//		} else if (health < 60) {
-//			g.fill(255, 165, 0);
-//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
-//		} else if (health < 80) {
-//			g.fill(255, 255, 0);
-//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
-//		} else {
-//			g.fill(0, 255, 127);
-//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
-//		}
-//		g.fill(0);
-//		g.textSize(14);
-//		g.text(Math.round((double) cd1 / 60) + "", (float) getX(), (float) getY() + 80);
-//		g.text(Math.round((double) cd2 / 60) + "", (float) getX() + 30, (float) getY() + 80);
-//		g.text(Math.round((double) cd3 / 60) + "", (float) getX() + 60, (float) getY() + 80);
+		//		g.fill(255);
+		//		g.strokeWeight(2);
+		//		g.rect((float) getX(), (float) getY(), 68, 10);
+		//		g.noStroke();
+		//		if (health < 40) {
+		//			g.fill(255, 0, 0);
+		//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+		//		} else if (health < 60) {
+		//			g.fill(255, 165, 0);
+		//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+		//		} else if (health < 80) {
+		//			g.fill(255, 255, 0);
+		//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+		//		} else {
+		//			g.fill(0, 255, 127);
+		//			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
+		//		}
+		//		g.fill(0);
+		//		g.textSize(14);
+		//		g.text(Math.round((double) cd1 / 60) + "", (float) getX(), (float) getY() + 80);
+		//		g.text(Math.round((double) cd2 / 60) + "", (float) getX() + 30, (float) getY() + 80);
+		//		g.text(Math.round((double) cd3 / 60) + "", (float) getX() + 60, (float) getY() + 80);
 	}
-	
+
 	public void drawHealthBar(PApplet g) {
 		g.fill(255);
 		g.strokeWeight(2);
@@ -238,7 +239,7 @@ public abstract class Player extends Sprite {
 			g.rect((float) getX(), (float) getY(), (float) 68 / 100 * health, 10);
 		}
 	}
-	
+
 	public void drawCooldown(PApplet g) {
 		g.fill(0);
 		g.textSize(14);
@@ -255,7 +256,7 @@ public abstract class Player extends Sprite {
 	public void act() {
 		this.updateCD();
 		// Update x
-							
+
 		x += getxVel();
 		if (getxVel() > 0.05) {
 			setxVel(getxVel() - 0.05);
@@ -342,122 +343,42 @@ public abstract class Player extends Sprite {
 
 	public void collide(Player other)
 	{
-		pos = new PVector((float) this.getCenterX(), (float) this.getCenterY());
-		vel = new PVector((float) xVel, (float) yVel);
-		
-		PVector distanceVect = PVector.sub(other.getPosVec(), pos);
 
-		// Calculate magnitude of the vector separating the balls
-		double distanceVectMag = distanceVect.mag();
+		double dist = Point2D.distance(this.getCenterX(), this.getCenterY(), other.getCenterX(), other.getCenterY());
+		if (dist <= hBox.getRad() + other.getHBox().getRad() && !touch)
+		{
+			touch = true;
+			double newVelX1 = (xVel * (mass - other.getMass()) + (2 * other.getMass() * other.getxVel())) / (mass + other.getMass());
+			double newVelY1 = (yVel * (mass - other.getMass()) + (2 * other.getMass() * other.getyVel())) / (mass + other.getMass());
+			double newVelX2 = (other.getxVel() * (other.getMass() - mass) + (2 * mass * xVel)) / (mass + other.getMass());
+			double newVelY2 = (other.getyVel() * (other.getMass() - mass) + (2 * mass * yVel)) / (mass + other.getMass());
 
-		// Minimum distance before they are touching
-		double minDistance = hBox.getRad() + other.getHBox().getRad();
-
-		System.out.println(pos.x + ", " + pos.y + " | " + vel.x + ", " + vel.y);
-		
-		if (distanceVectMag <= minDistance) {
-			System.out.println("toque");
 			
-			double distanceCorrection = (minDistance-distanceVectMag)/2.0;
-			PVector d = distanceVect.copy();
-			PVector correctionVector = d.normalize().mult((float) distanceCorrection);
-			other.getPosVec().add(correctionVector);
-			pos.sub(correctionVector);
-
-			// get angle of distanceVect
-			float theta  = distanceVect.heading();
-			// precalculate trig values
-			float sine = (float) Math.sin(theta);
-			float cosine = (float) Math.cos(theta);
-
-			/* bTemp will hold rotated ball positions. You 
-           just need to worry about bTemp[1] position*/
-			PVector[] bTemp = {
-					new PVector(), new PVector()
-			};
-
-			/* this ball's position is relative to the other
-           so you can use the vector between them (bVect) as the 
-           reference point in the rotation expressions.
-           bTemp[0].position.x and bTemp[0].position.y will initialize
-           automatically to 0.0, which is what you want
-           since b[1] will rotate around b[0] */
-			bTemp[1].x  = cosine * distanceVect.x + sine * distanceVect.y;
-			bTemp[1].y  = cosine * distanceVect.y - sine * distanceVect.x;
-
-			// rotate Temporary velocities
-			PVector[] vTemp = {
-					new PVector(), new PVector()
-			};
-
-			vTemp[0].x  = cosine * vel.x + sine * vel.y;
-			vTemp[0].y  = cosine * vel.y - sine * vel.x;
-			vTemp[1].x  = cosine * other.getVelVec().x + sine * other.getVelVec().y;
-			vTemp[1].y  = cosine * other.getVelVec().y - sine * other.getVelVec().x;
-
-			/* Now that velocities are rotated, you can use 1D
-           conservation of momentum equations to calculate 
-           the final velocity along the x-axis. */
-			PVector[] vFinal = {  
-					new PVector(), new PVector()
-			};
-
-			// final rotated velocity for b[0]
-			vFinal[0].x = (float) (((mass - other.m()) * vTemp[0].x + 2 * other.m() * vTemp[1].x) / (mass + other.m()));
-			vFinal[0].y = vTemp[0].y;
-
-			// final rotated velocity for b[0]
-			vFinal[1].x = (float) (((other.m() - mass) * vTemp[1].x + 2 * mass * vTemp[0].x) / (mass + other.m()));
-			vFinal[1].y = vTemp[1].y;
-
-			// hack to avoid clumping
-			bTemp[0].x += vFinal[0].x;
-			bTemp[1].x += vFinal[1].x;
-
-			/* Rotate ball positions and velocities back
-           Reverse signs in trig expressions to rotate 
-           in the opposite direction */
-			// rotate balls
-			PVector[] bFinal = { 
-					new PVector(), new PVector()
-			};
-
-			bFinal[0].x = cosine * bTemp[0].x - sine * bTemp[0].y;
-			bFinal[0].y = cosine * bTemp[0].y + sine * bTemp[0].x;
-			bFinal[1].x = cosine * bTemp[1].x - sine * bTemp[1].y;
-			bFinal[1].y = cosine * bTemp[1].y + sine * bTemp[1].x;
-
-			// update balls to screen position
-			other.getPosVec().x = pos.x + bFinal[1].x;
-			other.getPosVec().y = pos.y + bFinal[1].y;
-
-			pos.add(bFinal[0]);
-
-			// update velocities
-			vel.x = cosine * vFinal[0].x - sine * vFinal[0].y;
-			vel.y = cosine * vFinal[0].y + sine * vFinal[0].x;
-			xVel = vel.x;
-			yVel = vel.y;
-			other.getVelVec().x = cosine * vFinal[1].x - sine * vFinal[1].y;
-			other.getVelVec().y = cosine * vFinal[1].y + sine * vFinal[1].x;
+			xVel = newVelX1;
+			yVel = newVelY1;
+			other.setxVel(newVelX2);
+			other.setyVel(newVelY2);
+			
+			
+		}
+		else 
+		{
+			touch = false;
 		}
 
+
 	}
- 
-	public PVector getVelVec() 
-	{
-		return vel;
-	}
-	
-	public PVector getPosVec()
-	{
-		return pos;
-	}
-	
-	public double m()
+
+	public int getMass()
 	{
 		return mass;
 	}
+	
+	public void setMass(int m)
+	{
+		mass = m;
+	}
+	
 	public void walk(int dir) {
 		if (dir == Player.RIGHT)
 			setxVel(getxVel() + getAccelerationFactor());

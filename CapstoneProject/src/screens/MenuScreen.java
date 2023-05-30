@@ -9,7 +9,7 @@ import java.io.IOException;
 import javax.swing.JTextField;
 
 import data.ActorReadyRequest;
-import g4p_controls.GTextField;
+
 import piggy.client.PiggyClient;
 import processing.core.PImage;
 
@@ -23,7 +23,7 @@ public class MenuScreen extends Screen {
 	private String hostname;
 	private Rectangle button, xButton;
 	private PImage join, title, x;
-	private GTextField t;
+
 	/**
 	 * Creates a new MenuScreen with default width and height
 	 * 
@@ -38,8 +38,7 @@ public class MenuScreen extends Screen {
 		xButton = new Rectangle(0, 0, 117, 117);
 		hostname = "127.0.0.1";
 
-		t = new GTextField(surface, 250, 600, 300, 20);
-		t.setText("ENTER IP (Larry use dispose() to get this to go away)");
+
 	}
 
 
@@ -60,7 +59,7 @@ public class MenuScreen extends Screen {
 		surface.image(join, 400, 300);
 		surface.image(title, 400, 175);
 		surface.image(x, 117/2, 117/2);
-		t.draw();
+
 		surface.pop();
 	}
 

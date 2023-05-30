@@ -21,7 +21,8 @@ public class Piggy extends Player {
 
 	private int invisCountdown;
 	private boolean isVisible;
-
+	private int trapped;
+	
 	/**
 	 * Constructs an object of type Piggy
 	 * 
@@ -33,6 +34,7 @@ public class Piggy extends Player {
 		super(playerId, x, y, Image.of(Actor.PIGGY, true).width(), Image.of(Actor.PIGGY, true).height(), 0, 5, 5, 0.2, 4 , 3);
 		isVisible = true;
 		invisCountdown = 0;
+		trapped = 0;
 	}
 
 	@Override
@@ -71,8 +73,29 @@ public class Piggy extends Player {
 			isVisible = true;
 		}
 		
+		ArrayList<Obstacle> toRemove = new ArrayList<Obstacle>();
+		for (Obstacle o : super.getTraps())
+		{
+			if (this.intersects(o))
+			{
+				toRemove.add(o);
+				trapped += 40;
+			}
+			
+		}
+		
+		for (Obstacle o : toRemove)
+		{
+			super.getTraps().remove(o);
+		}
 		super.act();
 
+		if (trapped > 0)
+		{
+			super.setxVel(super.getxVel() / 2);
+			super.setyVel(super.getyVel() / 2);
+			trapped--;
+		}
 	}
 
 	/**
@@ -92,8 +115,8 @@ public class Piggy extends Player {
 	 * Camo ability Upon '2' This piggy turns invisible temporarily
 	 */
 	@Override
-	public void ability2() {
-		super.ability2();
+	public void ability2(Player other) {
+		super.ability2( other);
 		this.invisCountdown = 180;
 		isVisible = false;
 	}
@@ -119,5 +142,7 @@ public class Piggy extends Player {
 	Image getImage() {
 		return Image.of(Actor.PIGGY, isVisible);
 	}
+	
+	
 
 }

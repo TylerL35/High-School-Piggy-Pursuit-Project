@@ -68,6 +68,8 @@ public class MapScreen extends Screen {
 		surface.background(154,205,50);
 		
 		for (Obstacle s : surface.getObstacles()) {
+			
+			surface.fill(100);
 			s.draw(surface);
 		}
 

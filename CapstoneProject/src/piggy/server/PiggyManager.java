@@ -70,7 +70,7 @@ public class PiggyManager implements Runnable {
 				}
 				if (connection.isPressed(50)) {
 					if (player.getCD(2) == 0)
-						player.ability2();
+						player.ability2(other);
 				}
 				if (connection.isPressed(51)) {
 					if (player.getCD(3) == 0)

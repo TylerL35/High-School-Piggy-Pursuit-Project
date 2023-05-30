@@ -85,9 +85,12 @@ public class Farmer extends Player {
 			setyVel(getyVel()*0.5);
 		}
 		if(isBoosted) {
-			setxVel(getxVel()*2);
-			setyVel(getyVel()*2);
+			super.act();
+			super.act();
+			super.act();
+			super.act();
 		}
+		
 		super.act();
 	}
 
@@ -115,11 +118,17 @@ public class Farmer extends Player {
 	/**
 	 * Trap ability
 	 */
-	public void ability2() {
-		super.ability2();
-		System.out.println("Did farmer thing");
-		boostCountdown = 180;
-		isBoosted = true;
+	public void ability2(Player other) {
+		
+		Obstacle newTrap = new Obstacle(this.getCenterX() - 20, this.getCenterY() - 20, 40, 40);
+		other.addTrap(newTrap);
+		
+		super.ability2(other);
+//		System.out.println("Did farmer thing");
+//		boostCountdown = 180;
+//		isBoosted = true;
+		
+		
 
 	}
 

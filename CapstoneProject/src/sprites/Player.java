@@ -55,7 +55,7 @@ public abstract class Player extends Sprite {
 	public static final int LEFT = 1;
 	public static final int UP = 2;
 	public static final int DOWN = 3;
-
+	private ArrayList<Obstacle> traps;
 	private int mass;
 	
 	/**
@@ -90,6 +90,7 @@ public abstract class Player extends Sprite {
 		hBox = new Circle(this.getCenterX(), this.getCenterY(), this.getWidth() / 2);
 		this.mass = mass;
 		touch = false;
+		traps = new ArrayList<Obstacle>();
 	}
 
 	/** Player Id */
@@ -107,7 +108,7 @@ public abstract class Player extends Sprite {
 	/**
 	 * Ability 2 method
 	 */
-	public void ability2() {
+	public void ability2(Player other) {
 		cd2 = cooldown2 * 60;
 	}
 
@@ -195,6 +196,12 @@ public abstract class Player extends Sprite {
 			}
 		} else {
 			this.drawHealthBar(g);
+		}
+		
+		for (Obstacle trap : traps)
+		{
+			g.fill(255, 0, 0);
+			trap.draw(g);
 		}
 		//		g.fill(255);
 		//		g.strokeWeight(2);
@@ -402,6 +409,16 @@ public abstract class Player extends Sprite {
 		}
 	}
 
+	public ArrayList<Obstacle> getTraps()
+	{
+		return traps;
+	}
+	
+	public void addTrap(Obstacle o)
+	{
+		traps.add(o);
+	}
+	
 	@Override
 	public String toString() {
 		return "playerId=" + this.playerId + " super=" + super.toString();

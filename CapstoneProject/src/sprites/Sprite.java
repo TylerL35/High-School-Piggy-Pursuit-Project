@@ -1,5 +1,6 @@
 package sprites;
 
+import java.awt.Color;
 import java.awt.geom.Rectangle2D;
 
 import data.Image;
@@ -83,7 +84,6 @@ public abstract class Sprite extends Rectangle2D.Double {
 			g.image(image.pImage(), (int) (-width / 2), (int) (-height / 2), (int) width, (int) height);
 			g.popMatrix();
 		} else {
-			g.fill(100);
 			g.rect((float) x, (float) y, (float) width, (float) height);
 		}
 

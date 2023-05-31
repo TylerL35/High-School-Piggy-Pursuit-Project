@@ -31,7 +31,7 @@ public class PiggyManager implements Runnable {
 	@Override
 	public void run() {
 //		long endTimeNanos = System.nanoTime();
-		while (true && PiggyServer.getCountdown() > 0) {
+		while (PiggyServer.getCountdown() > 0) {
 			if (PiggyServer.getPlayers().size() > 1) {
 //				endTimeNanos += SLEEP_DURATION;
 //				sleepUntil(endTimeNanos);
@@ -113,9 +113,10 @@ public class PiggyManager implements Runnable {
 					
 			}
 		}
-		if (PiggyServer.getCountdown() <= 0 && !hasWon) {
+		if (!hasWon) {
 			try {
 				PiggyServer.makeWinner("piggy");
+				hasWon = true
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

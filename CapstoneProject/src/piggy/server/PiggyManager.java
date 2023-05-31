@@ -9,7 +9,11 @@ import sprites.Farmer;
 import sprites.Obstacle;
 import sprites.Piggy;
 import sprites.Player;
-
+/**
+ * The PiggyManager class is a thread used that controls the actions of the Piggy. 
+ * @author Larry (Lead)
+ *
+ */
 public class PiggyManager implements Runnable {
 
 	private static final long TWO_MILLIS = TimeUnit.MILLISECONDS.toNanos(1);

@@ -32,8 +32,10 @@ import sprites.Obstacle;
 import sprites.Player;
 
 /**
- * Piggy game server, receives actions from the Piggy clients, and pushes Piggy
- * state updates to the clients.
+ * The Piggy game server class receives actions from the Piggy clients, and pushes Piggy
+ * state updates to the clients. Piggy clients can connect to it. 
+ * 
+ * @author Larry (lead)
  *
  */
 public class PiggyServer {

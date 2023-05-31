@@ -20,6 +20,10 @@ import data.KeyReleasedRequest;
 import data.MouseMovedRequest;
 import data.UpdateCountdownResponse;
 
+/**
+ * class that manages the connection between the server and each piggyclient of each player
+ * @author larry
+ */
 public class PiggyConnection implements Runnable {
 
 	private final Actor role;

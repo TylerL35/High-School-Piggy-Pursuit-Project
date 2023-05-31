@@ -33,14 +33,7 @@ import sprites.Piggy;
 import sprites.Player;
 
 /**
- * Suspect that the slow response in the lab computer is caused by the overhead
- * in calling the draw() function. Reduced the frequency of calling the draw
- * function from 60 frames per second to 30 to see if it improves the response.
- * In home computer, it used slightly over 20% of GPU (graphics processor) per
- * piggy client at peak, and less than 320MB of memory. So memory is unlikely
- * the issue. When running the program, can open "Task Manager" and under Apps
- * find the Java(TM) Platform SE binary > PiggyClient and inspect the
- * CPU/Memory/GPU usage stats to troubleshoot further.
+ * class that handles drawing the current screen as well as managing the connection with the server
  */
 public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 

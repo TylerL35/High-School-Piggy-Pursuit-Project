@@ -14,6 +14,8 @@ public class PiggyManager implements Runnable {
 
 	private static final long TWO_MILLIS = TimeUnit.MILLISECONDS.toNanos(1);
 	private static final long SLEEP_DURATION = TimeUnit.MILLISECONDS.toNanos(15);
+	
+	private boolean hasWon;
 
 	private int id;
 	private PiggyConnection connection;
@@ -22,6 +24,7 @@ public class PiggyManager implements Runnable {
 		System.out.println("MANAGER CREATED");
 		this.id = id;
 		this.connection = connection;
+		hasWon = false;
 	}
 
 	// Listen to events sent by the Piggy client in this connection
@@ -99,6 +102,7 @@ public class PiggyManager implements Runnable {
 					if (player.getHealth() <= 0) {
 						try {
 							PiggyServer.makeWinner("farmer");
+							hasWon = true;
 							return;
 						} catch (IOException e) {
 							// TODO Auto-generated catch block
@@ -109,7 +113,7 @@ public class PiggyManager implements Runnable {
 					
 			}
 		}
-		if (PiggyServer.getCountdown() <= 0) {
+		if (PiggyServer.getCountdown() <= 0 && !hasWon) {
 			try {
 				PiggyServer.makeWinner("piggy");
 			} catch (IOException e) {

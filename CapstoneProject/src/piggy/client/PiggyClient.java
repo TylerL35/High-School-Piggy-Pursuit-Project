@@ -205,7 +205,7 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 
 		Image.loadImages(this);
 		piggyPlayer = new Piggy(this.playerID, 100.0, 50.0);
-		farmerPlayer = new Farmer(this.playerID, 200.0, 50.0);
+		farmerPlayer = new Farmer(this.playerID, 700.0, 550.0);
 
 		isAppletSetupCalled = true;
 		System.out.println("PiggyClient.setup isAppletSetupCalled = true");

@@ -2,7 +2,7 @@ package data;
 
 /**
  * 
- * Stores the type of actor a piggy client contains
+ * Stores the type of actor a PiggyClient contains
  * 
  * @author larry
  *

@@ -2,7 +2,7 @@ package data;
 
 import java.io.Serializable;
 /**
- * class that represents an actor ready response from server to client
+ * The ActorReadyResponse class represents an actor ready response from server to client
  * 
  * 
  * @author larry

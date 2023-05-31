@@ -2,6 +2,13 @@ package data;
 
 import java.io.Serializable;
 
+/**
+ * class that represents an update countdown response from server to client
+ * 
+ * 
+ * @author larry
+ *
+ */
 public class UpdateCountdownResponse implements Serializable {
 
 	private static final long serialVersionUID = -8992902195461604305L;

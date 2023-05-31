@@ -4,6 +4,13 @@ import java.io.Serializable;
 
 import sprites.Player;
 
+/**
+ * class that represents an add player to players list request from client to server
+ * 
+ * 
+ * @author larry
+ *
+ */
 public class AddPlayerRequest implements Serializable {
 
 	/**

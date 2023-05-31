@@ -1,5 +1,13 @@
 package data;
 
+
+/**
+ * class to store the port number
+ * 
+ * 
+ * @author larry
+ *
+ */
 public class Constant {
 	private Constant() {
 	}

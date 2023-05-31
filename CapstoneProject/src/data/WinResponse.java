@@ -2,6 +2,13 @@ package data;
 
 import java.io.Serializable;
 
+/**
+ * class that represents a player winning response from server to client
+ * 
+ * 
+ * @author larry
+ *
+ */
 public class WinResponse implements Serializable {
 
 	private static final long serialVersionUID = -1013249547027658462L;

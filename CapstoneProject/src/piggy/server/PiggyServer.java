@@ -47,6 +47,8 @@ public class PiggyServer {
 	private static int countdown = 120 * 60;
 
 	private static final int MAX_PLAYERS = 2;
+	
+	private static boolean gameOver = false;
 
 	public static void main(String[] args) throws IOException {
 		playerRoles.add(Actor.FARMER);
@@ -234,4 +236,13 @@ public class PiggyServer {
 		}
 		shutDown();
 	}
+	
+	public static void gameOver() {
+		gameOver = true;
+	}
+	
+	public static boolean isGameOver() {
+		return gameOver;
+	}
+	
 }

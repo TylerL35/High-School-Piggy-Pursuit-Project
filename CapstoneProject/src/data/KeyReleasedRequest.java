@@ -2,6 +2,13 @@ package data;
 
 import java.io.Serializable;
 
+/**
+ * class that represents a key released request from client to server
+ * 
+ * 
+ * @author larry
+ *
+ */
 public class KeyReleasedRequest implements Serializable {
 
 	

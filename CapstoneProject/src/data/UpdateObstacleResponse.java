@@ -6,6 +6,13 @@ import java.util.stream.Collectors;
 
 import sprites.Obstacle;
 
+/**
+ * class that represents an update obstacle response from server to client
+ * 
+ * 
+ * @author larry
+ *
+ */
 public class UpdateObstacleResponse implements Serializable {
 
 

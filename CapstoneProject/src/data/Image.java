@@ -6,6 +6,12 @@ import java.util.Map;
 import processing.core.PApplet;
 import processing.core.PImage;
 
+/**
+ * class that helps retrieve the image for each sprite
+ * 
+ * @author larry
+ *
+ */
 public class Image {
 	public static final int FARMER_WIDTH = 69;
 	public static final int FARMER_HEIGHT = 57;

@@ -334,9 +334,9 @@ public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 	
 	private void handleWinResponse(WinResponse request) throws IOException {
 		String w = request.winner();
-		if (w.equals("piggy") && actor == Actor.PIGGY) {
+		if (w.equals("piggy") && players.get(playerID) instanceof Piggy) {
 			winner = true;
-		} else if (w.equals("farmer") && actor == Actor.FARMER) {
+		} else if (w.equals("farmer") && players.get(playerID) instanceof Farmer) {
 			winner = true;
 		} else {
 			winner = false;

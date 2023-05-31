@@ -116,7 +116,7 @@ public class PiggyManager implements Runnable {
 		if (!hasWon) {
 			try {
 				PiggyServer.makeWinner("piggy");
-				hasWon = true
+				hasWon = true;
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

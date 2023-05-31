@@ -79,7 +79,7 @@ public class Piggy extends Player {
 			if (this.intersects(o))
 			{
 				toRemove.add(o);
-				trapped += 40;
+				trapped += 80;
 			}
 			
 		}

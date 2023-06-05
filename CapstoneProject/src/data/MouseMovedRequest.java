@@ -3,10 +3,10 @@ package data;
 import java.io.Serializable;
 
 /**
- * class that represents a mouse moved request from client to server
+ * This represents a mouse moved request from client to server.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class MouseMovedRequest implements Serializable {

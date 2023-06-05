@@ -15,10 +15,10 @@ import sprites.Player;
 import sprites.Sprite;
 
 /**
- * The MapScreen class represents the primary game window of the program. It
- * contains the players, obstacles, and other entities of the game.
+ * The MapScreen class represents the primary game window of the program - it
+ * displays the game map, including players, obstacles, and other entities.
  * 
- * @author Larry (Lead)
+ * @author Larry
  */
 public class MapScreen extends Screen {
 	

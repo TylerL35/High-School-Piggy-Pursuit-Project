@@ -3,10 +3,10 @@ package data;
 import java.io.Serializable;
 
 /**
- * The ActorRequest class represents a get actor type request from client to server
+ * This represents a get Actor type request from client to server
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class ActorRequest implements Serializable {

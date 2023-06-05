@@ -7,10 +7,10 @@ import java.util.stream.Collectors;
 import sprites.Player;
 
 /**
- * class that represents an update player response from server to client
+ *  This represents a response from the server to the client, providing updated information about players.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class UpdatePlayerResponse implements Serializable {

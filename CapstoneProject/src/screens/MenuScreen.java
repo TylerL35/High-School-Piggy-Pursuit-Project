@@ -14,7 +14,7 @@ import piggy.client.PiggyClient;
 import processing.core.PImage;
 
 /**
- * This class is the main menu at the start of the game, displaying options to host or join a lobby. 
+ * This represents the main menu at the start of the game - it displays options to host or join a lobby. 
  * 
  * @author Larry
  */

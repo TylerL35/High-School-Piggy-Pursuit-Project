@@ -2,9 +2,9 @@ package data;
 
 /**
  * 
- * Stores the type of actor a PiggyClient contains
+ * This enum represents the types of actors in the application (Piggy, Farmer). 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public enum Actor {

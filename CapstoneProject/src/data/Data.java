@@ -10,10 +10,10 @@ import java.io.Serializable;
 import com.google.protobuf.ByteString;
 
 /**
- * class to read objects of large data to send over the connection such as data that contains arraylists
+ * Represents data to be sent over a connection, useful for large data objects such as those with ArrayLists.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class Data implements Serializable {

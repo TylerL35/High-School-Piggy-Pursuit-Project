@@ -7,12 +7,14 @@ import data.Actor;
 import data.Image;
 
 /**
- * Piggy is a subclass of Player that has abilities which allow it to interact
- * with other Sprites in the game. This class represents the opponent to the
- * Farmer.
- * 
- * @author Matthew Ng (Lead)
- */
+* This subclass of Player represents the opponent to the in-game Farmer - it has unique abilities which allow it to interact
+* with other entities in the game. 
+* 
+* This overrides Player's methods to implement the specific
+* behavior of the Piggy. 
+* 
+* @author Matthew 
+*/
 public class Piggy extends Player {
 	/**
 	 * 

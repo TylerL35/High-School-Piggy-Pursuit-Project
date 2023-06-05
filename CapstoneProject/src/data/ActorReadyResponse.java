@@ -2,10 +2,10 @@ package data;
 
 import java.io.Serializable;
 /**
- * The ActorReadyResponse class represents an actor ready response from server to client
+ * This encapsulates information about a response to an ActorReadyRequest - the game doesn't begin until both the Piggy and Farmer send responses. .
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class ActorReadyResponse implements Serializable {

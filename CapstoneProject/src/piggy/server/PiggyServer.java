@@ -32,10 +32,12 @@ import sprites.Obstacle;
 import sprites.Player;
 
 /**
- * The Piggy game server class receives actions from the Piggy clients, and pushes Piggy
- * state updates to the clients. Piggy clients can connect to it. 
+ * This represents the server for the game - it receives actions from PiggyClients
+ * and pushes updates to the clients regarding the Players' state. PiggyClients can connect to this server.
  * 
- * @author Larry (lead)
+ * Note: The server is designed to accommodate a maximum of 2 players.
+ * 
+ * @author Larry
  *
  */
 public class PiggyServer {

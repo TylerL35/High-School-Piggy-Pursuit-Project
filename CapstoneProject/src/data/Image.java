@@ -7,9 +7,9 @@ import processing.core.PApplet;
 import processing.core.PImage;
 
 /**
- * class that helps retrieve the image for each sprite
+ * This helper class retrieves the image for each sprite.
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class Image {

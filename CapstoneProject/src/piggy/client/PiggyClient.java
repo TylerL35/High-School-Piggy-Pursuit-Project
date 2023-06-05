@@ -34,8 +34,8 @@ import sprites.Player;
 
 /**
  *
- * class that handles drawing the current screen as well as managing the connection with the server
- * @author larry
+ * This represents the client - it draws the current screen and manages the connection with the server
+ * @author Larry
  */
 public class PiggyClient extends PApplet implements ScreenSwitcher, Runnable {
 

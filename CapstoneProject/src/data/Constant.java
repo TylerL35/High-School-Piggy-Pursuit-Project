@@ -2,10 +2,10 @@ package data;
 
 
 /**
- * class to store the port number
+ * This provides a constant value for the server port number.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class Constant {

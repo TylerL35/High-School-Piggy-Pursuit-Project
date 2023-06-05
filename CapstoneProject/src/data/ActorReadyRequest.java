@@ -2,10 +2,10 @@ package data;
 
 import java.io.Serializable;
 /**
- * class that represents an actor ready request from client to server
+ * This represents a request from a client to a server indicating that an actor is ready.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class ActorReadyRequest implements Serializable {

@@ -21,8 +21,8 @@ import data.MouseMovedRequest;
 import data.UpdateCountdownResponse;
 
 /**
- * The PiggyConnection class manages the connection between the server and each PiggyClient of each player
- * @author larry
+ * The PiggyConnection class manages the connection between the server and each PiggyClient of each player.
+ * @author Larry
  */
 public class PiggyConnection implements Runnable {
 

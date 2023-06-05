@@ -8,10 +8,11 @@ import tyler.shapes.Circle;
 import tyler.shapes.Line;
 
 /**
- * The Obstacle class is a Sprite that obstructs the movement of players.
- * Abilities may destroy or negate this class' effects.
+ * This represents an obstacle that obstructs the Players' movement - abilities may negate its effects. 
  * 
- * @author Tyler (Lead)
+ * The Obstacle class extends the Sprite class and provides methods to create and interact with obstacles.
+ * 
+ * @author Tyler 
  *
  */
 public class Obstacle extends Sprite {

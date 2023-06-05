@@ -1,9 +1,9 @@
 package screens;
 
 /**
- * Interface with a method used for switching screens
+ * The ScreenSwitcher interface provides a method for switching screens in the game.
  * 
- * @author larry
+ * @author Larry
  */
 public interface ScreenSwitcher {
 	public static final int MENU_SCREEN = 0;

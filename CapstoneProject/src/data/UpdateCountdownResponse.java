@@ -3,10 +3,9 @@ package data;
 import java.io.Serializable;
 
 /**
- * class that represents an update countdown response from server to client
+ * This represents a response from the server to the client, providing updated information on the in-game countdown timer.
  * 
- * 
- * @author larry
+ * @author Larry
  *
  */
 public class UpdateCountdownResponse implements Serializable {

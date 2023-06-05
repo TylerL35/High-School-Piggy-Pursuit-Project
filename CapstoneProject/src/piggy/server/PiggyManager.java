@@ -10,8 +10,8 @@ import sprites.Obstacle;
 import sprites.Piggy;
 import sprites.Player;
 /**
- * The PiggyManager class is a thread used that controls the actions of the Piggy. 
- * @author Larry (Lead)
+ * This thread is responsible for controlling the actions of the in-game player, as well as updating the player's state.  
+ * @author Larry 
  *
  */
 public class PiggyManager implements Runnable {

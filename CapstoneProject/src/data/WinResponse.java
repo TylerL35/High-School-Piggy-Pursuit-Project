@@ -3,10 +3,9 @@ package data;
 import java.io.Serializable;
 
 /**
- * class that represents a player winning response from server to client
+ * This represents a response indicating a player's victory in the game, sent from the server to the client.
  * 
- * 
- * @author larry
+ * @author Larry
  *
  */
 public class WinResponse implements Serializable {

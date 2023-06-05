@@ -5,7 +5,7 @@ import java.io.Serializable;
 import sprites.Player;
 
 /**
- * class that represents an add player to players list request from client to server
+ * This represents a client request to add a Player - when received, the server adds a Player to its list. 
  * 
  * 
  * @author larry

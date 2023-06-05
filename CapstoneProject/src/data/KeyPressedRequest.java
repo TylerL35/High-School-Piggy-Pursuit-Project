@@ -3,10 +3,10 @@ package data;
 import java.io.Serializable;
 
 /**
- * class that represents a key pressed request from client to server
+ * This represents a key pressed request from client to server.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public class KeyPressedRequest implements Serializable {

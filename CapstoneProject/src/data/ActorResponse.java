@@ -3,7 +3,7 @@ package data;
 import java.io.Serializable;
 
 /**
- * class that represents an actor role response from server to client
+ * This encapsulates an Actor role assignment - when server receives this from client, the client determines which player is a Farmer/Piggy. 
  * 
  * 
  * @author Larry

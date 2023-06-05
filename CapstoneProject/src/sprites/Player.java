@@ -10,10 +10,11 @@ import tyler.shapes.Circle;
 //import tyler.shapes.Circle;
 
 /**
- * Player is the superclass for user-controlled players that have health and
- * various abilities.
+ * Player is the superclass for user-controlled players that possess health and
+ * various abilities. Players can move around the game world, interact with
+ * obstacles, and engage in combat with other players.
  * 
- * @author Tyler (Lead)
+ * @author Tyler
  *
  */
 public abstract class Player extends Sprite {

@@ -1,10 +1,10 @@
 package data;
 
 /**
- * class that stores the types of data that can be sent
+ * This represents the types of data that can be sent.
  * 
  * 
- * @author larry
+ * @author Larry
  *
  */
 public enum DataType {
